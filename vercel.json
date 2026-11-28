@@ -1,4 +1,7 @@
 {
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/resume", "destination": "/assets/resume.pdf" },
     { "source": "/cert/pamerkom", "destination": "/assets/certificates/pamerkom-2026.pdf" },
