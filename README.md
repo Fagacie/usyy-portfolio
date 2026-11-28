@@ -1,59 +1,92 @@
-# Personal Portfolio Website
+# Usman Abbas Adamu | Portfolio
 
-A modern, responsive portfolio website showcasing my projects, technical skills, and software engineering experience.
+Personal software engineering portfolio showcasing production web platforms, PHP/Laravel & Java backends, normalized 3NF & GIS databases, connected IoT systems, and verified academic/leadership credentials.
 
-## 🚀 Overview
-
-This portfolio highlights my work as a **Final Year Software Engineering Student and Java Developer**, focusing on backend systems, IoT platforms, and full-stack web applications.
-
-It is designed to present real-world projects, demonstrate technical capabilities, and provide easy access to my GitHub and contact information.
+**Live Site:** [https://www.usyy-portfolio.tech](https://www.usyy-portfolio.tech)
 
 ---
 
-## 🌐 Live Demo
+## Stack
 
-https://www.usyy-portfolio.tech/
----
-
-## ⚙️ Features
-
-- Clean and minimal user interface
-- Responsive design for all devices
-- Project showcase with live links and repositories
-- Structured sections: Hero, Projects, Skills, About, Contact
-- Smooth navigation and optimized performance
+- **Framework:** React 19 + TypeScript + Vite 6
+- **Routing:** React Router 7 (`createBrowserRouter`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with Dark & Light themes
+- **Motion & UI:** Framer Motion (`motion/react`), Lucide React, Sonner
+- **Deployment:** Vercel (SPA rewrites + `/resume` and `/cert/*` routes via `vercel.json`)
 
 ---
 
-## 🧠 Design Approach
+## Pages
 
-The website follows a **minimal and professional design philosophy**:
-
-- Focus on clarity and readability  
-- Reduced visual noise and unnecessary animations  
-- Emphasis on projects as proof of technical ability  
-- Structured layout for easy navigation  
-
----
-
-## 🛠️ Technologies Used
-
-- HTML5  
-- CSS3  
-- JavaScript  
+| Route | Description |
+| :--- | :--- |
+| `/` | Split hero with cycling roles, interactive portrait card, tech marquee, asymmetric Selected Work bento grid, Core Focus index, and highlights. |
+| `/work` | Full archive of 11 engineering builds with Flagship Spotlight, category filters, instant search, and Visual / Index view modes. |
+| `/projects/:slug` | Dedicated case studies with reading progress bar, Overview / Architecture / Deliverables deck, engineering trade-offs, and Prev/Next navigation. |
+| `/about` | Centered editorial hero, tech marquee, and alternating vertical Story Timeline covering education, leadership, industry, and USYYTECH SOLUTIONS. |
+| `/awards` | Alternating timeline of 7 verified credentials with category filtering and a keyboard-navigable document lightbox viewer (`Inspect` & `Download`). |
+| `/contact` | Direct email copy, project brief form, and social/agency links. |
 
 ---
 
-## 📂 Project Highlights
+## Project Structure
 
-Featured projects include:
-
-- IoT Environmental Monitoring System  
-- PSM E-Learning Management System (Final Year Project)  
-- WeatherHub Web Application  
-- Full-Stack Recipe Management System  
-- Hospital Management System  
+```text
+├── public/
+│   ├── assets/
+│   │   ├── certificates/      # Verified award & certificate documents
+│   │   ├── resume.pdf
+│   │   └── usman-abbas-adamu.png
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   └── routes.tsx
+│   ├── components/
+│   │   ├── BorderlessProjectCard.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Navbar.tsx
+│   │   └── ThemeProvider.tsx
+│   ├── data/
+│   │   └── portfolio.ts       # Profile, 11 projects, 7 awards, timeline data
+│   ├── pages/
+│   │   ├── HomePage.tsx
+│   │   ├── WorkPage.tsx
+│   │   ├── CaseStudyPage.tsx
+│   │   ├── AboutPage.tsx
+│   │   ├── AwardsPage.tsx
+│   │   └── ContactPage.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+├── vercel.json
+└── vite.config.ts
+```
 
 ---
 
-## 📁 Project Structure
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Contact
+
+- **Website:** [usyy-portfolio.tech](https://www.usyy-portfolio.tech)
+- **Agency:** [USYYTECH SOLUTIONS](https://usyytech-solutions.vercel.app)
+- **GitHub:** [@Fagacie](https://github.com/Fagacie)
+- **LinkedIn:** [linkedin.com/in/fagacie](https://www.linkedin.com/in/fagacie)
+- **Email:** fagacie@gmail.com
