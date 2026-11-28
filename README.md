@@ -86,7 +86,7 @@ npm run preview
 ## Contact
 
 - **Website:** [usyy-portfolio.tech](https://www.usyy-portfolio.tech)
-- **Agency:** [USYYTECH SOLUTIONS](https://usyytech-solutions.vercel.app)
+- **Agency:** [USYYTECH SOLUTIONS](https://usyytechsolutions.vercel.app/)
 - **GitHub:** [@Fagacie](https://github.com/Fagacie)
 - **LinkedIn:** [linkedin.com/in/fagacie](https://www.linkedin.com/in/fagacie)
 - **Email:** fagacie@gmail.com

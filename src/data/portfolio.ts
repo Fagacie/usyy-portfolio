@@ -52,7 +52,7 @@ export const PROFILE = {
   email: "fagacie@gmail.com",
   resumeUrl: "/assets/resume.pdf",
   portrait: "/assets/usman-abbas-adamu.png",
-  agencyUrl: "https://usyytech-solutions.vercel.app",
+  agencyUrl: "https://usyytechsolutions.vercel.app/",
   socials: {
     github: "https://github.com/Fagacie",
     linkedin: "https://www.linkedin.com/in/fagacie",

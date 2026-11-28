@@ -112,7 +112,7 @@ const STORY_MILESTONES: TimelineMilestone[] = [
     imageAlt: "Modern dark software engineering workstation displaying production code",
     icon: Building2,
     isCurrent: true,
-    link: { label: "usyytech-solutions.vercel.app", href: PROFILE.agencyUrl },
+    link: { label: "usyytechsolutions.vercel.app", href: PROFILE.agencyUrl },
   },
 ];
 
