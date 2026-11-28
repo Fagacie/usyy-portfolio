@@ -1,0 +1,947 @@
+export interface ProjectStage {
+  stageNumber: string;
+  stageLabel: string;
+  nodes: Array<{ title: string; tag: string }>;
+}
+
+export interface ProjectItem {
+  slug: string;
+  code: string;
+  title: string;
+  shortTitle: string;
+  category: "Web & Software" | "GIS & IoT";
+  subcategory: string;
+  statusLabel: string;
+  timeline: string;
+  shortOutcome: string;
+  summary: string;
+  challenge: string;
+  solution: string;
+  outcome: string;
+  pills: [string, string, string];
+  technologies: string[];
+  image: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  githubUrl?: string;
+  stages: ProjectStage[];
+  deliverables: Array<{ title: string; description: string }>;
+  decisions: Array<{ challenge: string; decision: string }>;
+}
+
+export interface AwardItem {
+  id: string;
+  category: "competition" | "academic" | "training" | "leadership";
+  categoryLabel: string;
+  date: string;
+  title: string;
+  issuer: string;
+  description: string;
+  preview: string | null;
+  file: string | null;
+}
+
+export const PROFILE = {
+  name: "Usman Abbas Adamu",
+  shortName: "Usman",
+  role: "Software Engineer",
+  headline: "I build dependable software systems.",
+  subheadline:
+    "Full-stack web platforms, PHP/Laravel & Java backends, 3NF databases, GIS tools, and connected IoT systems.",
+  location: "Kano State, Nigeria",
+  email: "fagacie@gmail.com",
+  resumeUrl: "/assets/resume.pdf",
+  portrait: "/assets/usman-abbas-adamu.png",
+  agencyUrl: "https://usyytech-solutions.vercel.app",
+  socials: {
+    github: "https://github.com/Fagacie",
+    linkedin: "https://www.linkedin.com/in/fagacie",
+    x: "https://x.com/fagacie_",
+    instagram: "https://www.instagram.com/fagacie_/",
+  },
+} as const;
+
+export const TECH_MARQUEE = [
+  "Laravel",
+  "PHP 8.4",
+  "React",
+  "Next.js",
+  "Vue 3",
+  "TypeScript",
+  "Java EE",
+  "Python",
+  "MySQL 3NF",
+  "PostgreSQL",
+  "Docker",
+  "Leaflet GIS",
+  "MicroPython",
+  "MQTT",
+] as const;
+
+/** Ordered strictly Biggest -> Smaller */
+export const PROJECTS: ProjectItem[] = [
+  {
+    slug: "etms-training-management",
+    code: "01",
+    title: "Ecohydrotech Training Management System (ETMS)",
+    shortTitle: "Ecohydrotech Training System (ETMS)",
+    category: "Web & Software",
+    subcategory: "Enterprise Training & Learning Platform",
+    statusLabel: "Active Engineering",
+    timeline: "2026",
+    shortOutcome:
+      "Full-stack training platform managing sessions, modules, payments, and certificates.",
+    summary:
+      "Full-stack training management platform uniting session bookings, independent learning modules, payments, and verifiable certificates.",
+    challenge:
+      "Organizations running scheduled training cohorts and self-paced modules needed a single system to manage registrations, entitlements, payments, and credentials.",
+    solution:
+      "Engineered a Laravel + MySQL + Redis platform separating scheduled session bookings from modular learning products with automated certificate workflows.",
+    outcome:
+      "Streamlines trainee onboarding, instructor delivery, and administrative oversight in one relational platform.",
+    pills: ["Laravel", "MySQL", "Redis"],
+    technologies: ["PHP 8.4", "Laravel", "MySQL", "Redis", "Blade / Tailwind", "Docker"],
+    image:
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80",
+    githubUrl: "https://github.com/Fagacie/EHTS_MTS",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Portals",
+        nodes: [
+          { title: "Trainee Portal", tag: "Sessions & Modules" },
+          { title: "Instructor Workspace", tag: "Attendance & Delivery" },
+          { title: "Admin Console", tag: "Catalogue & Ops" },
+        ],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Backend & Data",
+        nodes: [
+          { title: "Laravel Application", tag: "Bookings & Entitlements" },
+          { title: "MySQL & Redis", tag: "3NF + Queues" },
+        ],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Training Sessions & Bookings",
+        description: "End-to-end cohort scheduling, capacity tracking, and registration management.",
+      },
+      {
+        title: "Independent Learning Modules",
+        description: "Modular self-paced learning products with separate entitlement controls.",
+      },
+      {
+        title: "Payments & Certificates",
+        description: "Automated checkout verification and tamper-evident completion certificates.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Supporting both scheduled cohorts and standalone modules without schema duplication.",
+        decision: "Modeled unified entitlement records linking trainees to either cohort sessions or individual modules cleanly.",
+      },
+    ],
+  },
+  {
+    slug: "travel-visa-platform",
+    code: "02",
+    title: "Travel & Visa Management Platform",
+    shortTitle: "Travel & Visa Platform",
+    category: "Web & Software",
+    subcategory: "Full-Stack Booking & Operations Platform",
+    statusLabel: "Backend Implemented",
+    timeline: "2026",
+    shortOutcome:
+      "Vue 3 and Laravel platform uniting travel bookings, visas, and payments.",
+    summary:
+      "Full-stack travel and visa operations platform built with Vue 3, Laravel, PostgreSQL, and Redis covering packages, hotels, visa workflows, and payments.",
+    challenge:
+      "Travel agencies coordinate bookings, hotel packages, visa document reviews, and payments across disconnected spreadsheets and chats.",
+    solution:
+      "Architected a decoupled Vue 3 SPA and Laravel REST API backed by PostgreSQL, Redis queues, and Paystack webhook reconciliation.",
+    outcome:
+      "Centralizes customer bookings, traveller records, visa processing stages, and staff fulfillment in one platform.",
+    pills: ["Vue 3", "Laravel", "PostgreSQL"],
+    technologies: ["Vue 3", "Laravel", "PostgreSQL", "Redis", "Paystack", "REST API"],
+    image:
+      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Client Apps",
+        nodes: [
+          { title: "Public Website", tag: "Catalogue & Packages" },
+          { title: "Customer Portal", tag: "Bookings & Visas" },
+          { title: "Staff Workspace", tag: "Fulfillment & Ops" },
+        ],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "API & Persistence",
+        nodes: [
+          { title: "Laravel API", tag: "Auth & Workflows" },
+          { title: "PostgreSQL & Redis", tag: "Transactional + Cache" },
+          { title: "Payment Gateway", tag: "Paystack Webhooks" },
+        ],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Travel Catalogue & Bookings",
+        description: "Structured hotel, flight, and package browsing with multi-traveller booking flows.",
+      },
+      {
+        title: "Visa Application Pipelines",
+        description: "Document collection, review checklists, and auditable status transitions.",
+      },
+      {
+        title: "Payments & Staff Administration",
+        description: "Server-verified Paystack transactions and role-gated operational consoles.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Separating booking confirmation from payment settlement and visa approval states.",
+        decision: "Implemented explicit state machines for booking, payment, and visa lifecycles to prevent inconsistent records.",
+      },
+    ],
+  },
+  {
+    slug: "survey-estimation-system",
+    code: "03",
+    title: "Hydrographic Survey Estimation System (SES)",
+    shortTitle: "Survey Estimation System (SES)",
+    category: "GIS & IoT",
+    subcategory: "Hydrographic & Geospatial Estimation Software",
+    statusLabel: "Active Engineering",
+    timeline: "2026",
+    shortOutcome:
+      "Geospatial platform automating marine survey planning and cost estimation.",
+    summary:
+      "Web-based engineering platform digitizing hydrographic survey line planning, duration modeling, vessel allocation, and automated PDF cost quotations.",
+    challenge:
+      "Marine survey teams spent days calculating MBES, SBES, and ADCP expedition durations and quotations across manual spreadsheets.",
+    solution:
+      "Engineered a Laravel 12 + MySQL 8 application with interactive Leaflet and Turf.js GIS line planning, deterministic calculation engines, and DomPDF quotation exports.",
+    outcome:
+      "Compresses multi-day hydrographic quotation workflows into a repeatable minutes-long web process.",
+    pills: ["Laravel", "Leaflet GIS", "MySQL"],
+    technologies: ["PHP 8.4", "Laravel 12", "MySQL 8.0", "Leaflet GIS", "Turf.js", "DomPDF", "Docker"],
+    image:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+    githubUrl: "https://github.com/Fagacie/survey_estimation_system",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "GIS Input",
+        nodes: [
+          { title: "Interactive GIS Planner", tag: "Leaflet + Turf.js" },
+          { title: "Sensor Profiles", tag: "MBES / SBES / ADCP" },
+        ],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Engine",
+        nodes: [
+          { title: "Duration Estimator", tag: "Geodesic Distance" },
+          { title: "Cost Calculator", tag: "Vessel & Crew Rates" },
+        ],
+      },
+      {
+        stageNumber: "03",
+        stageLabel: "Storage",
+        nodes: [
+          { title: "MySQL 8 Store", tag: "3NF Schema" },
+          { title: "Revision Archive", tag: "Eloquent ORM" },
+        ],
+      },
+      {
+        stageNumber: "04",
+        stageLabel: "Export",
+        nodes: [
+          { title: "Quotation PDF", tag: "DomPDF" },
+          { title: "Spreadsheet Export", tag: "Laravel Excel" },
+        ],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Interactive GIS Line Planning",
+        description: "KML imports, polyline plotting, and automatic geodesic distance calculation via Turf.js.",
+      },
+      {
+        title: "Multi-Sensor Estimation Engine",
+        description: "Modular domain formulas tailored to MBES, SBES, and ADCP marine expeditions.",
+      },
+      {
+        title: "Automated Cost Quotations",
+        description: "Deterministic vessel, fuel, crew, and mobilization totals with printable PDF reports.",
+      },
+      {
+        title: "Normalized Expedition Archive",
+        description: "Historical rate cards and project estimate comparisons stored in 3NF MySQL.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Supporting distinct MBES, SBES, and ADCP formulas without brittle conditionals.",
+        decision: "Encapsulated each survey methodology into its own modular Laravel domain calculation service.",
+      },
+    ],
+  },
+  {
+    slug: "psm-e-learning",
+    code: "04",
+    title: "PSM E-Learning Management System",
+    shortTitle: "PSM E-Learning Platform",
+    category: "Web & Software",
+    subcategory: "Full-Stack Educational Platform",
+    statusLabel: "Live · 1st Prize",
+    timeline: "Aug 2025 – Jan 2026",
+    shortOutcome:
+      "Role-based learning portal with Paystack checkout and QR certificates.",
+    summary:
+      "Full-stack learning management platform with 3-tier RBAC, Paystack tuition checkout, structured assessments, and SHA-256 QR-verifiable PDF certificates.",
+    challenge:
+      "Institutions struggle with fragmented course delivery, manual tuition verification, and easily forged completion certificates.",
+    solution:
+      "Built a multi-tier Java 17 MVC web app (JSP/Servlets + 3NF MySQL 8.0 + Docker) integrating Paystack webhooks and automated QR certificate verification.",
+    outcome:
+      "Deployed live in Docker and awarded 1st Prize (Gold Award) at the PAMERKOM 2026 Project Showcase.",
+    pills: ["Java 17", "MySQL", "Docker"],
+    technologies: ["Java 17", "JSP & Servlets", "MySQL 8.0 (3NF)", "Paystack API", "Docker", "Tomcat"],
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    liveUrl: "https://psmels.software/landing",
+    liveLabel: "Launch Live Platform",
+    githubUrl: "https://github.com/Fagacie/psm-elms",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Actors",
+        nodes: [
+          { title: "Student Portal", tag: "Enrollment & Exams" },
+          { title: "Instructor Console", tag: "Syllabus & Grading" },
+          { title: "Admin Console", tag: "Governance & Audits" },
+        ],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Presentation",
+        nodes: [{ title: "JSP & JSTL Views", tag: "Role-Scoped UI" }],
+      },
+      {
+        stageNumber: "03",
+        stageLabel: "Services",
+        nodes: [
+          { title: "Servlet Controllers", tag: "Business Workflows" },
+          { title: "RBAC Filter Chain", tag: "Session Guards" },
+        ],
+      },
+      {
+        stageNumber: "04",
+        stageLabel: "Persistence",
+        nodes: [
+          { title: "MySQL 8.0", tag: "3NF ACID Store" },
+          { title: "Paystack & QR PDF", tag: "SHA-256 Verified" },
+        ],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Three-Tier RBAC Portals",
+        description: "Strict session and authorization boundaries separating Student, Instructor, and Admin routes.",
+      },
+      {
+        title: "Syllabus & Assessment Engine",
+        description: "Structured course modules, timed assessments, and automated gradebook tracking.",
+      },
+      {
+        title: "Paystack Payment Integration",
+        description: "Live enrollment checkout with server-side webhook verification and digital receipts.",
+      },
+      {
+        title: "QR-Verified PDF Certificates",
+        description: "Automated completion certificates embedded with one-scan cryptographic verification codes.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Preventing unauthorized cross-role URL access between students, instructors, and admins.",
+        decision: "Implemented centralized HTTP Servlet authentication and role-guard filters validating every protected request.",
+      },
+    ],
+  },
+  {
+    slug: "kano-delivery-platform",
+    code: "05",
+    title: "Kano Delivery & Logistics Platform",
+    shortTitle: "Kano Delivery Platform",
+    category: "Web & Software",
+    subcategory: "Multi-App Logistics & Geospatial Dispatch",
+    statusLabel: "Active R&D",
+    timeline: "2026 – Ongoing",
+    shortOutcome:
+      "Multi-app regional logistics architecture with PostGIS routing and FastAPI.",
+    summary:
+      "Polyglot monorepo uniting Flutter customer/rider mobile apps, a Next.js operations dashboard, NestJS + PostGIS API, and FastAPI dispatch intelligence.",
+    challenge:
+      "Regional merchants and couriers coordinate deliveries over scattered calls without live geospatial tracking or structured dispatch.",
+    solution:
+      "Architected a Docker Compose monorepo combining Flutter mobile clients, Next.js admin web, NestJS + PostgreSQL/PostGIS, Redis queues, and Python FastAPI.",
+    outcome:
+      "Established a modular, containerized regional logistics foundation built for Kano State.",
+    pills: ["Flutter", "NestJS", "PostGIS"],
+    technologies: ["Flutter", "Next.js", "NestJS", "PostgreSQL + PostGIS", "Redis", "Python FastAPI", "Docker"],
+    image:
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
+    githubUrl: "https://github.com/Fagacie/kano_delivery_platform",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Clients",
+        nodes: [
+          { title: "Customer & Rider Apps", tag: "Flutter Mobile" },
+          { title: "Operations Console", tag: "Next.js Web" },
+        ],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Core API",
+        nodes: [
+          { title: "NestJS API", tag: "Order State Machine" },
+          { title: "Redis Queues", tag: "Live Location Cache" },
+        ],
+      },
+      {
+        stageNumber: "03",
+        stageLabel: "Intelligence",
+        nodes: [{ title: "FastAPI Service", tag: "Dispatch & ETA" }],
+      },
+      {
+        stageNumber: "04",
+        stageLabel: "Spatial DB",
+        nodes: [{ title: "PostgreSQL + PostGIS", tag: "Geospatial Indexing" }],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Dual Flutter Mobile Apps",
+        description: "Separated customer ordering and courier dispatch mobile applications.",
+      },
+      {
+        title: "NestJS + PostGIS Backend",
+        description: "Location-aware order matching and zone indexing backed by Redis queues.",
+      },
+      {
+        title: "FastAPI Dispatch Tier",
+        description: "Dedicated Python microservice for ETA modeling and courier scoring.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Coordinating mobile, web, Node API, and Python AI services cleanly.",
+        decision: "Structured a unified pnpm + Docker Compose monorepo with explicit service boundaries.",
+      },
+    ],
+  },
+  {
+    slug: "pku-management",
+    code: "06",
+    title: "PKU Healthcare Management System",
+    shortTitle: "PKU Healthcare System",
+    category: "Web & Software",
+    subcategory: "Clinical Operations & Billing Platform",
+    statusLabel: "Completed",
+    timeline: "Oct – Dec 2024",
+    shortOutcome:
+      "Role-gated clinical platform managing intake, scheduling, and itemized billing.",
+    summary:
+      "Role-gated clinical operations platform digitizing patient intake, doctor appointment queues, consultation records, and itemized medical billing.",
+    challenge:
+      "Paper clinic intake and disconnected spreadsheets create queue bottlenecks, privacy risks, and billing errors.",
+    solution:
+      "Engineered a Java MVC system (JSP, Servlets, 3NF MySQL 8.0) enforcing strict privilege separation across receptionists, physicians, and administrators.",
+    outcome:
+      "Delivered a complete normalized clinical workflow from patient onboarding through itemized invoicing.",
+    pills: ["Java 17", "JSP & Servlets", "MySQL"],
+    technologies: ["Java 17", "JSP & Servlets", "MySQL 8.0 (3NF)", "JSTL", "Apache Tomcat"],
+    image:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=80",
+    githubUrl: "https://github.com/Fagacie/pkumanagementsystem",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Roles",
+        nodes: [
+          { title: "Receptionist", tag: "Intake & Queue" },
+          { title: "Medical Doctor", tag: "Clinical Notes" },
+          { title: "Administrator", tag: "Audits & Billing" },
+        ],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Guards",
+        nodes: [{ title: "RBAC Servlet Filter", tag: "Session Isolation" }],
+      },
+      {
+        stageNumber: "03",
+        stageLabel: "Logic",
+        nodes: [{ title: "Billing & Queue Engine", tag: "Java Servlets" }],
+      },
+      {
+        stageNumber: "04",
+        stageLabel: "Data",
+        nodes: [{ title: "MySQL 3NF Store", tag: "ACID Integrity" }],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Patient Onboarding & History",
+        description: "Centralized digital patient records preserving longitudinal consultation notes.",
+      },
+      {
+        title: "Role-Gated Clinical Access",
+        description: "Strict privilege boundaries separating reception intake from private physician notes.",
+      },
+      {
+        title: "Atomic Multi-Line Billing",
+        description: "Itemized consultation, procedure, and medication invoicing with price snapshots.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Preserving historical invoice accuracy when clinic service tariffs change.",
+        decision: "Snapshotted unit prices directly onto invoice line items at billing time.",
+      },
+    ],
+  },
+  {
+    slug: "smart-campus-iot",
+    code: "07",
+    title: "Smart Campus IoT Monitoring Station",
+    shortTitle: "Smart Campus IoT Station",
+    category: "GIS & IoT",
+    subcategory: "Edge-to-Cloud Hardware Telemetry",
+    statusLabel: "Live Telemetry",
+    timeline: "Feb – May 2026",
+    shortOutcome:
+      "MicroPython sensor station streaming live environmental telemetry via MQTT.",
+    summary:
+      "Autonomous Raspberry Pi Pico W microcontroller node polling atmospheric and security sensors over I²C/GPIO and streaming live telemetry over MQTT.",
+    challenge:
+      "Conventional facility monitoring relies on costly proprietary hubs, limiting dense real-time sensor deployments.",
+    solution:
+      "Built a zero-gateway RP2040 edge node in asynchronous MicroPython interfacing AHT20, BMP280, HC-SR04, and PIR sensors with watchdog MQTT publishing.",
+    outcome:
+      "Streams live environmental and security metrics every 5 minutes to ThingSpeak and campus-iot.me.",
+    pills: ["Pico W", "MicroPython", "MQTT"],
+    technologies: ["Raspberry Pi Pico W", "MicroPython", "MQTT", "Hardware I²C & GPIO", "ThingSpeak"],
+    image:
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+    liveUrl: "https://campus-iot.me/",
+    liveLabel: "Live Dashboard",
+    githubUrl: "https://github.com/Fagacie/IoT-Environmental-Monitor",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Sensors",
+        nodes: [
+          { title: "AHT20 & BMP280", tag: "Hardware I²C" },
+          { title: "PIR & HC-SR04", tag: "GPIO Interrupts" },
+        ],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Edge",
+        nodes: [{ title: "Raspberry Pi Pico W", tag: "uasyncio Firmware" }],
+      },
+      {
+        stageNumber: "03",
+        stageLabel: "Transport",
+        nodes: [{ title: "MQTT Client", tag: "Wi-Fi QoS-1" }],
+      },
+      {
+        stageNumber: "04",
+        stageLabel: "Cloud",
+        nodes: [
+          { title: "ThingSpeak DB", tag: "Time-Series" },
+          { title: "Web Telemetry UI", tag: "campus-iot.me" },
+        ],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Atmospheric Sensor Array",
+        description: "Calibrated temperature, humidity, and barometric pressure over 400kHz I²C.",
+      },
+      {
+        title: "Perimeter Security Sensing",
+        description: "Ultrasonic distance ranging paired with PIR motion anomaly triggers.",
+      },
+      {
+        title: "Watchdog MQTT Pipeline",
+        description: "Direct Wi-Fi telemetry with automatic reconnect backoff and live cloud charts.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Preventing Wi-Fi dropouts from halting the microcontroller polling loop.",
+        decision: "Added state-machine supervision with exponential reconnect backoff and hardware watchdog recovery.",
+      },
+    ],
+  },
+  {
+    slug: "nmcim-community-website",
+    code: "08",
+    title: "Nigerian Muslim Community in Malaysia Website",
+    shortTitle: "NMCIM Website",
+    category: "Web & Software",
+    subcategory: "Community Website & Content Management",
+    statusLabel: "Live Website",
+    timeline: "2025 – 2026",
+    shortOutcome:
+      "Community web platform with events, gallery, and content administration.",
+    summary:
+      "Responsive React and TypeScript community website presenting leadership, events, gallery, and contact information with a dedicated admin interface.",
+    challenge:
+      "The community needed a central, accessible online home for announcements, leadership info, and event updates.",
+    solution:
+      "Designed and engineered a fast React, TypeScript, Vite, and Tailwind CSS platform with public community pages and content management tools.",
+    outcome:
+      "Launched publicly at nmcim.vercel.app to streamline community communication and event visibility.",
+    pills: ["React", "TypeScript", "Tailwind"],
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Framer Motion"],
+    image:
+      "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1400&q=80",
+    liveUrl: "https://nmcim.vercel.app",
+    liveLabel: "Visit Live Website",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Public Site",
+        nodes: [{ title: "Community Pages", tag: "About, Events & Gallery" }],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Administration",
+        nodes: [{ title: "Content Manager", tag: "Events, RSVP & Media" }],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Community & Leadership Hub",
+        description: "Public pages presenting organizational mission, leadership, and contact channels.",
+      },
+      {
+        title: "Events & Media Gallery",
+        description: "Dedicated sections showcasing community activities, announcements, and photography.",
+      },
+      {
+        title: "Content Administration",
+        description: "Administrative interface managing events, gallery uploads, RSVPs, and enquiries.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Keeping public community information fast and easy to update.",
+        decision: "Structured modular React routes with a clean administrative content management flow.",
+      },
+    ],
+  },
+  {
+    slug: "masakjerr",
+    code: "09",
+    title: "MasakJerr! Recipe Management Platform",
+    shortTitle: "MasakJerr!",
+    category: "Web & Software",
+    subcategory: "Authenticated CRUD Web Application",
+    statusLabel: "Completed",
+    timeline: "2024 – 2025",
+    shortOutcome:
+      "Authenticated culinary sharing platform built on Java MVC and MySQL.",
+    summary:
+      "Authenticated recipe cookbook web application engineered with Java, JSP/Servlets, parameterized DAO persistence, and a normalized 3NF MySQL schema.",
+    challenge:
+      "Home cooks lose structured recipes across scattered notes without private cookbook management.",
+    solution:
+      "Implemented a Java MVC web application with session-scoped ownership guards and a 1:N relational recipe-ingredient MySQL database.",
+    outcome:
+      "Demonstrates clean MVC separation, parameterized JDBC security, and normalized relational design.",
+    pills: ["Java 17", "JSP", "MySQL"],
+    technologies: ["Java 17", "JSP & Servlets", "JSTL", "MySQL 8.0", "DAO Pattern", "Tomcat"],
+    image:
+      "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1400&q=80",
+    githubUrl: "https://github.com/Fagacie/masakjerr-project1",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Views",
+        nodes: [{ title: "JSP Recipe UI", tag: "JSTL Templates" }],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Persistence",
+        nodes: [{ title: "Servlet & DAO Layer", tag: "MySQL 3NF" }],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Authenticated CRUD Workflows",
+        description: "Full create, edit, categorize, and delete flows for recipes and ingredients.",
+      },
+      {
+        title: "Scoped User Ownership",
+        description: "Server-side session checks ensuring users can only modify their own recipes.",
+      },
+      {
+        title: "Parameterized DAO Layer",
+        description: "Clean JDBC PreparedStatements preventing SQL injection.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Handling variable-length ingredient lists cleanly on recipe updates.",
+        decision: "Normalized ingredients into a child table updated transactionally inside the DAO layer.",
+      },
+    ],
+  },
+  {
+    slug: "weatherhub",
+    code: "10",
+    title: "WeatherHub Live Weather Intelligence",
+    shortTitle: "WeatherHub",
+    category: "Web & Software",
+    subcategory: "REST API & Firebase Edge App",
+    statusLabel: "Live App",
+    timeline: "2025",
+    shortOutcome:
+      "Live meteorological forecast web app with debounced search on Firebase.",
+    summary:
+      "Zero-framework ES6+ meteorological web application querying live weather telemetry and forecasts via REST APIs with local caching on Firebase CDN.",
+    challenge:
+      "Weather interfaces often suffer from layout shifts, redundant API calls, and poor offline fallback handling.",
+    solution:
+      "Built an async Fetch pipeline with 350ms debounced search, localStorage hydration caching, and responsive CSS Grid layouts deployed on Firebase.",
+    outcome:
+      "Delivers instant, resilient weather forecasts globally via Firebase Hosting.",
+    pills: ["JavaScript", "REST API", "Firebase"],
+    technologies: ["JavaScript (ES6+)", "REST APIs", "HTML5", "CSS Grid", "Firebase Hosting"],
+    image:
+      "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1400&q=80",
+    liveUrl: "https://weather-hub-9c3f8.web.app/",
+    liveLabel: "Launch Live App",
+    githubUrl: "https://github.com/Fagacie/Weather-Hub",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Client",
+        nodes: [{ title: "Debounced Search", tag: "ES6+ Fetch" }],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Delivery",
+        nodes: [{ title: "REST API & Firebase", tag: "Edge CDN" }],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Live Forecast Telemetry",
+        description: "Real-time temperature, humidity, wind, and multi-day forecast metrics.",
+      },
+      {
+        title: "Debounced Search & Caching",
+        description: "350ms throttling and localStorage caching for instant initial paint.",
+      },
+      {
+        title: "Firebase Edge Hosting",
+        description: "Global HTTPS static delivery with zero framework bundle overhead.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Preventing UI flicker while waiting for asynchronous weather payloads.",
+        decision: "Cached the last verified payload in localStorage for instant hydration.",
+      },
+    ],
+  },
+  {
+    slug: "elite-soccer-feed",
+    code: "11",
+    title: "Elite Soccer Feed: Editorial Sports Platform",
+    shortTitle: "Elite Soccer Feed",
+    category: "Web & Software",
+    subcategory: "Editorial Web Design & Frontend",
+    statusLabel: "Live Website",
+    timeline: "2025",
+    shortOutcome:
+      "Responsive sports editorial platform deployed on the Vercel Edge Network.",
+    summary:
+      "Static-first sports editorial web layout organizing matchday headlines, fixtures, and dedicated player profile pages on Vercel Edge.",
+    challenge:
+      "High-density sports portals often suffer from cluttered typography and poor mobile readability.",
+    solution:
+      "Crafted a semantic HTML5, CSS Grid/Flexbox, and vanilla JS editorial layout with fluid responsive breakpoints deployed on Vercel.",
+    outcome:
+      "Delivers near-instant page loads with clear editorial hierarchy across mobile and desktop.",
+    pills: ["HTML5", "CSS Grid", "Vercel"],
+    technologies: ["Semantic HTML5", "CSS Grid & Flexbox", "JavaScript (ES6)", "Vercel"],
+    image:
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1400&q=80",
+    liveUrl: "https://elitesoccerfeed.vercel.app/",
+    liveLabel: "Visit Live Website",
+    githubUrl: "https://github.com/Fagacie/ESFhomepage",
+    stages: [
+      {
+        stageNumber: "01",
+        stageLabel: "Layout",
+        nodes: [{ title: "Semantic Grid System", tag: "HTML5 & CSS Grid" }],
+      },
+      {
+        stageNumber: "02",
+        stageLabel: "Edge",
+        nodes: [{ title: "Vercel Network", tag: "Global CDN" }],
+      },
+    ],
+    deliverables: [
+      {
+        title: "Editorial Matchday Grid",
+        description: "Multi-column CSS Grid prioritizing featured stories and fixture schedules.",
+      },
+      {
+        title: "Player Profile Pages",
+        description: "Structured athlete biographies, club histories, and season statistics.",
+      },
+      {
+        title: "Static-First Edge Delivery",
+        description: "Zero-framework performance served over Vercel Edge CDN.",
+      },
+    ],
+    decisions: [
+      {
+        challenge: "Adapting a dense multi-column desktop layout cleanly onto mobile screens.",
+        decision: "Used progressive CSS Grid template areas so lead stories stay prominent on small viewports.",
+      },
+    ],
+  },
+];
+
+export const AWARDS: AwardItem[] = [
+  {
+    id: "pamerkom-2026",
+    category: "competition",
+    categoryLabel: "1st Prize · Gold Award",
+    date: "July 2026",
+    title: "PAMERKOM 2026 Project Showcase (1st Prize)",
+    issuer: "Faculty of Computer Science & Mathematics, UMT",
+    description:
+      "Awarded 1st Prize (Gold Award) for the PSM E-Learning Management System, recognized for full-stack architecture and user-experience rigor. The judging panel highlighted its normalized 3NF schema, role-based workflow clarity, and production readiness.",
+    preview: "/assets/certificates/consolation-prize-preview.jpg",
+    file: "/assets/certificates/pamerkom-2026.pdf",
+  },
+  {
+    id: "deans-sem4",
+    category: "academic",
+    categoryLabel: "Academic Honor",
+    date: "Semester II · 2024/2025",
+    title: "Dean's List Award (Semester 4)",
+    issuer: "Faculty of Computer Science & Mathematics, UMT",
+    description:
+      "Earned Dean's List distinction for top academic performance across software architecture, web engineering, and systems coursework. Part of Three-Time Dean's List recognition maintained alongside active industry and community engineering.",
+    preview: "/assets/certificates/dean-list-sem4.jpeg",
+    file: "/assets/certificates/dean-list-sem4.jpeg",
+  },
+  {
+    id: "deans-sem3",
+    category: "academic",
+    categoryLabel: "Academic Honor",
+    date: "Semester I · 2024/2025",
+    title: "Dean's List Award (Semester 3)",
+    issuer: "Faculty of Computer Science & Mathematics, UMT",
+    description:
+      "Recognized on the Dean's Honor Roll for sustained excellence in algorithms, data structures, and relational database design. Established the engineering foundation applied across subsequent Laravel, Java, and GIS builds.",
+    preview: "/assets/certificates/dean-list-sem3.jpeg",
+    file: "/assets/certificates/dean-list-sem3.jpeg",
+  },
+  {
+    id: "autumn-school",
+    category: "training",
+    categoryLabel: "Technical Program",
+    date: "October 2025",
+    title: "Autumn School: Marine Robotics & Sensing",
+    issuer: "International Marine Robotics Program",
+    description:
+      "Completed intensive technical training covering autonomous underwater vehicles (AUVs), acoustic telemetry, and field sensor pipelines. Directly strengthened my hardware-to-cloud thinking for embedded MicroPython and MQTT telemetry systems.",
+    preview: "/assets/certificates/autumn-school-preview.jpg",
+    file: "/assets/certificates/autumn-school.pdf",
+  },
+  {
+    id: "nmcim-mpo",
+    category: "leadership",
+    categoryLabel: "Community Leadership",
+    date: "May 2026 – Present",
+    title: "Media & Publicity Officer (NMCIM)",
+    issuer: "Nigerian Muslim Community in Malaysia",
+    description:
+      "Appointed to direct official digital communications, event publicity, and the community web platform (nmcim.vercel.app). Builds on prior service as Treasurer managing community finances and transparent audited ledgers.",
+    preview: null,
+    file: "/assets/certificates/media-publicity-officer.pdf",
+  },
+  {
+    id: "aspire-2025",
+    category: "training",
+    categoryLabel: "Leadership Program",
+    date: "October 2025",
+    title: "ASPIRE Professionalism Programme",
+    issuer: "Alumni Synergy for Professionalism",
+    description:
+      "Completed industry-led mentorship focused on engineering leadership, stakeholder communication, and technical career readiness. Sharpened how I scope requirements, present architectural trade-offs, and lead client delivery.",
+    preview: "/assets/certificates/aspire-programme.jpeg",
+    file: "/assets/certificates/aspire-programme.jpeg",
+  },
+  {
+    id: "ifuture-2025",
+    category: "training",
+    categoryLabel: "Innovation Program",
+    date: "2025",
+    title: "iFuture Leadership & Innovation Programme",
+    issuer: "Universiti Malaysia Terengganu",
+    description:
+      "Selected to represent student engineers at the national leadership and digital innovation summit. Collaborated across disciplines on practical problem framing and sustainable technology adoption.",
+    preview: "/assets/certificates/ifuture-preview.jpg",
+    file: "/assets/certificates/ifuture.pdf",
+  },
+];
+
+export const EXPERIENCE_TIMELINE = [
+  {
+    period: "Feb 2026 – Present",
+    role: "Founder & Principal Software Engineer",
+    org: "USYYTECH SOLUTIONS",
+    detail:
+      "Leading architecture, PHP/Laravel & Java backends, Next.js web platforms, and connected IoT delivery.",
+  },
+  {
+    period: "2026 – Present",
+    role: "Software Engineer Intern",
+    org: "Ecohydrotech Solutions",
+    detail:
+      "Engineering the Survey Estimation System (SES), Leaflet GIS modules, and the Ecohydrotech Training Management System (ETMS).",
+  },
+  {
+    period: "2023 – 2027 (Expected)",
+    role: "B.Sc. Software Engineering (Honours)",
+    org: "Universiti Malaysia Terengganu",
+    detail:
+      "Three-Time Dean's List recipient and PAMERKOM 2026 1st Prize (Gold Award) winner.",
+  },
+  {
+    period: "2025 – Present",
+    role: "Media & Publicity Officer (Former Treasurer)",
+    org: "Nigerian Muslim Community in Malaysia (NMCIM)",
+    detail:
+      "Designed and launched nmcim.vercel.app; previously managed organizational finances and audited ledgers.",
+  },
+] as const;

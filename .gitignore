@@ -11,15 +11,15 @@ desktop.ini
 .idea/
 *.sublime-*
 
-# Dependencies (if you add npm later)
+# Dependencies
 node_modules/
-package-lock.json
 yarn.lock
 
-# Build outputs (if you add build process)
+# Build outputs
 dist/
 build/
 *.log
+*.tsbuildinfo
 
 # Environment variables
 .env
@@ -30,16 +30,10 @@ build/
 *.bak
 *.cache
 
-# Figma Make local prototype files (prevent interfering with static deployment)
+# Local prototype / AI scratch files
 .figma/
 .mise.toml
-src/
-public/
-package.json
 pnpm-lock.yaml
-vite.config.ts
-tsconfig.json
 CLAUDE.md
 AGENTS.md
-.gitattributes
 

@@ -1,315 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="CRl6fKg-Np1oVkegly5at6BbW-EGWl3xjqtEOeItfOs" />
-  <meta name="theme-color" content="#070b14" />
-  <script>
-    (function(){
-      try {
-        var s = localStorage.getItem('theme');
-        if (s === 'light') document.documentElement.setAttribute('data-theme', 'light');
-      } catch(e) {}
-    })();
-  </script>
-  <title>Usman Abbas Adamu | Software Engineer</title>
-  <meta name="description" content="Portfolio of Usman Abbas Adamu, a Software Engineer at Universiti Malaysia Terengganu building web platforms, backend systems, and connected IoT applications." />
-  <meta name="author" content="Usman Abbas Adamu" />
-  <link rel="canonical" href="https://www.usyy-portfolio.tech/" />
-  <meta property="og:title" content="Usman Abbas Adamu | Software Engineer" />
-  <meta property="og:description" content="Portfolio of Usman Abbas Adamu — Software Engineer specializing in web platforms, backend systems, and connected IoT applications." />
-  <meta property="og:type" content="profile" />
-  <meta property="profile:first_name" content="Usman" />
-  <meta property="profile:last_name" content="Abbas Adamu" />
-  <meta property="og:image" content="https://www.usyy-portfolio.tech/assets/img/usman-abbas-adamu.jpg" />
-  <meta property="og:image:alt" content="Usman Abbas Adamu - Software Engineer" />
-  <meta property="og:url" content="https://www.usyy-portfolio.tech/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Usman Abbas Adamu | Software Engineer" />
-  <meta name="twitter:description" content="Portfolio of Usman Abbas Adamu — Software Engineer specializing in web platforms, backend systems, and connected IoT applications." />
-  <meta name="twitter:image" content="https://www.usyy-portfolio.tech/assets/img/usman-abbas-adamu.jpg" />
-  <meta name="twitter:image:alt" content="Usman Abbas Adamu - Software Engineer" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "mainEntity": {
-        "@type": "Person",
-        "@id": "https://www.usyy-portfolio.tech/#person",
-        "name": "Usman Abbas Adamu",
-        "alternateName": ["Abbas Usman Adamu", "Fagacie"],
-        "jobTitle": "Software Engineer",
-        "description": "Software Engineer specializing in backend systems, relational database architecture, and connected IoT telemetry at Universiti Malaysia Terengganu and Eco Hydrotech Solutions.",
-        "url": "https://www.usyy-portfolio.tech/",
-        "image": [
-          {
-            "@type": "ImageObject",
-            "url": "https://www.usyy-portfolio.tech/assets/img/usman-abbas-adamu.jpg",
-            "contentUrl": "https://www.usyy-portfolio.tech/assets/img/usman-abbas-adamu.jpg",
-            "caption": "Usman Abbas Adamu - Software Engineer",
-            "name": "Usman Abbas Adamu - Software Engineer",
-            "width": 1080,
-            "height": 1080
-          },
-          "https://www.usyy-portfolio.tech/assets/img/usman-abbas-adamu.png"
-        ],
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Universiti Malaysia Terengganu"
-        },
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Eco Hydrotech Solutions"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/in/fagacie",
-          "https://github.com/Fagacie",
-          "https://x.com/fagacie_",
-          "https://www.instagram.com/fagacie_/",
-          "https://www.facebook.com/usman.abbas.10420321/"
-        ]
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="google-site-verification"
+      content="CRl6fKg-Np1oVkegly5at6BbW-EGWl3xjqtEOeItfOs"
+    />
+    <meta name="theme-color" content="#09090B" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Usman Abbas Adamu | Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Usman Abbas Adamu, Software Engineer building production web platforms, PHP/Laravel & Java backends, 3NF databases, GIS tools, and connected IoT systems."
+    />
+    <meta name="author" content="Usman Abbas Adamu" />
+    <link rel="canonical" href="https://www.usyy-portfolio.tech/" />
+    <meta property="og:title" content="Usman Abbas Adamu | Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software Engineer building production web platforms, Laravel & Java systems, normalized 3NF databases, GIS tools, and connected IoT telemetry."
+    />
+    <meta property="og:type" content="profile" />
+    <meta
+      property="og:image"
+      content="https://www.usyy-portfolio.tech/assets/usman-abbas-adamu.jpg"
+    />
+    <meta property="og:url" content="https://www.usyy-portfolio.tech/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://www.usyy-portfolio.tech/#person",
+          "name": "Usman Abbas Adamu",
+          "alternateName": ["Abbas Usman Adamu", "Fagacie"],
+          "jobTitle": "Software Engineer",
+          "url": "https://www.usyy-portfolio.tech/",
+          "sameAs": [
+            "https://www.linkedin.com/in/fagacie",
+            "https://github.com/Fagacie",
+            "https://x.com/fagacie_",
+            "https://www.instagram.com/fagacie_/"
+          ]
+        }
       }
-    }
-  </script>
-  <link rel="icon" href="assets/img/logo.png" type="image/png" sizes="512x512" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="css/style.css?v=32" />
-  <link rel="stylesheet" href="css/home.css?v=6" />
-  <link rel="stylesheet" href="css/print.css" media="print" />
-  <link rel="stylesheet" href="css/redesign.css?v=27" />
-</head>
-<body class="home-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header" id="site-header"></header>
-
-  <main id="main">
-    <!-- ══════════════════════════════════════════
-         HERO SECTION (MINIMALIST & DIRECT)
-         ══════════════════════════════════════════ -->
-    <section class="home-hero home-container" aria-labelledby="hero-heading">
-      <canvas id="networkCanvas" class="network-field-canvas" aria-hidden="true"></canvas>
-      <div class="hero-copy">
-        <h1 class="hero-title" id="hero-heading">Software Engineer</h1>
-
-        <p class="hero-role">
-          Full-Stack <span class="hero-sep" aria-hidden="true">/</span> IoT Systems
-        </p>
-
-        <p class="hero-intro">
-          Building reliable web platforms, backend systems, and connected IoT devices.
-        </p>
-
-        <div class="home-actions">
-          <a class="btn-glow-primary" href="work.html">
-            Explore Work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-          <a class="btn-glass-secondary" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-download" aria-hidden="true"></i> Résumé
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-profile">
-        <div class="profile-card-minimal">
-          <div class="profile-card-inner">
-            <picture>
-              <source srcset="assets/img/usman-abbas-adamu.png" type="image/png" />
-              <img src="assets/img/usman-abbas-adamu.jpg" alt="Usman Abbas Adamu - Software Engineer" title="Usman Abbas Adamu - Software Engineer" width="711" height="712" fetchpriority="high" />
-            </picture>
-          </div>
-          <div class="profile-location-pill">
-            <span><strong>Usman Abbas Adamu</strong></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════
-         SELECTED WORK (3 CARDS IN A LINE)
-         ══════════════════════════════════════════ -->
-    <section class="home-container home-work-section" id="selected-work" aria-labelledby="projects-heading">
-      <div class="home-section-head">
-        <div>
-          <span class="section-eyebrow">01 / Selected Work</span>
-          <h2 id="projects-heading">Selected work</h2>
-        </div>
-        <a class="link-arrow" href="work.html">All Projects (6) <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
-
-      <div class="projects-minimal-grid">
-        <!-- 01: PSM E-Learning -->
-        <article class="project-card-clean">
-          <div>
-            <div class="card-meta-top">
-              <span class="card-category-pill">Education Platform</span>
-              <span class="card-award-tag"><i class="fa-solid fa-trophy" aria-hidden="true"></i> PAMERKOM 2026 Winner</span>
-            </div>
-            <h3>PSM E-Learning System</h3>
-            <p>Full-stack learning platform engineered with role-based access, Paystack payments, and automated QR verification.</p>
-            <div class="card-tech-pills">
-              <span>Java</span>
-              <span>JSP / Servlets</span>
-              <span>MySQL</span>
-              <span>Docker</span>
-            </div>
-          </div>
-          <div class="card-action-links">
-            <a class="card-link-main" href="projects/psm-e-learning.html">Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="card-link-sub" href="https://psmels.software/landing" target="_blank" rel="noopener noreferrer">Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </div>
-        </article>
-
-        <!-- 02: Smart Campus IoT Station -->
-        <article class="project-card-clean">
-          <div>
-            <div class="card-meta-top">
-              <span class="card-category-pill">Connected Systems</span>
-              <span class="card-award-tag"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> IoT Telemetry</span>
-            </div>
-            <h3>Smart Campus IoT Station</h3>
-            <p>Environmental telemetry network streaming sensor data from a Raspberry Pi Pico W over MQTT to live dashboards.</p>
-            <div class="card-tech-pills">
-              <span>Pico W</span>
-              <span>MicroPython</span>
-              <span>MQTT</span>
-              <span>ThingSpeak</span>
-            </div>
-          </div>
-          <div class="card-action-links">
-            <a class="card-link-main" href="projects/iot-monitoring.html">Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="card-link-sub" href="https://github.com/Fagacie/smart-campus-iot-station" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-          </div>
-        </article>
-
-        <!-- 03: PKU Healthcare System -->
-        <article class="project-card-clean">
-          <div>
-            <div class="card-meta-top">
-              <span class="card-category-pill">Healthcare Management</span>
-              <span class="card-award-tag"><i class="fa-solid fa-database" aria-hidden="true"></i> Enterprise</span>
-            </div>
-            <h3>PKU Healthcare Management</h3>
-            <p>Clinic management platform organizing patient medical records, appointment scheduling, and dispensary inventory.</p>
-            <div class="card-tech-pills">
-              <span>Java</span>
-              <span>JSP / Servlets</span>
-              <span>MySQL</span>
-              <span>Apache Tomcat</span>
-            </div>
-          </div>
-          <div class="card-action-links">
-            <a class="card-link-main" href="projects/pku-management.html">Case Study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="card-link-sub" href="https://github.com/Fagacie/PKU-Management-System" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════
-         ENGINEERING CAPABILITIES (MINIMAL & SHARP)
-         ══════════════════════════════════════════ -->
-    <section class="home-capabilities-section home-container" aria-labelledby="capabilities-heading">
-      <div class="home-section-head">
-        <div>
-          <span class="section-eyebrow">Approach</span>
-          <h2 id="capabilities-heading">What I work on</h2>
-        </div>
-      </div>
-
-      <div class="capabilities-clean-grid">
-        <article class="cap-card-clean">
-          <span class="cap-number">01</span>
-          <h3>Web &amp; Backend Systems</h3>
-          <p>Architecting maintainable web platforms, role-based workflows, and relational schemas in Java, Python, and JavaScript.</p>
-        </article>
-
-        <article class="cap-card-clean">
-          <span class="cap-number">02</span>
-          <h3>Connected IoT &amp; Embedded</h3>
-          <p>Connecting microcontrollers with cloud brokers using MQTT telemetry, sensor filtering, and real-time visualization.</p>
-        </article>
-
-        <article class="cap-card-clean">
-          <span class="cap-number">03</span>
-          <h3>Applied Research &amp; AI</h3>
-          <p>Investigating machine learning baselines, cybersecurity anomaly detection, and empirical testbeds.</p>
-        </article>
-      </div>
-    </section>
-
-
-    <!-- ══════════════════════════════════════════
-         CONTACT (MINIMALIST & DIRECT)
-         ══════════════════════════════════════════ -->
-    <section class="home-contact-section home-container" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-deck-clean">
-        <div>
-          <span class="section-eyebrow">Contact</span>
-          <h2 id="contact-heading">Have a technical challenge?</h2>
-          <p>
-            I’m open to software engineering roles, internships, and thoughtful technical collaboration.
-          </p>
-        </div>
-
-        <div class="contact-clean-actions">
-          <button class="copy-email-btn" id="copyEmailBtn" type="button" aria-label="Copy email address to clipboard">
-            <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> fagacie@gmail.com</span>
-            <i class="fa-regular fa-copy" id="copyIcon" aria-hidden="true"></i>
-          </button>
-
-          <div class="contact-social-row">
-            <a class="social-pill-clean" href="https://www.linkedin.com/in/fagacie" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
-            </a>
-            <a class="social-pill-clean" href="https://github.com/Fagacie" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-            </a>
-            <a class="social-pill-clean" href="https://x.com/fagacie_" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="toast-notice" id="toastNotice" role="alert" aria-live="polite">
-    <i class="fa-solid fa-circle-check"></i>
-    <span id="toastMsg">Email copied to clipboard!</span>
-  </div>
-
-  <footer class="footer" id="site-footer"></footer>
-
-  <!-- Scripts: components.js + main.js -->
-  <script src="js/components.js?v=11"></script>
-  <script src="js/main.js?v=17"></script>
-
-  <!-- 1-Click Copy Email Controller -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const copyBtn = document.getElementById('copyEmailBtn');
-      const toast = document.getElementById('toastNotice');
-      const toastMsg = document.getElementById('toastMsg');
-      const email = 'fagacie@gmail.com';
-
-      if (copyBtn && toast) {
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard.writeText(email).then(() => {
-            toastMsg.textContent = 'Copied ' + email + ' to clipboard! 🚀';
-            toast.classList.add('is-active');
-            setTimeout(() => {
-              toast.classList.remove('is-active');
-            }, 3000);
-          }).catch(() => {
-            window.location.href = 'mailto:' + email;
-          });
-        });
-      }
-    });
-  </script>
-</body>
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
