@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { HomePage } from "@/pages/HomePage";
 import { WorkPage } from "@/pages/WorkPage";
 import { CaseStudyPage } from "@/pages/CaseStudyPage";
+import { ResearchPage } from "@/pages/ResearchPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { AwardsPage } from "@/pages/AwardsPage";
 import { ContactPage } from "@/pages/ContactPage";
@@ -54,6 +55,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: HomePage },
       { path: "work", Component: WorkPage },
+      { path: "research", Component: ResearchPage },
       { path: "about", Component: AboutPage },
       { path: "awards", Component: AwardsPage },
       { path: "contact", Component: ContactPage },

@@ -61,7 +61,6 @@ export function CaseStudyPage() {
   const prevProject = idx > 0 ? PROJECTS[idx - 1] : null;
   const nextProject = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null;
   const related = PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 2);
-  const isLive = Boolean(project.liveUrl);
 
   const stageCols =
     project.stages.length <= 2
@@ -131,11 +130,6 @@ export function CaseStudyPage() {
 
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 font-mono text-[11px] text-[#FAFAFA] backdrop-blur-md">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    isLive ? "bg-emerald-400" : "bg-amber-400"
-                  }`}
-                />
                 <span>{project.statusLabel}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 font-mono text-[11px] text-zinc-300 backdrop-blur-md">
@@ -165,6 +159,15 @@ export function CaseStudyPage() {
                     <span>{project.liveLabel || "Live Site"}</span>
                     <ExternalLink size={13} />
                   </a>
+                )}
+                {project.researchUrl && (
+                  <Link
+                    to={project.researchUrl}
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-black/60 px-5 text-xs font-medium text-[#FAFAFA] backdrop-blur-md hover:bg-black/80"
+                  >
+                    <span>IUP 2026 Research</span>
+                    <ArrowRight size={13} />
+                  </Link>
                 )}
                 {project.githubUrl && (
                   <a

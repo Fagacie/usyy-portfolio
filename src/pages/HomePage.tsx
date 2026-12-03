@@ -9,11 +9,18 @@ import {
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Download,
   Github,
   Linkedin,
 } from "lucide-react";
-import { PROFILE, PROJECTS, TECH_MARQUEE } from "@/data/portfolio";
+import {
+  AWARDS,
+  IUP_RESEARCH,
+  PROFILE,
+  PROJECTS,
+  TECH_MARQUEE,
+} from "@/data/portfolio";
 import { BorderlessProjectCard } from "@/components/BorderlessProjectCard";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -31,7 +38,7 @@ const FOCUS_AREAS = [
     title: "Full-Stack Platforms",
     description:
       "Production web applications in Laravel, PHP, React, Next.js, Vue 3, and Java with clean role-based access control.",
-    tags: ["Laravel 12", "React & Next.js", "Java EE"],
+    tags: ["Laravel 12", "React & Next.js", "Java 17"],
     slug: "etms-training-management",
   },
   {
@@ -44,19 +51,19 @@ const FOCUS_AREAS = [
   },
   {
     index: "03",
-    title: "Connected IoT Systems",
+    title: "Connected IoT & Applied Research",
     description:
-      "Raspberry Pi Pico W edge nodes polling hardware sensors and streaming live environmental telemetry over MQTT.",
-    tags: ["MicroPython", "Pico W", "MQTT"],
+      "Raspberry Pi Pico W MQTT telemetry systems alongside developing research in Artificial Intelligence and Machine Learning.",
+    tags: ["MicroPython", "MQTT", "IUP 2026"],
     slug: "smart-campus-iot",
   },
 ] as const;
 
 const HIGHLIGHTS = [
-  { value: "11", suffix: "+", label: "Shipped Builds" },
+  { value: `${PROJECTS.length}`, suffix: "", label: "Documented Builds" },
   { value: "3", suffix: "×", label: "Dean's List" },
-  { value: "1", suffix: "st", label: "PAMERKOM 2026" },
-  { value: "7", suffix: "", label: "Certificates" },
+  { value: "IUP '26", suffix: "", label: "Conference Presenter" },
+  { value: `${AWARDS.length}`, suffix: "", label: "Verified Certificates" },
 ] as const;
 
 function TypingPhrase() {
@@ -103,7 +110,6 @@ function TypingPhrase() {
 export function HomePage() {
   const [portraitFailed, setPortraitFailed] = useState(false);
 
-  // Subtle 3D tilt on hero portrait
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), {
@@ -121,11 +127,14 @@ export function HomePage() {
     my.set((e.clientY - r.top) / r.height - 0.5);
   }
 
+  const findProject = (slug: string) =>
+    PROJECTS.find((p) => p.slug === slug) ?? PROJECTS[0];
+
   const featured = [
-    { project: PROJECTS[0], span: "md:col-span-7" }, // ETMS (wide)
-    { project: PROJECTS[2], span: "md:col-span-5" }, // SES (compact)
-    { project: PROJECTS[3], span: "md:col-span-5" }, // PSM E-Learning (compact)
-    { project: PROJECTS[6], span: "md:col-span-7" }, // Smart Campus IoT (wide)
+    { project: findProject("etms-training-management"), span: "md:col-span-7" },
+    { project: findProject("survey-estimation-system"), span: "md:col-span-5" },
+    { project: findProject("psm-e-learning"), span: "md:col-span-5" },
+    { project: findProject("smart-campus-iot"), span: "md:col-span-7" },
   ];
 
   return (
@@ -147,7 +156,7 @@ export function HomePage() {
               className="lg:col-span-7"
             >
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                {PROFILE.name} &middot; {PROFILE.role}
+                {PROFILE.name}
               </p>
 
               <h1 className="mt-4 font-heading text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-[#FAFAFA]">
@@ -157,7 +166,11 @@ export function HomePage() {
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#A1A1AA]">
+              <p className="mt-4 font-mono text-xs text-zinc-400">
+                {PROFILE.role}
+              </p>
+
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#A1A1AA]">
                 {PROFILE.subheadline}
               </p>
 
@@ -240,13 +253,12 @@ export function HomePage() {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent"
                 />
 
-                {/* Frosted-Glass Bottom Bar */}
                 <div className="absolute inset-x-3.5 bottom-3.5 rounded-2xl border border-white/12 bg-black/55 px-4 py-3 backdrop-blur-md">
                   <p className="truncate font-heading text-sm font-bold text-[#FAFAFA]">
                     {PROFILE.name}
                   </p>
                   <p className="truncate text-[11px] text-zinc-300">
-                    Founder, USYYTECH SOLUTIONS
+                    B.CS (Software Engineering) Hons &middot; UMT
                   </p>
                 </div>
               </motion.div>
@@ -294,7 +306,7 @@ export function HomePage() {
                 Selected Work
               </p>
               <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA]">
-                Flagship systems shipped.
+                Major systems delivered.
               </h2>
             </div>
 
@@ -321,7 +333,39 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. CORE FOCUS (Clean Editorial 3-Column Index) */}
+      {/* 3. FEATURED RESEARCH ACHIEVEMENT (IUP 2026) */}
+      <section className="border-b border-[#27272A] py-20">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-8 rounded-2xl border border-[#27272A] bg-[#111113] p-8 sm:p-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+                Featured Research &middot; {IUP_RESEARCH.shortConference} &middot;{" "}
+                {IUP_RESEARCH.date}
+              </p>
+              <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug text-[#FAFAFA]">
+                &ldquo;{IUP_RESEARCH.paperTitle}&rdquo;
+              </h2>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
+                Presented at {IUP_RESEARCH.institution} as {IUP_RESEARCH.role}{" "}
+                with co-author and supervisor {IUP_RESEARCH.coAuthor}.
+              </p>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <Link
+                to="/research"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#FAFAFA] px-6 text-sm font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
+              >
+                <BookOpen size={15} />
+                <span>Read Research Details</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. CORE FOCUS (Clean Editorial 3-Column Index) */}
       <section className="border-b border-[#27272A] py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -385,10 +429,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. HIGHLIGHTS + CLEAN CLOSING CTA */}
+      {/* 5. VERIFIED HIGHLIGHTS + CLEAN CLOSING CTA */}
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          {/* Clean 4-Column Highlights Strip */}
           <div className="grid grid-cols-2 gap-y-8 border-b border-[#27272A] pb-14 md:grid-cols-4 md:gap-8">
             {HIGHLIGHTS.map((item, idx) => (
               <motion.div
@@ -411,14 +454,14 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Minimalist High-Contrast Closing CTA */}
           <div className="mt-14 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                Open for Engineering Roles &amp; Builds
+                Open for Software Engineering Roles, Postgraduate Research &amp;
+                Collaborations
               </p>
               <h2 className="mt-2 font-heading text-2xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA]">
-                Have a system worth building?
+                Have a system or research opportunity?
               </h2>
             </div>
 

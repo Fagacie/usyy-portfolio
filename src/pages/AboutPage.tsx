@@ -11,24 +11,26 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { AWARDS, PROFILE } from "@/data/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const TYPING_ROLES = [
-  "Full-Stack Engineer.",
-  "Laravel & Java Architect.",
-  "Spatial GIS & IoT Builder.",
+  "Software Engineering.",
+  "Full-Stack Development.",
+  "Geospatial & IoT Systems.",
+  "Applied AI & Research.",
 ] as const;
 
 const STACK_PILLS = [
   "PHP 8.4",
   "Laravel 12",
-  "Java EE",
+  "Java 17",
+  "Python",
   "React",
   "Next.js",
   "Tailwind CSS",
-  "MySQL",
+  "MySQL (3NF)",
   "Redis",
   "Docker",
   "Leaflet GIS",
@@ -40,79 +42,78 @@ interface TimelineMilestone {
   period: string;
   role: string;
   org: string;
-  tag: string;
   description: string;
   highlight: string;
+  meta?: string;
   image: string;
   imageAlt: string;
   icon: LucideIcon;
   isCurrent?: boolean;
-  link?: { label: string; href: string };
+  link?: { label: string; href: string; internal?: boolean };
 }
 
 const STORY_MILESTONES: TimelineMilestone[] = [
   {
     id: "umt",
-    period: "2023 – 2027",
-    role: "B.Sc. Software Engineering (Honours)",
-    org: "Universiti Malaysia Terengganu",
-    tag: "Education",
+    period: "2023 – March 2027 (Expected)",
+    role: "Bachelor of Computer Science (Software Engineering) with Honours",
+    org: "Universiti Malaysia Terengganu (UMT)",
     description:
-      "Grounded in software architecture, 3NF relational database engineering, algorithms, and full-stack systems delivery.",
+      "Core training in software architecture, 3NF relational database engineering, web development, algorithms, and developing interests in Artificial Intelligence, Machine Learning, and applied research.",
     highlight:
-      "Three-Time Dean's List recipient & PAMERKOM 2026 1st Prize (Gold Award) winner.",
+      "Three-time Dean's List recipient, PAMERKOM 2026 Consolation Prize recipient, and IUP 2026 conference presenter.",
     image:
       "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Laptop showing code on a dark minimalist software engineering desk",
+    imageAlt: "Software engineering workstation",
     icon: GraduationCap,
+    link: { label: "IUP 2026 Research Presentation", href: "/research", internal: true },
   },
   {
     id: "nmcim",
     period: "2025 – Present",
     role: "Media & Publicity Officer (Former Treasurer)",
-    org: "NMCIM",
-    tag: "Leadership",
+    org: "Nigerian Muslim Community in Malaysia (NMCIM)",
     description:
-      "Designed and launched the official nmcim.vercel.app community platform to centralize announcements, student onboarding, and events.",
+      "Directing official digital communications, publicity materials, and the community web platform (nmcim.vercel.app) since May 2026.",
     highlight:
-      "Previously served as Treasurer managing organization finances and audited ledgers.",
+      "Previously served as Treasurer (2025 – April 2026), managing organizational budgets and audited financial records.",
     image:
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Collaborative leadership and digital media design workspace",
+    imageAlt: "Community leadership and digital communications collaboration",
     icon: Users,
     link: { label: "nmcim.vercel.app", href: "https://nmcim.vercel.app" },
   },
   {
-    id: "ecohydrotech",
-    period: "2026 – Present",
-    role: "Software Engineer Intern",
-    org: "Ecohydrotech Solutions",
-    tag: "Industry",
-    description:
-      "Engineered the Survey Estimation System (SES) with interactive Leaflet spatial GIS modules for field quoting and mapping workflows.",
-    highlight:
-      "Architected the Ecohydrotech Training Management System (ETMS) for cohorts and certificates.",
-    image:
-      "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Topographic map and spatial GIS engineering visualization",
-    icon: MapIcon,
-  },
-  {
     id: "usyytech",
     period: "Feb 2026 – Present",
-    role: "Founder & Principal Software Engineer",
+    role: "Founder & Software Engineer",
     org: "USYYTECH SOLUTIONS",
-    tag: "Current Venture",
     description:
-      "Leading system architecture, PHP/Laravel & Java backends, Next.js web platforms, and connected IoT delivery from discovery to launch.",
+      "Building full-stack web platforms, PHP/Laravel and Java backends, normalized 3NF databases, and connected IoT software for real-world clients.",
     highlight:
-      "Delivering production-grade web, GIS, and automation systems for real-world clients.",
+      "Delivering maintainable software systems from requirements scoping through production deployment.",
     image:
       "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Modern dark software engineering workstation displaying production code",
+    imageAlt: "Modern software engineering code workspace",
     icon: Building2,
-    isCurrent: true,
     link: { label: "usyytechsolutions.vercel.app", href: PROFILE.agencyUrl },
+  },
+  {
+    id: "ecohydrotech",
+    period: "August 2026 – Present (Ongoing)",
+    role: "Software Engineering Intern",
+    org: "Eco Hydrotech Solutions Sdn. Bhd.",
+    description:
+      "Ongoing industrial training developing two production systems: the Survey Estimation System (SES) for SBES survey planning, distance/time estimation, geospatial mapping, and drone mapping estimation; and the Eco HydroTech Training Management System (ETMS) for sessions, instructors, bookings, modules, payments, and digital certification.",
+    highlight:
+      "Completed UMT industrial training progress assessment; placement remains active.",
+    meta: "Company Supervisor: Assoc. Prof. Dr. Effi Helmy Ariffin · Faculty Supervisor: Dr. Siti NurFarahim Binti Shaharudin · Technical Guidance: Dr. Nurul Hidayah Binti Mat Zaki",
+    image:
+      "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Geospatial mapping and hydrographic survey planning visualization",
+    icon: MapIcon,
+    isCurrent: true,
+    link: { label: "Explore SES & ETMS Builds", href: "/work", internal: true },
   },
 ];
 
@@ -172,14 +173,7 @@ function TimelinePhoto({ milestone }: { milestone: TimelineMilestone }) {
   return (
     <div className="photo-card group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#27272A] bg-[#111113] shadow-lg">
       {failed ? (
-        <div
-          className="relative flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(250,250,250,0.08) 1px, transparent 1px)",
-            backgroundSize: "20px 20px",
-          }}
-        >
+        <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#27272A] bg-[#09090B] text-[#FAFAFA]">
             <Icon size={22} />
           </div>
@@ -209,7 +203,6 @@ function TimelinePhoto({ milestone }: { milestone: TimelineMilestone }) {
 }
 
 export function AboutPage() {
-  // Scroll-linked Story Timeline center rail fill
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: timelineProgress } = useScroll({
     target: timelineRef,
@@ -223,7 +216,7 @@ export function AboutPage() {
 
   return (
     <div className="bg-[#09090B] text-[#FAFAFA]">
-      {/* 1. CLEAN CENTERED EDITORIAL HERO + SEAMLESS MARQUEE */}
+      {/* 1. CLEAN CENTERED EDITORIAL HERO + ACADEMIC SUMMARY + MARQUEE */}
       <section className="relative overflow-hidden border-b border-[#27272A]">
         <div
           aria-hidden="true"
@@ -238,7 +231,7 @@ export function AboutPage() {
             className="mx-auto max-w-3xl text-center"
           >
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-              About
+              About &middot; {PROFILE.name}
             </p>
 
             <h1 className="mt-4 font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05] text-[#FAFAFA]">
@@ -247,14 +240,53 @@ export function AboutPage() {
 
             <TypingRoles />
 
-            <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#A1A1AA]">
-              I design normalized 3NF data models, dependable Laravel &amp; Java
-              backends, and clean interfaces teams can rely on long after launch.
+            <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#A1A1AA]">
+              Final-year Software Engineering student focused on dependable web
+              platforms, 3NF data modeling, and geospatial/IoT software, with
+              developing academic and research interests in Artificial
+              Intelligence and Machine Learning.
             </p>
           </motion.div>
 
-          {/* Clean Seamless Tech Marquee */}
-          <div className="mt-16 border-t border-[#27272A]/80 pt-10">
+          {/* Compact Verified Academic Profile Strip */}
+          <div className="mt-12 grid grid-cols-1 gap-4 rounded-2xl border border-[#27272A] bg-[#111113] p-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+                Programme
+              </p>
+              <p className="mt-1 text-sm font-medium text-[#FAFAFA]">
+                {PROFILE.academic.degree}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+                Institution
+              </p>
+              <p className="mt-1 text-sm font-medium text-[#FAFAFA]">
+                {PROFILE.academic.institution}
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+                Study Period
+              </p>
+              <p className="mt-1 text-sm font-medium text-[#FAFAFA]">
+                {PROFILE.academic.entryYear} &ndash;{" "}
+                {PROFILE.academic.expectedGraduation} (Expected)
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+                Academic Recognition
+              </p>
+              <p className="mt-1 font-heading text-lg font-bold text-[#FAFAFA]">
+                {PROFILE.academic.honour}
+              </p>
+            </div>
+          </div>
+
+          {/* Seamless Tech Marquee */}
+          <div className="mt-14 border-t border-[#27272A]/80 pt-10">
             <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]">
               <div className="animate-marquee flex items-center">
                 {[0, 1].map((dup) => (
@@ -282,34 +314,36 @@ export function AboutPage() {
       {/* 2. STORY TIMELINE JOURNEY */}
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          {/* Centered Header */}
           <div className="mx-auto mb-16 max-w-2xl text-center">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
               Journey
             </p>
             <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA]">
-              Experience, education &amp; leadership.
+              Education, internship &amp; leadership.
             </h2>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/awards"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#111113] px-4 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-zinc-500 hover:text-[#FAFAFA]"
               >
-                <span>View 7 certificates</span>
+                <span>View {AWARDS.length} verified certificates</span>
+                <ArrowRight size={13} />
+              </Link>
+              <Link
+                to="/research"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#111113] px-4 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-zinc-500 hover:text-[#FAFAFA]"
+              >
+                <span>IUP 2026 Research</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
           </div>
 
-          {/* Alternating Timeline Container */}
           <div ref={timelineRef} className="relative">
-            {/* Base Rail */}
             <div
               aria-hidden="true"
               className="absolute top-0 bottom-0 left-4 w-px bg-[#27272A] md:left-1/2 md:-translate-x-1/2"
             />
-
-            {/* Animated Scroll Progress Rail */}
             <motion.div
               aria-hidden="true"
               style={{ scaleY: smoothScaleY }}
@@ -329,7 +363,6 @@ export function AboutPage() {
                     transition={{ duration: 0.45, ease: EASE }}
                     className="relative grid grid-cols-1 items-center gap-6 pl-12 md:grid-cols-2 md:gap-14 md:pl-0"
                   >
-                    {/* Rail Milestone Dot */}
                     <div
                       aria-hidden="true"
                       className="absolute top-6 left-4 z-10 -translate-x-1/2 md:top-1/2 md:left-1/2 md:-translate-y-1/2"
@@ -343,7 +376,6 @@ export function AboutPage() {
                       )}
                     </div>
 
-                    {/* Photo Column */}
                     <div
                       className={
                         photoOnLeft ? "md:order-1 md:pr-4" : "md:order-2 md:pl-4"
@@ -352,7 +384,6 @@ export function AboutPage() {
                       <TimelinePhoto milestone={milestone} />
                     </div>
 
-                    {/* Story Content Column */}
                     <div
                       className={
                         photoOnLeft ? "md:order-2 md:pl-4" : "md:order-1 md:pr-4"
@@ -384,18 +415,34 @@ export function AboutPage() {
                         {milestone.highlight}
                       </p>
 
+                      {milestone.meta && (
+                        <p className="mt-3 border-t border-[#27272A]/80 pt-3 font-mono text-[11px] leading-relaxed text-zinc-500">
+                          {milestone.meta}
+                        </p>
+                      )}
+
                       {milestone.link && (
                         <div className="mt-4">
-                          <a
-                            href={milestone.link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FAFAFA] transition-colors hover:text-zinc-300"
-                          >
-                            <Globe size={13} className="text-[#A1A1AA]" />
-                            <span>{milestone.link.label}</span>
-                            <ArrowUpRight size={13} />
-                          </a>
+                          {milestone.link.internal ? (
+                            <Link
+                              to={milestone.link.href}
+                              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FAFAFA] transition-colors hover:text-zinc-300"
+                            >
+                              <span>{milestone.link.label}</span>
+                              <ArrowRight size={13} />
+                            </Link>
+                          ) : (
+                            <a
+                              href={milestone.link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FAFAFA] transition-colors hover:text-zinc-300"
+                            >
+                              <Globe size={13} className="text-[#A1A1AA]" />
+                              <span>{milestone.link.label}</span>
+                              <ArrowUpRight size={13} />
+                            </a>
+                          )}
                         </div>
                       )}
                     </div>
@@ -406,13 +453,14 @@ export function AboutPage() {
           </div>
 
           {/* 3. Closing Résumé CTA */}
-          <div className="mt-24 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#27272A] bg-[#111113] p-8 sm:flex-row sm:items-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
+          <div className="mt-24 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#27272A] bg-[#111113] p-8 sm:flex-row sm:items-center">
             <div>
               <h3 className="font-heading text-xl font-bold text-[#FAFAFA]">
                 Want a copy of my résumé?
               </h3>
               <p className="mt-1 text-sm text-[#A1A1AA]">
-                Full engineering summary, education, and project links.
+                Full engineering summary, academic profile, research, and project
+                links.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

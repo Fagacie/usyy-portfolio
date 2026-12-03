@@ -24,41 +24,142 @@ export interface ProjectItem {
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
+  researchUrl?: string;
   stages: ProjectStage[];
   deliverables: Array<{ title: string; description: string }>;
   decisions: Array<{ challenge: string; decision: string }>;
 }
 
+export type AwardCategory =
+  | "research"
+  | "competition"
+  | "academic"
+  | "development"
+  | "leadership";
+
 export interface AwardItem {
   id: string;
-  category: "competition" | "academic" | "training" | "leadership";
+  category: AwardCategory;
   categoryLabel: string;
   date: string;
   title: string;
   issuer: string;
   description: string;
+  paperTitle?: string;
   preview: string | null;
   file: string | null;
+  certRoute?: string;
 }
 
 export const PROFILE = {
   name: "Usman Abbas Adamu",
   shortName: "Usman",
-  role: "Software Engineer",
+  monogram: "UA",
+  role: "Software Engineering | Software Development | AI & ML | Research",
   headline: "I build dependable software systems.",
   subheadline:
-    "Full-stack web platforms, PHP/Laravel & Java backends, 3NF databases, GIS tools, and connected IoT systems.",
+    "Final-year Software Engineering student at Universiti Malaysia Terengganu building full-stack platforms, geospatial tools, and IoT systems, with developing interests in Artificial Intelligence, Machine Learning, and applied research.",
   location: "Kano State, Nigeria",
-  email: "fagacie@gmail.com",
+  email: "abbasusman561@gmail.com",
   resumeUrl: "/assets/resume.pdf",
   portrait: "/assets/usman-abbas-adamu.png",
   agencyUrl: "https://usyytechsolutions.vercel.app/",
+  academic: {
+    degree: "Bachelor of Computer Science (Software Engineering) with Honours",
+    institution: "Universiti Malaysia Terengganu (UMT)",
+    entryYear: "2023",
+    expectedGraduation: "March 2027",
+    honour: "3× Dean's List",
+  },
   socials: {
     github: "https://github.com/Fagacie",
     linkedin: "https://www.linkedin.com/in/fagacie",
     x: "https://x.com/fagacie_",
     instagram: "https://www.instagram.com/fagacie_/",
   },
+} as const;
+
+export const IUP_RESEARCH = {
+  conference:
+    "3rd International Undergraduate and Postgraduate Conference on Engineering, Technology and Science (IUP 2026)",
+  shortConference: "IUP 2026",
+  institution: "Universiti Malaysia Terengganu",
+  date: "11–12 November 2026",
+  paperTitle:
+    "From Registration to Certification: Design and Implementation of an Integrated E-Learning Platform for Professional Training",
+  role: "Presenter",
+  coAuthor: "Prof. Ts. Dr. Muhammad Suzuri Hitam",
+  coAuthorRole: "Co-author & Research Supervisor, Dean of FSKM, UMT",
+  statusNote:
+    "Presented at IUP 2026 (Universiti Malaysia Terengganu). Publication status is currently unconfirmed.",
+  relatedProjectSlug: "psm-e-learning",
+  relatedProjectTitle: "PSM E-Learning Management System",
+  abstract:
+    "This paper documents the software engineering design, relational 3NF data modeling, role-based access control, payment integration, and verifiable digital certification pipeline developed for an integrated professional training platform. Originating from the PSM E-Learning Management System final year project, the work evaluates how unifying registration, course delivery, assessment tracking, and SHA-256 QR-verified PDF certification eliminates fragmented administrative workflows.",
+  evolutionSteps: [
+    {
+      step: "01",
+      title: "Engineering Problem Framing",
+      detail:
+        "Identified administrative fragmentation across trainee registration, tuition verification, course progression, and manual certificate issuance during the PSM final year project.",
+    },
+    {
+      step: "02",
+      title: "System Architecture & Implementation",
+      detail:
+        "Engineered a containerized Java 17 MVC platform with strict 3-tier RBAC, normalized 3NF MySQL persistence, Paystack payment webhooks, and QR-verifiable PDF certificates.",
+    },
+    {
+      step: "03",
+      title: "PAMERKOM 2026 Evaluation",
+      detail:
+        "Exhibited the working system at PAMERKOM 2026 (PITA) and received a Consolation Prize in the Final Year Project Competition, validating its practical engineering rigor.",
+    },
+    {
+      step: "04",
+      title: "IUP 2026 Conference Presentation",
+      detail:
+        "Formalized the system architecture and workflow methodology with supervisor Prof. Ts. Dr. Muhammad Suzuri Hitam and presented the paper at IUP 2026.",
+    },
+  ],
+  certificates: [
+    {
+      id: "iup-2026-appreciation",
+      title: "Certificate of Appreciation (Research Paper Contribution)",
+      recipient: "Usman Abbas Adamu & Prof. Ts. Dr. Muhammad Suzuri Hitam",
+      date: "11–12 November 2026",
+      file: "/assets/certificates/article_author_certificate_IUP.pdf",
+      certRoute: "/cert/iup-appreciation",
+    },
+    {
+      id: "iup-2026-presenter",
+      title: "Certificate of Participation (Presenter)",
+      recipient: "Usman Abbas Adamu",
+      date: "11–12 November 2026",
+      file: "/assets/certificates/presenter_IUP.pdf",
+      certRoute: "/cert/iup-presenter",
+    },
+  ],
+  photos: [
+    {
+      src: "/assets/research/iup-2026-architecture-presentation.jpeg",
+      caption:
+        "Presenting the methodology and three-tier architecture of the integrated e-learning platform at IUP 2026.",
+      orientation: "portrait" as const,
+    },
+    {
+      src: "/assets/research/iup-2026-session-presentation.jpeg",
+      caption:
+        "Oral presentation session outlining the professional training workflows and system stakeholders.",
+      orientation: "portrait" as const,
+    },
+    {
+      src: "/assets/research/iup-2026-conference-group.jpeg",
+      caption:
+        "Conference delegates, faculty, and presenters at IUP 2026, Universiti Malaysia Terengganu.",
+      orientation: "landscape" as const,
+    },
+  ],
 } as const;
 
 export const TECH_MARQUEE = [
@@ -83,16 +184,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "etms-training-management",
     code: "01",
-    title: "Ecohydrotech Training Management System (ETMS)",
-    shortTitle: "Ecohydrotech Training System (ETMS)",
+    title: "Eco HydroTech Training Management System (ETMS)",
+    shortTitle: "Eco HydroTech Training System (ETMS)",
     category: "Web & Software",
-    subcategory: "Enterprise Training & Learning Platform",
-    statusLabel: "Active Engineering",
-    timeline: "2026",
+    subcategory: "Professional Training Management Platform",
+    statusLabel: "Ongoing Internship",
+    timeline: "Aug 2026 – Present",
     shortOutcome:
-      "Full-stack training platform managing sessions, modules, payments, and certificates.",
+      "Training management platform covering sessions, instructors, bookings, modules, payments, and digital certification.",
     summary:
-      "Full-stack training management platform uniting session bookings, independent learning modules, payments, and verifiable certificates.",
+      "Professional training management platform developed during industrial training at Eco Hydrotech Solutions Sdn. Bhd., supporting training sessions, instructor management, customer registration, bookings, module access, payment integration, and digital certification.",
     challenge:
       "Organizations running scheduled training cohorts and self-paced modules needed a single system to manage registrations, entitlements, payments, and credentials.",
     solution:
@@ -211,16 +312,16 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "survey-estimation-system",
     code: "03",
-    title: "Hydrographic Survey Estimation System (SES)",
+    title: "Survey Estimation System (SES)",
     shortTitle: "Survey Estimation System (SES)",
     category: "GIS & IoT",
     subcategory: "Hydrographic & Geospatial Estimation Software",
-    statusLabel: "Active Engineering",
-    timeline: "2026",
+    statusLabel: "Ongoing Internship",
+    timeline: "Aug 2026 – Present",
     shortOutcome:
-      "Geospatial platform automating marine survey planning and cost estimation.",
+      "Hydrographic survey planning platform for SBES workflows, distance/time estimation, geospatial mapping, and drone mapping estimation.",
     summary:
-      "Web-based engineering platform digitizing hydrographic survey line planning, duration modeling, vessel allocation, and automated PDF cost quotations.",
+      "Digital engineering platform developed at Eco Hydrotech Solutions Sdn. Bhd. supporting SBES survey planning, survey distance and time estimation, geospatial mapping, drone mapping estimation, and repeatable engineering calculation workflows.",
     challenge:
       "Marine survey teams spent days calculating MBES, SBES, and ADCP expedition durations and quotations across manual spreadsheets.",
     solution:
@@ -298,10 +399,10 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "PSM E-Learning Platform",
     category: "Web & Software",
     subcategory: "Full-Stack Educational Platform",
-    statusLabel: "Live · 1st Prize",
-    timeline: "Aug 2025 – Jan 2026",
+    statusLabel: "Live · IUP 2026 & PAMERKOM",
+    timeline: "Aug 2025 – Jul 2026",
     shortOutcome:
-      "Role-based learning portal with Paystack checkout and QR certificates.",
+      "Role-based learning portal with Paystack checkout and QR certificates. Presented at IUP 2026.",
     summary:
       "Full-stack learning management platform with 3-tier RBAC, Paystack tuition checkout, structured assessments, and SHA-256 QR-verifiable PDF certificates.",
     challenge:
@@ -309,7 +410,7 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Built a multi-tier Java 17 MVC web app (JSP/Servlets + 3NF MySQL 8.0 + Docker) integrating Paystack webhooks and automated QR certificate verification.",
     outcome:
-      "Deployed live in Docker and awarded 1st Prize (Gold Award) at the PAMERKOM 2026 Project Showcase.",
+      "Deployed live in Docker, awarded Consolation Prize at PAMERKOM 2026 Final Year Project Competition, and presented as a research paper at IUP 2026.",
     pills: ["Java 17", "MySQL", "Docker"],
     technologies: ["Java 17", "JSP & Servlets", "MySQL 8.0 (3NF)", "Paystack API", "Docker", "Tomcat"],
     image:
@@ -317,6 +418,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://psmels.software/landing",
     liveLabel: "Launch Live Platform",
     githubUrl: "https://github.com/Fagacie/psm-elms",
+    researchUrl: "/research",
     stages: [
       {
         stageNumber: "01",
@@ -830,118 +932,182 @@ export const PROJECTS: ProjectItem[] = [
 
 export const AWARDS: AwardItem[] = [
   {
-    id: "pamerkom-2026",
-    category: "competition",
-    categoryLabel: "1st Prize · Gold Award",
-    date: "July 2026",
-    title: "PAMERKOM 2026 Project Showcase (1st Prize)",
-    issuer: "Faculty of Computer Science & Mathematics, UMT",
+    id: "iup-2026-appreciation",
+    category: "research",
+    categoryLabel: "Research & Conference Presentations",
+    date: "11–12 November 2026",
+    title: "Certificate of Appreciation — IUP 2026 Research Paper",
+    issuer:
+      "3rd International Undergraduate & Postgraduate Conference on Engineering, Technology & Science (IUP 2026), UMT",
+    paperTitle:
+      "From Registration to Certification: Design and Implementation of an Integrated E-Learning Platform for Professional Training",
     description:
-      "Awarded 1st Prize (Gold Award) for the PSM E-Learning Management System, recognized for full-stack architecture and user-experience rigor. The judging panel highlighted its normalized 3NF schema, role-based workflow clarity, and production readiness.",
+      "Jointly awarded with Prof. Ts. Dr. Muhammad Suzuri Hitam in recognition of the research paper presented at IUP 2026.",
+    preview: null,
+    file: "/assets/certificates/article_author_certificate_IUP.pdf",
+    certRoute: "/cert/iup-appreciation",
+  },
+  {
+    id: "iup-2026-presenter",
+    category: "research",
+    categoryLabel: "Research & Conference Presentations",
+    date: "11–12 November 2026",
+    title: "Certificate of Participation — IUP 2026 Presenter",
+    issuer:
+      "3rd International Undergraduate & Postgraduate Conference on Engineering, Technology & Science (IUP 2026), UMT",
+    description:
+      "Recognising participation as a Presenter at the 3rd International Undergraduate and Postgraduate Conference on Engineering, Technology and Science.",
+    preview: null,
+    file: "/assets/certificates/presenter_IUP.pdf",
+    certRoute: "/cert/iup-presenter",
+  },
+  {
+    id: "pamerkom-2026-consolation",
+    category: "competition",
+    categoryLabel: "Competitions & Awards",
+    date: "2 July 2026",
+    title: "Consolation Prize — PAMERKOM 2026 Final Year Project Competition",
+    issuer:
+      "Universiti Malaysia Terengganu (in conjunction with Cisco Country Digital Acceleration Program CDA-UMT)",
+    description:
+      "Awarded Consolation Prize in the PAMERKOM 2026 Final Year Project Competition for the PSM E-Learning System.",
     preview: "/assets/certificates/consolation-prize-preview.jpg",
+    file: "/assets/certificates/consolation-prize.pdf",
+    certRoute: "/cert/pamerkom-consolation",
+  },
+  {
+    id: "pamerkom-2026-participation",
+    category: "competition",
+    categoryLabel: "Competitions & Awards",
+    date: "2 July 2026",
+    title: "Certificate of Participation — PAMERKOM 2026 Final Year Project Exhibition",
+    issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
+    description:
+      "Recognising active participation and exhibition of the PSM E-Learning System at PAMERKOM 2026 (Pameran Projek Ilmiah Tahun Akhir, PITA).",
+    preview: null,
     file: "/assets/certificates/pamerkom-2026.pdf",
+    certRoute: "/cert/pamerkom-participation",
   },
   {
     id: "deans-sem4",
     category: "academic",
-    categoryLabel: "Academic Honor",
+    categoryLabel: "Academic Recognition",
     date: "Semester II · 2024/2025",
-    title: "Dean's List Award (Semester 4)",
-    issuer: "Faculty of Computer Science & Mathematics, UMT",
+    title: "Dean's Award Certificate — Semester II (2024/2025)",
+    issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
     description:
-      "Earned Dean's List distinction for top academic performance across software architecture, web engineering, and systems coursework. Part of Three-Time Dean's List recognition maintained alongside active industry and community engineering.",
+      "Conferred by the University Senate for outstanding academic performance in Bachelor of Computer Science (Software Engineering) with Honours.",
     preview: "/assets/certificates/dean-list-sem4.jpeg",
     file: "/assets/certificates/dean-list-sem4.jpeg",
+    certRoute: "/cert/deans-sem4",
   },
   {
     id: "deans-sem3",
     category: "academic",
-    categoryLabel: "Academic Honor",
+    categoryLabel: "Academic Recognition",
     date: "Semester I · 2024/2025",
-    title: "Dean's List Award (Semester 3)",
-    issuer: "Faculty of Computer Science & Mathematics, UMT",
+    title: "Dean's Award Certificate — Semester I (2024/2025)",
+    issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
     description:
-      "Recognized on the Dean's Honor Roll for sustained excellence in algorithms, data structures, and relational database design. Established the engineering foundation applied across subsequent Laravel, Java, and GIS builds.",
+      "Conferred by the University Senate for outstanding academic performance in Bachelor of Computer Science (Software Engineering) with Honours.",
     preview: "/assets/certificates/dean-list-sem3.jpeg",
     file: "/assets/certificates/dean-list-sem3.jpeg",
+    certRoute: "/cert/deans-sem3",
   },
   {
-    id: "autumn-school",
-    category: "training",
-    categoryLabel: "Technical Program",
-    date: "October 2025",
-    title: "Autumn School: Marine Robotics & Sensing",
-    issuer: "International Marine Robotics Program",
+    id: "autumn-school-2025",
+    category: "development",
+    categoryLabel: "Professional Development",
+    date: "3–6 November 2025",
+    title: "International Autumn School 2025: Economic Evaluation of Health Informatics Systems",
+    issuer: "Samarkand State University & University of Georgia (USA)",
     description:
-      "Completed intensive technical training covering autonomous underwater vehicles (AUVs), acoustic telemetry, and field sensor pipelines. Directly strengthened my hardware-to-cloud thinking for embedded MicroPython and MQTT telemetry systems.",
+      "Certificate of Participation in the international academic programme on economic evaluation methods for health informatics systems.",
     preview: "/assets/certificates/autumn-school-preview.jpg",
     file: "/assets/certificates/autumn-school.pdf",
+    certRoute: "/cert/autumn-school",
+  },
+  {
+    id: "aspire-2025",
+    category: "development",
+    categoryLabel: "Professional Development",
+    date: "October 2025",
+    title: "ASPIRE 2025 Professionalism Programme",
+    issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
+    description:
+      "Alumni Synergy for Professionalism, Impact & Readiness Enhancement focusing on career readiness and engineering communication.",
+    preview: "/assets/certificates/aspire-programme.jpeg",
+    file: "/assets/certificates/aspire-programme.jpeg",
+    certRoute: "/cert/aspire",
+  },
+  {
+    id: "aspire-2025-resume",
+    category: "development",
+    categoryLabel: "Professional Development",
+    date: "11 October 2025",
+    title: "Certificate of Appreciation — ASPIRE 2025 Resume Contest",
+    issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
+    description:
+      "Recognising active participation in the ASPIRE 2025 Resume Contest organised by FSKM, UMT.",
+    preview: "/assets/certificates/aspire-programme-2.jpeg",
+    file: "/assets/certificates/aspire-programme-2.jpeg",
+    certRoute: "/cert/aspire-resume",
+  },
+  {
+    id: "ifuture-2025",
+    category: "development",
+    categoryLabel: "Professional Development",
+    date: "26 June 2025",
+    title: "iFuture @ Universiti Malaysia Terengganu",
+    issuer: "International Centre, Universiti Malaysia Terengganu",
+    description:
+      "Certificate of Appreciation for participating in the iFuture @ UMT student leadership and innovation programme.",
+    preview: "/assets/certificates/ifuture-preview.jpg",
+    file: "/assets/certificates/ifuture.pdf",
+    certRoute: "/cert/ifuture",
   },
   {
     id: "nmcim-mpo",
     category: "leadership",
-    categoryLabel: "Community Leadership",
+    categoryLabel: "Leadership & Community Service",
     date: "May 2026 – Present",
-    title: "Media & Publicity Officer (NMCIM)",
+    title: "Media & Publicity Officer — NMCIM",
     issuer: "Nigerian Muslim Community in Malaysia",
     description:
-      "Appointed to direct official digital communications, event publicity, and the community web platform (nmcim.vercel.app). Builds on prior service as Treasurer managing community finances and transparent audited ledgers.",
+      "Directing official digital communications, publicity materials, and the community web platform (nmcim.vercel.app); previously served as Treasurer (2025 – April 2026).",
     preview: null,
     file: "/assets/certificates/media-publicity-officer.pdf",
-  },
-  {
-    id: "aspire-2025",
-    category: "training",
-    categoryLabel: "Leadership Program",
-    date: "October 2025",
-    title: "ASPIRE Professionalism Programme",
-    issuer: "Alumni Synergy for Professionalism",
-    description:
-      "Completed industry-led mentorship focused on engineering leadership, stakeholder communication, and technical career readiness. Sharpened how I scope requirements, present architectural trade-offs, and lead client delivery.",
-    preview: "/assets/certificates/aspire-programme.jpeg",
-    file: "/assets/certificates/aspire-programme.jpeg",
-  },
-  {
-    id: "ifuture-2025",
-    category: "training",
-    categoryLabel: "Innovation Program",
-    date: "2025",
-    title: "iFuture Leadership & Innovation Programme",
-    issuer: "Universiti Malaysia Terengganu",
-    description:
-      "Selected to represent student engineers at the national leadership and digital innovation summit. Collaborated across disciplines on practical problem framing and sustainable technology adoption.",
-    preview: "/assets/certificates/ifuture-preview.jpg",
-    file: "/assets/certificates/ifuture.pdf",
+    certRoute: "/cert/nmcim",
   },
 ];
 
 export const EXPERIENCE_TIMELINE = [
   {
+    period: "August 2026 – Present",
+    role: "Software Engineering Intern",
+    org: "Eco Hydrotech Solutions Sdn. Bhd.",
+    detail:
+      "Ongoing industrial training developing the Survey Estimation System (SES) and Eco HydroTech Training Management System (ETMS) under Assoc. Prof. Dr. Effi Helmy Ariffin (company supervisor), Dr. Siti NurFarahim Binti Shaharudin (faculty supervisor), and Dr. Nurul Hidayah Binti Mat Zaki (technical guidance).",
+  },
+  {
     period: "Feb 2026 – Present",
-    role: "Founder & Principal Software Engineer",
+    role: "Founder & Software Engineer",
     org: "USYYTECH SOLUTIONS",
     detail:
-      "Leading architecture, PHP/Laravel & Java backends, Next.js web platforms, and connected IoT delivery.",
+      "Building full-stack web platforms, PHP/Laravel & Java backends, normalized 3NF databases, and connected IoT software for real-world clients.",
   },
   {
-    period: "2026 – Present",
-    role: "Software Engineer Intern",
-    org: "Ecohydrotech Solutions",
+    period: "2023 – March 2027 (Expected)",
+    role: "Bachelor of Computer Science (Software Engineering) with Honours",
+    org: "Universiti Malaysia Terengganu (UMT)",
     detail:
-      "Engineering the Survey Estimation System (SES), Leaflet GIS modules, and the Ecohydrotech Training Management System (ETMS).",
-  },
-  {
-    period: "2023 – 2027 (Expected)",
-    role: "B.Sc. Software Engineering (Honours)",
-    org: "Universiti Malaysia Terengganu",
-    detail:
-      "Three-Time Dean's List recipient and PAMERKOM 2026 1st Prize (Gold Award) winner.",
+      "Three-time Dean's List recipient, PAMERKOM 2026 Consolation Prize recipient, and IUP 2026 research conference presenter.",
   },
   {
     period: "2025 – Present",
     role: "Media & Publicity Officer (Former Treasurer)",
     org: "Nigerian Muslim Community in Malaysia (NMCIM)",
     detail:
-      "Designed and launched nmcim.vercel.app; previously managed organizational finances and audited ledgers.",
+      "Designed and launched nmcim.vercel.app; previously managed organizational budgets and audited financial records as Treasurer (2025 – April 2026).",
   },
 ] as const;

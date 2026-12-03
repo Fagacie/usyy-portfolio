@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
 import {
   AnimatePresence,
   motion,
@@ -6,6 +7,7 @@ import {
   useSpring,
 } from "motion/react";
 import {
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -14,17 +16,18 @@ import {
   FileText,
   X,
 } from "lucide-react";
-import { AWARDS, type AwardItem } from "@/data/portfolio";
+import { AWARDS, type AwardCategory, type AwardItem } from "@/data/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const AWARD_TABS = [
-  { id: "all", label: "All (7)" },
-  { id: "competition", label: "Awards" },
-  { id: "academic", label: "Academic" },
-  { id: "training", label: "Programs" },
-  { id: "leadership", label: "Leadership" },
-] as const;
+const AWARD_TABS: Array<{ id: "all" | AwardCategory; label: string }> = [
+  { id: "all", label: `All (${AWARDS.length})` },
+  { id: "research", label: "Research & Conferences" },
+  { id: "competition", label: "Competitions & Awards" },
+  { id: "academic", label: "Academic Recognition" },
+  { id: "development", label: "Professional Development" },
+  { id: "leadership", label: "Leadership & Service" },
+];
 
 function CertificateDisplay({
   item,
@@ -35,6 +38,7 @@ function CertificateDisplay({
 }) {
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = Boolean(item.preview) && !imgFailed;
+  const isPdfOnly = !showImage && Boolean(item.file?.endsWith(".pdf"));
 
   return (
     <button
@@ -51,20 +55,38 @@ function CertificateDisplay({
           onError={() => setImgFailed(true)}
           className="max-h-[380px] w-full rounded-xl object-contain shadow-2xl transition-transform duration-500 ease-out group-hover:scale-[1.015]"
         />
+      ) : isPdfOnly && item.file ? (
+        <div className="w-full max-w-md overflow-hidden rounded-xl border border-[#27272A] bg-[#111113] shadow-2xl transition-colors group-hover:border-zinc-500">
+          <div className="hidden sm:block">
+            <iframe
+              src={`${item.file}#toolbar=0&navpanes=0&scrollbar=0`}
+              title={item.title}
+              className="pointer-events-none h-[320px] w-full bg-white"
+            />
+          </div>
+          <div className="flex aspect-[4/3] flex-col justify-between p-6 sm:hidden">
+            <div className="flex items-center justify-between">
+              <FileText size={20} className="text-[#FAFAFA]" />
+              <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                PDF
+              </span>
+            </div>
+            <div>
+              <p className="font-heading text-lg font-bold tracking-tight text-[#FAFAFA]">
+                {item.title}
+              </p>
+              <p className="mt-1.5 font-mono text-xs text-zinc-500">
+                {item.date}
+              </p>
+            </div>
+          </div>
+        </div>
       ) : (
-        <div className="flex aspect-[4/3] w-full max-w-md flex-col justify-between rounded-xl border border-[#27272A] bg-[#111113] p-7 shadow-xl transition-colors group-hover:border-zinc-500">
-          <div className="flex items-center justify-between">
-            <FileText size={20} className="text-[#FAFAFA]" />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-              PDF
-            </span>
-          </div>
-          <div>
-            <p className="font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-              {item.title}
-            </p>
-            <p className="mt-2 font-mono text-xs text-zinc-500">{item.date}</p>
-          </div>
+        <div className="flex aspect-[4/3] w-full max-w-md flex-col justify-between rounded-xl border border-[#27272A] bg-[#111113] p-7 shadow-xl">
+          <FileText size={20} className="text-[#FAFAFA]" />
+          <p className="font-heading text-lg font-bold text-[#FAFAFA]">
+            {item.title}
+          </p>
         </div>
       )}
     </button>
@@ -72,7 +94,7 @@ function CertificateDisplay({
 }
 
 export function AwardsPage() {
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState<"all" | AwardCategory>("all");
   const [activeAward, setActiveAward] = useState<AwardItem | null>(null);
 
   const railRef = useRef<HTMLDivElement>(null);
@@ -146,8 +168,18 @@ export function AwardsPage() {
               Awards &amp; certifications.
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-base text-[#A1A1AA]">
-              Click any certificate to inspect or download the document.
+              Verified academic honours, conference research certificates,
+              competition awards, and leadership credentials.
             </p>
+            <div className="mt-6">
+              <Link
+                to="/research"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#111113] px-4 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-zinc-500 hover:text-[#FAFAFA]"
+              >
+                <span>View IUP 2026 Research Presentation</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -157,7 +189,7 @@ export function AwardsPage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           {/* Centered Filter Pill Bar */}
           <div className="mb-16 flex justify-center">
-            <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[#27272A] bg-[#111113] p-1">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-2xl border border-[#27272A] bg-[#111113] p-1.5 sm:rounded-full">
               {AWARD_TABS.map((tab) => {
                 const active = filter === tab.id;
                 return (
@@ -165,7 +197,7 @@ export function AwardsPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setFilter(tab.id)}
-                    className={`relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                    className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       active
                         ? "text-[#09090B] font-semibold"
                         : "text-[#A1A1AA] hover:text-[#FAFAFA]"
@@ -209,7 +241,7 @@ export function AwardsPage() {
                       initial={{ opacity: 0, y: 24 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -12 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.45, ease: EASE }}
                       className="relative grid grid-cols-1 items-center gap-8 pl-10 md:grid-cols-2 md:gap-16 md:pl-0"
                     >
@@ -231,19 +263,36 @@ export function AwardsPage() {
                         />
                       </div>
 
-                      {/* Minimal Name + Year + Actions */}
+                      {/* Clean Credential Metadata + Actions */}
                       <div
                         className={
                           frameOnLeft ? "md:order-2 md:pl-4" : "md:order-1 md:pr-4"
                         }
                       >
                         <p className="font-mono text-xs text-zinc-500">
-                          {item.date}
+                          {item.categoryLabel} &middot; {item.date}
                         </p>
 
                         <h2 className="mt-2.5 font-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug text-[#FAFAFA]">
                           {item.title}
                         </h2>
+
+                        <p className="mt-1.5 text-sm font-medium text-zinc-400">
+                          {item.issuer}
+                        </p>
+
+                        {item.paperTitle && (
+                          <p className="mt-3 rounded-xl border border-[#27272A] bg-[#111113] px-4 py-2.5 text-xs leading-relaxed text-[#FAFAFA]">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">
+                              Associated Research Paper
+                            </span>
+                            &ldquo;{item.paperTitle}&rdquo;
+                          </p>
+                        )}
+
+                        <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+                          {item.description}
+                        </p>
 
                         {item.file && (
                           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -263,6 +312,15 @@ export function AwardsPage() {
                               <Download size={14} />
                               <span>Download</span>
                             </a>
+                            {item.category === "research" && (
+                              <Link
+                                to="/research"
+                                className="inline-flex h-10 items-center gap-1.5 px-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-[#FAFAFA]"
+                              >
+                                <span>Research Page</span>
+                                <ArrowRight size={13} />
+                              </Link>
+                            )}
                           </div>
                         )}
                       </div>
@@ -275,7 +333,7 @@ export function AwardsPage() {
         </div>
       </section>
 
-      {/* 3. UPGRADED GALLERY LIGHTBOX MODAL */}
+      {/* 3. GALLERY LIGHTBOX MODAL */}
       <AnimatePresence>
         {activeAward && activeAward.file && (
           <motion.div
@@ -293,7 +351,6 @@ export function AwardsPage() {
               onClick={(e) => e.stopPropagation()}
               className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#27272A] bg-[#111113] shadow-2xl"
             >
-              {/* Modal Header */}
               <div className="flex items-center justify-between gap-4 border-b border-[#27272A] px-5 py-4 sm:px-6">
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] text-zinc-500">
@@ -339,7 +396,6 @@ export function AwardsPage() {
                 </div>
               </div>
 
-              {/* Document Canvas with Prev/Next Navigation */}
               <div className="relative flex flex-1 items-center justify-center overflow-auto bg-[#09090B] p-4 sm:p-6">
                 {visible.length > 1 && (
                   <>

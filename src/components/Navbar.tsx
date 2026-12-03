@@ -9,6 +9,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const NAV_LINKS = [
   { label: "Work", href: "/work" },
+  { label: "Research", href: "/research" },
   { label: "About", href: "/about" },
   { label: "Awards", href: "/awards" },
   { label: "Contact", href: "/contact" },
@@ -52,7 +53,7 @@ export function Navbar() {
               className="inline-flex items-center gap-2.5 select-none"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#27272A] bg-[#FAFAFA] font-heading text-xs font-bold text-[#09090B]">
-                UA
+                {PROFILE.monogram}
               </span>
               <span className="font-heading text-sm font-bold tracking-tight text-[#FAFAFA]">
                 {PROFILE.shortName}
@@ -163,7 +164,7 @@ export function Navbar() {
                       >
                         <span>{link.label}</span>
                         {active && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#FAFAFA]" />
                         )}
                       </Link>
                     );

@@ -22,6 +22,22 @@ const FILTER_TABS = [
   { id: "Live", label: "Live Sites" },
 ] as const;
 
+const PRIORITY_ORDER = [
+  "etms-training-management",
+  "survey-estimation-system",
+  "psm-e-learning",
+  "smart-campus-iot",
+] as const;
+
+const ORDERED_PROJECTS = [
+  ...PRIORITY_ORDER.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
+    (p): p is (typeof PROJECTS)[number] => Boolean(p)
+  ),
+  ...PROJECTS.filter(
+    (p) => !(PRIORITY_ORDER as readonly string[]).includes(p.slug)
+  ),
+];
+
 const SPOTLIGHT_SLUGS = [
   "etms-training-management",
   "survey-estimation-system",
@@ -45,7 +61,7 @@ export function WorkPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PROJECTS.filter((p) => {
+    return ORDERED_PROJECTS.filter((p) => {
       const catOk =
         category === "All"
           ? true
@@ -145,7 +161,6 @@ export function WorkPage() {
                   <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-5">
                     <div>
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#09090B] px-3 py-1 font-mono text-[10px] text-[#FAFAFA]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                         <span>{activeSpotlight.statusLabel}</span>
                       </span>
                       <h2 className="mt-4 font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
