@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { PROFILE } from "@/data/portfolio";
 
@@ -19,121 +19,74 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-[#27272A] bg-[#09090B] text-[#A1A1AA]">
-      <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Col 1: Brand */}
-          <div className="md:col-span-5 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#27272A] bg-[#FAFAFA] font-heading text-xs font-bold text-[#09090B]">
-                {PROFILE.monogram}
-              </span>
-              <span className="font-heading text-sm font-bold text-[#FAFAFA]">
-                {PROFILE.name}
-              </span>
+    <footer className="bg-canvas-alt/65 py-14 text-sm text-fg-secondary">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-8 border-t border-line pt-10 md:flex-row md:items-center">
+          <div>
+            <Link
+              to="/"
+              className="font-heading text-[15px] font-semibold text-fg"
+            >
+              {PROFILE.name}
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-              Software Engineering | Software Development | Artificial
-              Intelligence | Machine Learning | Research.
-            </p>
-            <p className="flex items-center gap-1.5 text-xs text-zinc-500">
-              <MapPin size={12} />
-              <span>{PROFILE.location}</span>
-            </p>
+            <p className="mt-1 text-xs text-fg-muted">{PROFILE.location}</p>
           </div>
 
-          {/* Col 2: Navigation */}
-          <div className="md:col-span-3">
-            <h4 className="mb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#FAFAFA]">
-              Pages
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {[
-                { label: "Home", to: "/" },
-                { label: "Work", to: "/work" },
-                { label: "Research", to: "/research" },
-                { label: "About", to: "/about" },
-                { label: "Awards", to: "/awards" },
-                { label: "Contact", to: "/contact" },
-              ].map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="text-[#A1A1AA] transition-colors hover:text-[#FAFAFA]"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Direct Contact & Links */}
-          <div className="md:col-span-4 space-y-4">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FAFAFA]">
-              Connect
-            </h4>
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div className="inline-flex items-center gap-1.5">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 text-sm text-[#FAFAFA] hover:text-zinc-300"
+                className="text-fg transition-colors hover:text-accent"
               >
-                <Mail size={14} className="text-[#A1A1AA]" />
-                <span>{PROFILE.email}</span>
+                {PROFILE.email}
               </a>
               <button
                 type="button"
                 onClick={handleCopy}
-                aria-label="Copy email"
-                className="cursor-pointer rounded-md border border-[#27272A] bg-[#111113] p-1.5 text-[#A1A1AA] hover:border-zinc-500 hover:text-[#FAFAFA]"
+                aria-label="Copy email address"
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors hover:bg-surface hover:text-fg"
               >
-                {copied ? <Check size={12} /> : <Copy size={12} />}
+                {copied ? <Check size={13} /> : <Copy size={13} />}
               </button>
             </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
-              <a
-                href={PROFILE.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#FAFAFA]"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight size={12} />
-              </a>
-              <a
-                href={PROFILE.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#FAFAFA]"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight size={12} />
-              </a>
-              <a
-                href={PROFILE.agencyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#FAFAFA]"
-              >
-                <span>USYYTECH</span>
-                <ArrowUpRight size={12} />
-              </a>
-            </div>
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-fg"
+            >
+              GitHub <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-fg"
+            >
+              LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.agencyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-fg"
+            >
+              USYYTECH <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-fg"
+            >
+              Résumé <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#27272A] pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#FAFAFA]"
-          >
-            Download Résumé PDF
-          </a>
-        </div>
+        <p className="mt-8 text-xs text-fg-muted">
+          © {new Date().getFullYear()} {PROFILE.name}
+        </p>
       </div>
     </footer>
   );

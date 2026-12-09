@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   BookOpen,
@@ -15,6 +14,14 @@ import {
   X,
 } from "lucide-react";
 import { IUP_RESEARCH } from "@/data/portfolio";
+import {
+  Badge,
+  Button,
+  ButtonAnchor,
+  ButtonLink,
+  SectionHeader,
+  SpotlightCard,
+} from "@/components/ui";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -24,6 +31,7 @@ type IupPhoto = (typeof IUP_RESEARCH.photos)[number];
 export function ResearchPage() {
   const [activeCert, setActiveCert] = useState<IupCert | null>(null);
   const [activePhoto, setActivePhoto] = useState<IupPhoto | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!activeCert && !activePhoto) return;
@@ -42,147 +50,210 @@ export function ResearchPage() {
     };
   }, [activeCert, activePhoto]);
 
+  const modalTransition = prefersReducedMotion
+    ? { duration: 0.01 }
+    : { duration: 0.24, ease: EASE };
+
   return (
-    <div className="bg-[#09090B] text-[#FAFAFA]">
+    <div className="text-fg">
       {/* 1. HERO */}
-      <section className="relative overflow-hidden border-b border-[#27272A]">
+      <section className="relative overflow-hidden border-b border-line">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(ellipse_at_top,rgba(250,250,250,0.07),transparent_70%)]"
+          className="bg-dot-grid pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]"
         />
-        <div className="relative z-10 mx-auto max-w-5xl px-6 pt-32 pb-16 md:pt-40 md:pb-20 lg:px-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[360px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at top, var(--accent-warm-soft), transparent 68%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-5xl px-5 pt-28 pb-16 sm:px-6 md:pt-36 md:pb-20 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0.01 }
+                : { duration: 0.5, ease: EASE }
+            }
           >
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-              <span>Research &amp; Conference Presentation</span>
-              <span aria-hidden="true" className="text-zinc-600">
-                &middot;
-              </span>
-              <span>{IUP_RESEARCH.shortConference}</span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge tone="warm" dot>
+                {IUP_RESEARCH.shortConference}
+              </Badge>
+              <Badge tone="accent">Research &amp; Conference Presentation</Badge>
             </div>
 
-            <h1 className="mt-4 font-heading text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] text-[#FAFAFA]">
+            <h1 className="mt-5 font-heading text-3xl font-bold tracking-tight leading-[1.12] text-fg sm:text-4xl lg:text-5xl">
               {IUP_RESEARCH.paperTitle}
             </h1>
 
-            <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-[#A1A1AA]">
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-secondary sm:text-lg">
               {IUP_RESEARCH.conference}
             </p>
 
             {/* Key Conference Metadata */}
-            <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-[#27272A] bg-[#111113] p-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
-                <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-                  <Calendar size={12} />
-                  <span>Conference Date</span>
-                </p>
-                <p className="mt-1.5 text-sm font-medium text-[#FAFAFA]">
-                  {IUP_RESEARCH.date}
-                </p>
+            <SpotlightCard interactive={false} className="mt-8">
+              <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                    <Calendar size={12} className="shrink-0 text-warm" />
+                    <span>Conference Date</span>
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-fg">
+                    {IUP_RESEARCH.date}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                    <MapPin size={12} className="shrink-0 text-warm" />
+                    <span>Institution</span>
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-fg">
+                    {IUP_RESEARCH.institution}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                    <UserCheck size={12} className="shrink-0 text-accent" />
+                    <span>Role</span>
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-fg">
+                    {IUP_RESEARCH.role}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg-muted">
+                    <Users size={12} className="shrink-0 text-accent" />
+                    <span>Co-Author &amp; Supervisor</span>
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-fg">
+                    {IUP_RESEARCH.coAuthor}
+                  </p>
+                  <p className="mt-0.5 text-xs text-fg-muted">
+                    {IUP_RESEARCH.coAuthorRole}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-                  <MapPin size={12} />
-                  <span>Institution</span>
-                </p>
-                <p className="mt-1.5 text-sm font-medium text-[#FAFAFA]">
-                  {IUP_RESEARCH.institution}
-                </p>
-              </div>
-              <div>
-                <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-                  <UserCheck size={12} />
-                  <span>Role</span>
-                </p>
-                <p className="mt-1.5 text-sm font-medium text-[#FAFAFA]">
-                  {IUP_RESEARCH.role}
-                </p>
-              </div>
-              <div>
-                <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-                  <Users size={12} />
-                  <span>Co-Author &amp; Supervisor</span>
-                </p>
-                <p className="mt-1.5 text-sm font-medium text-[#FAFAFA]">
-                  {IUP_RESEARCH.coAuthor}
-                </p>
-              </div>
-            </div>
+            </SpotlightCard>
 
-            <p className="mt-4 font-mono text-xs text-zinc-500">
-              Status: {IUP_RESEARCH.statusNote}
+            <p className="mt-4 text-sm text-fg-secondary">
+              {IUP_RESEARCH.statusNote}
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* 2. ABSTRACT & PROJECT-TO-RESEARCH EVOLUTION */}
-      <section className="border-b border-[#27272A] py-20">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8 space-y-16">
+      <section className="border-b border-line py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl space-y-16 px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                Overview
-              </p>
-              <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-[#FAFAFA]">
-                Research abstract.
-              </h2>
+              <SectionHeader eyebrow="Overview" title="Research abstract." />
             </div>
-            <div className="lg:col-span-8 space-y-5">
-              <p className="text-base leading-relaxed text-[#A1A1AA]">
+            <div className="space-y-6 lg:col-span-8">
+              <p className="text-base leading-relaxed text-fg-secondary">
                 {IUP_RESEARCH.abstract}
               </p>
+              <div className="flex flex-wrap gap-2">
+                {IUP_RESEARCH.keywords.map((kw) => (
+                  <span
+                    key={kw}
+                    className="rounded-full bg-surface px-3 py-1 text-xs text-fg-secondary"
+                  >
+                    {kw}
+                  </span>
+                ))}
+              </div>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
+                <ButtonLink
                   to={`/projects/${IUP_RESEARCH.relatedProjectSlug}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#FAFAFA] px-5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
+                  variant="primary"
+                  size="md"
+                  className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center"
                 >
-                  <BookOpen size={14} />
+                  <BookOpen size={15} className="shrink-0" />
                   <span>Inspect {IUP_RESEARCH.relatedProjectTitle}</span>
-                  <ArrowRight size={13} />
-                </Link>
-                <Link
-                  to="/awards"
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[#27272A] bg-[#111113] px-5 text-xs font-medium text-[#FAFAFA] transition-colors hover:border-zinc-500"
-                >
+                  <ArrowRight size={14} className="shrink-0" />
+                </ButtonLink>
+                <ButtonLink to="/awards" variant="secondary" size="md">
                   <span>All Verified Credentials</span>
-                </Link>
+                </ButtonLink>
               </div>
             </div>
           </div>
 
-          {/* How the software project evolved into a research contribution */}
+          {/* Methodology & Supplementary User Evaluation */}
           <div>
-            <div className="mb-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-                From Engineering to Research
-              </p>
-              <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-                How the PSM system became a conference paper.
-              </h2>
-            </div>
+            <SectionHeader
+              title="Methodology & user evaluation"
+              description={IUP_RESEARCH.methodologySummary}
+              className="mb-8"
+            />
 
-            <div className="grid grid-cols-1 divide-y divide-[#27272A] overflow-hidden rounded-2xl border border-[#27272A] bg-[#111113] md:grid-cols-2 md:divide-y-0">
-              {IUP_RESEARCH.evolutionSteps.map((item, idx) => (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {IUP_RESEARCH.evaluation.roles.map((entry) => (
                 <div
-                  key={item.step}
-                  className={`p-6 sm:p-7 ${
-                    idx % 2 === 1 ? "md:border-l md:border-[#27272A]" : ""
-                  } ${idx >= 2 ? "md:border-t md:border-[#27272A]" : ""}`}
+                  key={entry.role}
+                  className="rounded-2xl bg-surface p-6"
                 >
-                  <span className="font-mono text-xs text-zinc-500">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3 font-heading text-lg font-semibold text-[#FAFAFA]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                    {item.detail}
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-heading text-base font-semibold text-fg">
+                      {entry.role}
+                    </h3>
+                    <span className="text-xs text-fg-muted">
+                      n = {entry.count}
+                    </span>
+                  </div>
+                  <p className="mt-3 font-heading text-3xl font-bold text-accent">
+                    {entry.mean}
+                    <span className="ml-1 text-sm font-normal text-fg-muted">
+                      / 5.00
+                    </span>
+                  </p>
+                  <p className="mt-1 text-xs text-fg-muted">
+                    Dimension means: {entry.range}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
+                    {entry.highlight}
                   </p>
                 </div>
+              ))}
+            </div>
+            <p className="mt-4 text-xs text-fg-muted">
+              {IUP_RESEARCH.evaluation.totalRespondents} respondents (
+              {IUP_RESEARCH.evaluation.scale}). {IUP_RESEARCH.evaluation.note}
+            </p>
+          </div>
+
+          {/* How the software project evolved into a research contribution */}
+          <div>
+            <SectionHeader
+              eyebrow="From Engineering to Research"
+              title="How the PSM system became a conference paper."
+              className="mb-8"
+            />
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {IUP_RESEARCH.evolutionSteps.map((item, idx) => (
+                <SpotlightCard key={item.step}>
+                  <div className="flex h-full flex-col p-6 sm:p-7">
+                    <div className="flex items-center justify-between gap-3">
+                      <Badge tone={idx === 3 ? "warm" : "neutral"}>
+                        Step {item.step}
+                      </Badge>
+                    </div>
+                    <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-fg">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
+                      {item.detail}
+                    </p>
+                  </div>
+                </SpotlightCard>
               ))}
             </div>
           </div>
@@ -190,16 +261,14 @@ export function ResearchPage() {
       </section>
 
       {/* 3. CONFERENCE PRESENTATION PHOTOGRAPHS */}
-      <section className="border-b border-[#27272A] py-20">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-              Presentation Gallery
-            </p>
-            <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              Selected IUP 2026 photographs.
-            </h2>
-          </div>
+      <section className="border-b border-line bg-canvas-alt/40 py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Presentation Gallery"
+            title="Selected IUP 2026 photographs."
+            description="Select any conference photograph to inspect it in full resolution."
+            className="mb-10"
+          />
 
           <div className="space-y-6">
             {/* Two portrait presentation photos side-by-side */}
@@ -207,26 +276,26 @@ export function ResearchPage() {
               {IUP_RESEARCH.photos
                 .filter((p) => p.orientation === "portrait")
                 .map((photo) => (
-                  <figure
-                    key={photo.src}
-                    className="group overflow-hidden rounded-2xl border border-[#27272A] bg-[#111113]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setActivePhoto(photo)}
-                      className="photo-card block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-[#09090B]"
-                    >
-                      <img
-                        src={photo.src}
-                        alt={photo.caption}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                    </button>
-                    <figcaption className="border-t border-[#27272A] px-5 py-3.5 text-xs leading-relaxed text-[#A1A1AA]">
-                      {photo.caption}
-                    </figcaption>
-                  </figure>
+                  <SpotlightCard key={photo.src} className="group">
+                    <figure className="flex h-full flex-col">
+                      <button
+                        type="button"
+                        onClick={() => setActivePhoto(photo)}
+                        aria-label={`Enlarge photograph: ${photo.caption}`}
+                        className="photo-card block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-canvas-alt text-left"
+                      >
+                        <img
+                          src={photo.src}
+                          alt={photo.caption}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      </button>
+                      <figcaption className="border-t border-line bg-surface px-5 py-3.5 text-xs leading-relaxed text-fg-secondary">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  </SpotlightCard>
                 ))}
             </div>
 
@@ -234,99 +303,95 @@ export function ResearchPage() {
             {IUP_RESEARCH.photos
               .filter((p) => p.orientation === "landscape")
               .map((photo) => (
-                <figure
-                  key={photo.src}
-                  className="group overflow-hidden rounded-2xl border border-[#27272A] bg-[#111113]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setActivePhoto(photo)}
-                    className="photo-card block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#09090B]"
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.caption}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    />
-                  </button>
-                  <figcaption className="border-t border-[#27272A] px-5 py-3.5 text-xs leading-relaxed text-[#A1A1AA]">
-                    {photo.caption}
-                  </figcaption>
-                </figure>
+                <SpotlightCard key={photo.src} className="group">
+                  <figure className="flex h-full flex-col">
+                    <button
+                      type="button"
+                      onClick={() => setActivePhoto(photo)}
+                      aria-label={`Enlarge photograph: ${photo.caption}`}
+                      className="photo-card block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-canvas-alt text-left"
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.caption}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </button>
+                    <figcaption className="border-t border-line bg-surface px-5 py-3.5 text-xs leading-relaxed text-fg-secondary">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                </SpotlightCard>
               ))}
           </div>
         </div>
       </section>
 
       {/* 4. BOTH VERIFIED IUP 2026 CERTIFICATES */}
-      <section className="py-20">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-              Supporting Evidence
-            </p>
-            <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
-              Official IUP 2026 certificates.
-            </h2>
-          </div>
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Supporting Evidence"
+            title="Official IUP 2026 certificates."
+            className="mb-10"
+          />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {IUP_RESEARCH.certificates.map((cert) => (
-              <div
-                key={cert.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#27272A] bg-[#111113] p-6 sm:p-7"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#27272A] bg-[#09090B] text-[#FAFAFA]">
-                      <FileText size={18} />
-                    </span>
-                    <span className="font-mono text-[11px] text-zinc-500">
-                      {cert.date}
-                    </span>
+              <SpotlightCard key={cert.id}>
+                <div className="flex h-full flex-col justify-between p-6 sm:p-7">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-warm/30 bg-warm-soft text-warm">
+                        <FileText size={18} />
+                      </span>
+                      <Badge tone="warm">{cert.date}</Badge>
+                    </div>
+
+                    <h3 className="mt-5 font-heading text-xl font-bold tracking-tight text-fg">
+                      {cert.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-fg-secondary">
+                      Recipient: {cert.recipient}
+                    </p>
+
+                    {/* Embedded PDF Preview */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveCert(cert)}
+                      aria-label={`Preview ${cert.title}`}
+                      className="mt-5 block w-full cursor-pointer overflow-hidden rounded-xl border border-line bg-canvas-alt text-left transition-colors hover:border-line-strong"
+                    >
+                      <iframe
+                        src={`${cert.file}#toolbar=0&navpanes=0&scrollbar=0`}
+                        title={cert.title}
+                        className="pointer-events-none h-64 w-full bg-white"
+                      />
+                    </button>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-bold tracking-tight text-[#FAFAFA]">
-                    {cert.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[#A1A1AA]">
-                    Recipient: {cert.recipient}
-                  </p>
-
-                  {/* Embedded PDF Preview */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveCert(cert)}
-                    className="mt-5 block w-full cursor-pointer overflow-hidden rounded-xl border border-[#27272A] bg-[#09090B] text-left transition-colors hover:border-zinc-500"
-                  >
-                    <iframe
-                      src={`${cert.file}#toolbar=0&navpanes=0&scrollbar=0`}
-                      title={cert.title}
-                      className="pointer-events-none h-64 w-full bg-white"
-                    />
-                  </button>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => setActiveCert(cert)}
+                    >
+                      <Eye size={14} />
+                      <span>Inspect Certificate</span>
+                    </Button>
+                    <ButtonAnchor
+                      href={cert.file}
+                      download
+                      variant="secondary"
+                      size="sm"
+                    >
+                      <Download size={14} />
+                      <span>Download PDF</span>
+                    </ButtonAnchor>
+                  </div>
                 </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setActiveCert(cert)}
-                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#FAFAFA] px-5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
-                  >
-                    <Eye size={14} />
-                    <span>Inspect Certificate</span>
-                  </button>
-                  <a
-                    href={cert.file}
-                    download
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-[#27272A] bg-[#09090B] px-5 text-xs font-medium text-[#FAFAFA] transition-colors hover:border-zinc-500"
-                  >
-                    <Download size={14} />
-                    <span>Download PDF</span>
-                  </a>
-                </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -336,34 +401,50 @@ export function ResearchPage() {
       <AnimatePresence>
         {activePhoto && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.caption}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={modalTransition}
             onClick={() => setActivePhoto(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.24, ease: EASE }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1, y: 0 }
+              }
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              transition={modalTransition}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#27272A] bg-[#111113] shadow-2xl"
+              className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-[#27272A] px-5 py-4 sm:px-6">
-                <p className="truncate text-xs sm:text-sm font-medium text-[#FAFAFA]">
+              <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+                <p className="min-w-0 truncate text-xs font-medium text-fg sm:text-sm">
                   {activePhoto.caption}
                 </p>
-                <button
-                  type="button"
+                <Button
+                  variant="secondary"
+                  size="icon-sm"
                   onClick={() => setActivePhoto(null)}
                   aria-label="Close photograph"
-                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#27272A] bg-[#09090B] text-[#FAFAFA] hover:border-zinc-500"
                 >
                   <X size={15} />
-                </button>
+                </Button>
               </div>
-              <div className="flex flex-1 items-center justify-center overflow-auto bg-[#09090B] p-4">
+              <div className="photo-card flex flex-1 items-center justify-center overflow-auto bg-canvas-alt p-4">
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.caption}
@@ -379,62 +460,79 @@ export function ResearchPage() {
       <AnimatePresence>
         {activeCert && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeCert.title}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={modalTransition}
             onClick={() => setActiveCert(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.24, ease: EASE }}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1, y: 0 }
+              }
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 12 }
+              }
+              transition={modalTransition}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#27272A] bg-[#111113] shadow-2xl"
+              className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-[#27272A] px-5 py-4 sm:px-6">
+              <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-zinc-500">
+                  <p className="font-mono text-[11px] text-fg-muted">
                     {activeCert.date}
                   </p>
-                  <h3 className="mt-0.5 truncate font-heading text-base sm:text-lg font-bold text-[#FAFAFA]">
+                  <h3 className="mt-0.5 truncate font-heading text-base font-bold text-fg sm:text-lg">
                     {activeCert.title}
                   </h3>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <a
+                <div className="flex shrink-0 items-center gap-2">
+                  <ButtonAnchor
                     href={activeCert.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    external
+                    variant="secondary"
+                    size="icon-sm"
                     aria-label="Open in new tab"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#27272A] bg-[#09090B] text-[#A1A1AA] hover:border-zinc-500 hover:text-[#FAFAFA]"
                   >
                     <ExternalLink size={14} />
-                  </a>
-                  <a
+                  </ButtonAnchor>
+                  <ButtonAnchor
                     href={activeCert.file}
                     download
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#FAFAFA] px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200"
+                    variant="primary"
+                    size="sm"
                   >
                     <Download size={13} />
                     <span className="hidden sm:inline">Download</span>
-                  </a>
-                  <button
-                    type="button"
+                  </ButtonAnchor>
+                  <Button
+                    variant="secondary"
+                    size="icon-sm"
                     onClick={() => setActiveCert(null)}
                     aria-label="Close viewer"
-                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#27272A] bg-[#09090B] text-[#FAFAFA] hover:border-zinc-500"
                   >
                     <X size={15} />
-                  </button>
+                  </Button>
                 </div>
               </div>
-              <div className="flex-1 overflow-auto bg-[#09090B] p-4 sm:p-6">
+              <div className="flex-1 overflow-auto bg-canvas-alt p-4 sm:p-6">
                 <iframe
                   src={activeCert.file}
                   title={activeCert.title}
-                  className="mx-auto h-[72vh] w-full max-w-4xl rounded-xl border border-[#27272A] bg-white"
+                  className="mx-auto h-[72vh] w-full max-w-4xl rounded-xl border border-line bg-white"
                 />
               </div>
             </motion.div>

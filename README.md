@@ -11,7 +11,7 @@ Personal software engineering portfolio showcasing production web platforms, PHP
 - **Framework:** React 19 + TypeScript + Vite 6
 - **Routing:** React Router 7 (`createBrowserRouter`)
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with Dark & Light themes
-- **Motion & UI:** Framer Motion (`motion/react`), Lucide React, Sonner
+- **Motion & UI:** Framer Motion (`motion/react`), Lucide React, Simple Icons, Sonner
 - **Deployment:** Vercel (SPA rewrites + `/resume` and `/cert/*` routes via `vercel.json`)
 
 ---
@@ -20,7 +20,7 @@ Personal software engineering portfolio showcasing production web platforms, PHP
 
 | Route | Description |
 | :--- | :--- |
-| `/` | Split hero with cycling roles, interactive portrait card, tech marquee, asymmetric Selected Work bento grid, Core Focus index, and highlights. |
+| `/` | Editorial portrait-led introduction, focused technology list, selected projects, featured IUP 2026 research, key achievements, concise about section, and contact links. |
 | `/work` | Full archive of 11 engineering builds with Flagship Spotlight, category filters, instant search, and Visual / Index view modes. |
 | `/projects/:slug` | Dedicated case studies with reading progress bar, Overview / Architecture / Deliverables deck, engineering trade-offs, and Prev/Next navigation. |
 | `/about` | Centered editorial hero, tech marquee, and alternating vertical Story Timeline covering education, leadership, industry, and USYYTECH SOLUTIONS. |

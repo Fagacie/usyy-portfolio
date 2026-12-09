@@ -36,4 +36,6 @@ build/
 pnpm-lock.yaml
 CLAUDE.md
 AGENTS.md
+.local-assets/
+.tsupgrader/runtime-validation/standalone-result.json
 

@@ -20,7 +20,18 @@ export interface ProjectItem {
   outcome: string;
   pills: [string, string, string];
   technologies: string[];
-  image: string;
+  image: string | null;
+  imageAlt?: string;
+  imageFit?: "cover" | "contain";
+  screenshots?: Array<{
+    src: string;
+    title: string;
+    alt: string;
+    caption: string;
+    /** Thumbnail fit inside the uniform gallery frame. Defaults to "cover". */
+    fit?: "cover" | "contain";
+  }>;
+  screenshotsNote?: string;
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
@@ -56,9 +67,9 @@ export const PROFILE = {
   shortName: "Usman",
   monogram: "UA",
   role: "Software Engineering | Software Development | AI & ML | Research",
-  headline: "I build dependable software systems.",
+  headline: "Building thoughtful software for real-world challenges.",
   subheadline:
-    "Final-year Software Engineering student at Universiti Malaysia Terengganu building full-stack platforms, geospatial tools, and IoT systems, with developing interests in Artificial Intelligence, Machine Learning, and applied research.",
+    "I’m a software engineer focused on building web applications, geospatial solutions and technology-driven systems.",
   location: "Kano State, Nigeria",
   email: "abbasusman561@gmail.com",
   resumeUrl: "/assets/resume.pdf",
@@ -91,11 +102,48 @@ export const IUP_RESEARCH = {
   coAuthor: "Prof. Ts. Dr. Muhammad Suzuri Hitam",
   coAuthorRole: "Co-author & Research Supervisor, Dean of FSKM, UMT",
   statusNote:
-    "Presented at IUP 2026 (Universiti Malaysia Terengganu). Publication status is currently unconfirmed.",
+    "Oral conference presentation at IUP 2026, Universiti Malaysia Terengganu.",
   relatedProjectSlug: "psm-e-learning",
   relatedProjectTitle: "PSM E-Learning Management System",
   abstract:
-    "This paper documents the software engineering design, relational 3NF data modeling, role-based access control, payment integration, and verifiable digital certification pipeline developed for an integrated professional training platform. Originating from the PSM E-Learning Management System final year project, the work evaluates how unifying registration, course delivery, assessment tracking, and SHA-256 QR-verified PDF certification eliminates fragmented administrative workflows.",
+    "This study presents the design and implementation of an integrated web-based e-learning platform built to unify professional training workflows within a single digital environment. Supporting students, instructors, and administrators through role-based access, the system connects user and course management, enrollment, payment processing, learning materials, online assessment, completion tracking, digital certificate generation, and QR-based credential verification. Developed through a structured Waterfall software engineering process and verified via end-to-end functional testing, the platform also received supplementary five-point Likert-scale feedback from 20 respondents (10 students, 5 instructors, and 5 administrators), achieving overall mean ratings of 4.70 for students, 4.51 for instructors, and 4.47 for administrators.",
+  keywords: [
+    "E-learning platform",
+    "Professional training",
+    "Online assessment",
+    "Digital certification",
+    "Credential verification",
+  ],
+  methodologySummary:
+    "Developed sequentially using the Waterfall model (requirements analysis, system design, implementation, and testing) with functional workflow verification across enrollment, payment, learning, assessment, completion, certificate generation, and QR verification.",
+  evaluation: {
+    totalRespondents: 20,
+    scale: "5-point Likert scale",
+    note: "Descriptive user feedback collected as supplementary evaluation alongside functional workflow testing.",
+    roles: [
+      {
+        role: "Students",
+        count: 10,
+        mean: "4.70",
+        range: "4.45–4.80",
+        highlight: "Rated assessment and overall integration / ease of use highest.",
+      },
+      {
+        role: "Instructors",
+        count: 5,
+        mean: "4.51",
+        range: "4.20–4.73",
+        highlight: "Rated course and learning management highest.",
+      },
+      {
+        role: "Administrators",
+        count: 5,
+        mean: "4.47",
+        range: "4.20–4.70",
+        highlight: "Rated user and enrollment administration highest.",
+      },
+    ],
+  },
   evolutionSteps: [
     {
       step: "01",
@@ -188,7 +236,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "Eco HydroTech Training System (ETMS)",
     category: "Web & Software",
     subcategory: "Professional Training Management Platform",
-    statusLabel: "Ongoing Internship",
+    statusLabel: "In Development",
     timeline: "Aug 2026 – Present",
     shortOutcome:
       "Training management platform covering sessions, instructors, bookings, modules, payments, and digital certification.",
@@ -202,8 +250,59 @@ export const PROJECTS: ProjectItem[] = [
       "Streamlines trainee onboarding, instructor delivery, and administrative oversight in one relational platform.",
     pills: ["Laravel", "MySQL", "Redis"],
     technologies: ["PHP 8.4", "Laravel", "MySQL", "Redis", "Blade / Tailwind", "Docker"],
-    image:
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80",
+    image: "/assets/projects/etms-training-management/home.jpg",
+    imageFit: "contain",
+    screenshots: [
+      {
+        src: "/assets/projects/etms-training-management/home.jpg",
+        title: "Training portal overview",
+        alt: "Eco HydroTech Training Management System home screen showing training sessions, catalogue, and onboarding entry points",
+        caption:
+          "Main entry interface for browsing scheduled training cohorts, independent modules, and registration workflows.",
+      },
+      {
+        src: "/assets/projects/etms-training-management/etms2.jpg",
+        title: "Course & session catalogue",
+        alt: "ETMS course and session catalogue view",
+        caption: "Browse scheduled cohorts, discipline filters, and available seats.",
+      },
+      {
+        src: "/assets/projects/etms-training-management/etms3.jpg",
+        title: "Training details & syllabus",
+        alt: "ETMS training detail and module breakdown view",
+        caption: "Detailed session overview covering schedule, objectives, and module access.",
+      },
+      {
+        src: "/assets/projects/etms-training-management/etms4.jpg",
+        title: "Booking & registration flow",
+        alt: "ETMS trainee registration and booking workflow",
+        caption: "Streamlined cohort booking and participant registration interface.",
+      },
+      {
+        src: "/assets/projects/etms-training-management/etms6.jpg",
+        title: "Dashboard workspace",
+        alt: "ETMS authenticated workspace dashboard",
+        caption: "Central workspace tracking active sessions, enrolments, and progress.",
+      },
+      {
+        src: "/assets/projects/etms-training-management/etms7.jpg",
+        title: "Session & instructor management",
+        alt: "ETMS instructor and session management screen",
+        caption: "Administrative controls for managing cohorts, schedules, and instructors.",
+      },
+      {
+        src: "/assets/projects/etms-training-management/etms8.jpg",
+        title: "Module & entitlement controls",
+        alt: "ETMS module access and entitlement management",
+        caption: "Role-gated controls separating scheduled cohorts from self-paced modules.",
+      },
+      {
+        src: "/assets/projects/etms-training-management/etms9.jpg",
+        title: "Reporting & certification records",
+        alt: "ETMS records and certification management view",
+        caption: "Participant tracking, payment verification, and completion certificate management.",
+      },
+    ],
     githubUrl: "https://github.com/Fagacie/EHTS_MTS",
     stages: [
       {
@@ -266,8 +365,58 @@ export const PROJECTS: ProjectItem[] = [
       "Centralizes customer bookings, traveller records, visa processing stages, and staff fulfillment in one platform.",
     pills: ["Vue 3", "Laravel", "PostgreSQL"],
     technologies: ["Vue 3", "Laravel", "PostgreSQL", "Redis", "Paystack", "REST API"],
-    image:
-      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80",
+    image: "/assets/projects/travel-visa-platform/home.jpg",
+    imageFit: "contain",
+    screenshots: [
+      {
+        src: "/assets/projects/travel-visa-platform/home.jpg",
+        title: "Platform homepage",
+        alt: "Travel and Visa platform homepage with search entry, featured services, and booking navigation",
+        caption:
+          "Public storefront introducing flight offers, curated travel packages, hotel listings, and visa services.",
+      },
+      {
+        src: "/assets/projects/travel-visa-platform/flight-offers.jpg",
+        title: "Flight offers",
+        alt: "Green Grass flight offers page with search filters and sample fares",
+        caption:
+          "Agency-published flight offers with origin, cabin, and trip-type filters.",
+      },
+      {
+        src: "/assets/projects/travel-visa-platform/travel-packages.jpg",
+        title: "Travel packages",
+        alt: "Green Grass Travel Packages page showing Holiday, Umrah, and Hajj categories and example itineraries",
+        caption:
+          "A package catalogue preview; package details and payment flows are prototype content.",
+      },
+      {
+        src: "/assets/projects/travel-visa-platform/hotel-listings.jpg",
+        title: "Hotel listings",
+        alt: "Green Grass hotel listings with destination filters and sample properties",
+        caption:
+          "Curated hotel listings with destination, occupancy, and rate details.",
+      },
+      {
+        src: "/assets/projects/travel-visa-platform/package-detail.jpg",
+        title: "Package itinerary & details",
+        alt: "Travel package itinerary and pricing breakdown",
+        caption: "Detailed travel package breakdown with inclusions and booking options.",
+      },
+      {
+        src: "/assets/projects/travel-visa-platform/visa-services.jpg",
+        title: "Visa application workflows",
+        alt: "Visa processing services and application workflow screen",
+        caption: "Structured visa requirements, document checklists, and submission steps.",
+      },
+      {
+        src: "/assets/projects/travel-visa-platform/booking-flow.jpg",
+        title: "Customer booking & account view",
+        alt: "Customer booking management and reservation workflow",
+        caption: "Unified traveller booking management and order status tracking.",
+      },
+    ],
+    screenshotsNote:
+      "Prototype preview: fares and property details are sample content; payments, reservations, and supplier confirmations are simulated.",
     stages: [
       {
         stageNumber: "01",
@@ -316,7 +465,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "Survey Estimation System (SES)",
     category: "GIS & IoT",
     subcategory: "Hydrographic & Geospatial Estimation Software",
-    statusLabel: "Ongoing Internship",
+    statusLabel: "In Development",
     timeline: "Aug 2026 – Present",
     shortOutcome:
       "Hydrographic survey planning platform for SBES workflows, distance/time estimation, geospatial mapping, and drone mapping estimation.",
@@ -330,8 +479,60 @@ export const PROJECTS: ProjectItem[] = [
       "Compresses multi-day hydrographic quotation workflows into a repeatable minutes-long web process.",
     pills: ["Laravel", "Leaflet GIS", "MySQL"],
     technologies: ["PHP 8.4", "Laravel 12", "MySQL 8.0", "Leaflet GIS", "Turf.js", "DomPDF", "Docker"],
-    image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+    image: "/assets/projects/survey-estimation-system/map-planner.jpg",
+    imageFit: "contain",
+    screenshots: [
+      {
+        src: "/assets/projects/survey-estimation-system/map-planner.jpg",
+        title: "Interactive GIS survey planner",
+        alt: "Survey Estimation System Leaflet GIS map planner with hydrographic survey boundaries and tracklines",
+        caption:
+          "Interactive Leaflet and Turf.js workspace for plotting survey boundaries, tracklines, and distance estimates.",
+      },
+      {
+        src: "/assets/projects/survey-estimation-system/report-map-preview.jpg",
+        title: "Survey report map",
+        alt: "Cropped hydrographic survey report preview showing the mapped boundary and tracklines",
+        caption:
+          "A report preview focused on the mapped survey output; project and quotation details are omitted.",
+      },
+      {
+        src: "/assets/projects/survey-estimation-system/ses2.jpg",
+        title: "Survey parameters & vessel setup",
+        alt: "SES survey parameters and calculation inputs",
+        caption: "Configurable hydrographic survey parameters, line spacing, and speed inputs.",
+      },
+      {
+        src: "/assets/projects/survey-estimation-system/ses4.jpg",
+        title: "Distance & duration estimation",
+        alt: "SES geodesic distance and expedition duration estimator",
+        caption: "Deterministic distance, line count, and operational duration calculations.",
+      },
+      {
+        src: "/assets/projects/survey-estimation-system/ses5.jpg",
+        title: "Cost & mobilization breakdown",
+        alt: "SES cost and mobilization rate calculation view",
+        caption: "Structured vessel, crew, equipment, and mobilization cost estimation.",
+      },
+      {
+        src: "/assets/projects/survey-estimation-system/ses6.jpg",
+        title: "Drone mapping estimation",
+        alt: "SES drone mapping estimation workspace",
+        caption: "Geospatial flight planning and coverage estimation for aerial drone surveys.",
+      },
+      {
+        src: "/assets/projects/survey-estimation-system/ses7.jpg",
+        title: "Project archive & revisions",
+        alt: "SES saved projects and estimate revision history",
+        caption: "Normalized archive of past survey estimates and rate-card comparisons.",
+      },
+      {
+        src: "/assets/projects/survey-estimation-system/ses8.jpg",
+        title: "Export & reporting summary",
+        alt: "SES quotation and report export screen",
+        caption: "Printable engineering calculation summary and structured export options.",
+      },
+    ],
     githubUrl: "https://github.com/Fagacie/survey_estimation_system",
     stages: [
       {
@@ -399,22 +600,71 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "PSM E-Learning Platform",
     category: "Web & Software",
     subcategory: "Full-Stack Educational Platform",
-    statusLabel: "Live · IUP 2026 & PAMERKOM",
+    statusLabel: "Live",
     timeline: "Aug 2025 – Jul 2026",
     shortOutcome:
-      "Role-based learning portal with Paystack checkout and QR certificates. Presented at IUP 2026.",
+      "Role-based learning portal with Paystack checkout and QR certificates.",
     summary:
-      "Full-stack learning management platform with 3-tier RBAC, Paystack tuition checkout, structured assessments, and SHA-256 QR-verifiable PDF certificates.",
+      "An end-to-end professional training and learning management platform engineered to unify learner registration, tuition verification, structured course delivery, timed assessments, and tamper-evident digital certification inside a single web application. Built as a containerized Java 17 MVC system with strict three-tier role isolation across students, instructors, and administrators, it replaces fragmented manual administration with one auditable relational workflow.",
     challenge:
-      "Institutions struggle with fragmented course delivery, manual tuition verification, and easily forged completion certificates.",
+      "Training providers and academic programmes frequently manage enrolment, tuition confirmation, syllabus delivery, grading, and certificate issuance across disconnected spreadsheets and manual checks. That fragmentation slows onboarding, creates role-permission gaps between staff and learners, and leaves completion certificates vulnerable to forgery without an automated verification path.",
     solution:
-      "Built a multi-tier Java 17 MVC web app (JSP/Servlets + 3NF MySQL 8.0 + Docker) integrating Paystack webhooks and automated QR certificate verification.",
+      "Architected a multi-tier Java 17 web application (JSP/JSTL views, HTTP Servlet controllers, and a centralized RBAC filter chain) backed by a normalized 3NF MySQL 8.0 schema and deployed in Docker on Apache Tomcat. Enrolment payments are reconciled server-side via Paystack webhooks, while completed courses automatically generate PDF certificates embedded with SHA-256 QR codes for one-scan verification.",
     outcome:
-      "Deployed live in Docker, awarded Consolation Prize at PAMERKOM 2026 Final Year Project Competition, and presented as a research paper at IUP 2026.",
+      "Deployed live at psmels.software in a reproducible Docker environment, eliminating manual enrolment and certificate checks across the full learner lifecycle. The platform earned a Consolation Prize at the PAMERKOM 2026 Final Year Project Competition and was presented as a research paper at IUP 2026 at Universiti Malaysia Terengganu.",
     pills: ["Java 17", "MySQL", "Docker"],
     technologies: ["Java 17", "JSP & Servlets", "MySQL 8.0 (3NF)", "Paystack API", "Docker", "Tomcat"],
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    image: "/assets/projects/psm-e-learning/dashboard-overview.jpg",
+    imageAlt:
+      "Full PSM E-Learning dashboard showing navigation, progress metrics, current learning, and course shortcuts",
+    imageFit: "contain",
+    screenshots: [
+      {
+        src: "/assets/projects/psm-e-learning/dashboard-overview.jpg",
+        title: "Learner dashboard",
+        alt: "PSM E-Learning learner dashboard showing navigation, progress metrics, current learning, and course shortcuts",
+        caption:
+          "The learner dashboard with progress metrics, current learning, and quick access to enrolled courses.",
+      },
+      {
+        src: "/assets/projects/psm-e-learning/home.jpg",
+        title: "Public landing page",
+        alt: "PSM E-Learning public landing page introducing the platform",
+        caption:
+          "The public entry point introducing the platform before sign-in.",
+      },
+      {
+        src: "/assets/projects/psm-e-learning/course-view.jpg",
+        title: "Learner course module",
+        alt: "PSM E-Learning course module showing embedded training material about registration, learning, assessment, and certification",
+        caption:
+          "A learner module view with embedded course material and progress indicators.",
+      },
+      {
+        src: "/assets/projects/psm-e-learning/profile-settings.jpg",
+        title: "Profile settings",
+        alt: "PSM E-Learning profile settings page with email, date of birth, gender, student ID, and registration number redacted",
+        caption:
+          "The profile form with contact details, date of birth, and student identifiers withheld from this public preview.",
+      },
+      {
+        src: "/assets/projects/psm-e-learning/certificate-template.jpg",
+        title: "Completion certificate",
+        alt: "PSM E-Learning completion certificate with student ID, certificate number, and QR verification content withheld",
+        caption:
+          "The certificate layout, with student ID, certificate number, and QR verification content withheld.",
+        fit: "contain",
+      },
+      {
+        src: "/assets/projects/psm-e-learning/platform-features.jpg",
+        title: "Platform feature overview",
+        alt: "PSM E-Learning public landing page describing course management, assessments, certification, and role-based portals",
+        caption:
+          "A public overview of the platform's learning, assessment, payment, and certificate features.",
+      },
+    ],
+    screenshotsNote:
+      "The profile and certificate screenshots are redacted to omit contact details, date of birth, personal identifiers, and verification details.",
     liveUrl: "https://psmels.software/landing",
     liveLabel: "Launch Live Platform",
     githubUrl: "https://github.com/Fagacie/psm-elms",
@@ -497,8 +747,7 @@ export const PROJECTS: ProjectItem[] = [
       "Established a modular, containerized regional logistics foundation built for Kano State.",
     pills: ["Flutter", "NestJS", "PostGIS"],
     technologies: ["Flutter", "Next.js", "NestJS", "PostgreSQL + PostGIS", "Redis", "Python FastAPI", "Docker"],
-    image:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=80",
+    image: null,
     githubUrl: "https://github.com/Fagacie/kano_delivery_platform",
     stages: [
       {
@@ -570,8 +819,7 @@ export const PROJECTS: ProjectItem[] = [
       "Delivered a complete normalized clinical workflow from patient onboarding through itemized invoicing.",
     pills: ["Java 17", "JSP & Servlets", "MySQL"],
     technologies: ["Java 17", "JSP & Servlets", "MySQL 8.0 (3NF)", "JSTL", "Apache Tomcat"],
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=80",
+    image: null,
     githubUrl: "https://github.com/Fagacie/pkumanagementsystem",
     stages: [
       {
@@ -630,7 +878,7 @@ export const PROJECTS: ProjectItem[] = [
     statusLabel: "Live Telemetry",
     timeline: "Feb – May 2026",
     shortOutcome:
-      "MicroPython sensor station streaming live environmental telemetry via MQTT.",
+      "MicroPython sensor station and dashboard for environmental telemetry via MQTT.",
     summary:
       "Autonomous Raspberry Pi Pico W microcontroller node polling atmospheric and security sensors over I²C/GPIO and streaming live telemetry over MQTT.",
     challenge:
@@ -641,8 +889,26 @@ export const PROJECTS: ProjectItem[] = [
       "Streams live environmental and security metrics every 5 minutes to ThingSpeak and campus-iot.me.",
     pills: ["Pico W", "MicroPython", "MQTT"],
     technologies: ["Raspberry Pi Pico W", "MicroPython", "MQTT", "Hardware I²C & GPIO", "ThingSpeak"],
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+    image: "/assets/projects/smart-campus-iot/dashboard.jpg",
+    imageFit: "contain",
+    screenshots: [
+      {
+        src: "/assets/projects/smart-campus-iot/dashboard.jpg",
+        title: "Telemetry dashboard",
+        alt: "Smart Campus IoT monitoring dashboard displaying atmospheric and perimeter sensor metrics",
+        caption:
+          "Live telemetry dashboard surfacing temperature, humidity, barometric pressure, and security sensor readings.",
+      },
+      {
+        src: "/assets/projects/smart-campus-iot/historical-trends.jpg",
+        title: "Historical sensor trends",
+        alt: "IoT dashboard showing historical temperature, humidity, air pressure, and water-level charts",
+        caption:
+          "The archived dashboard view highlights the sensor history and chart layouts.",
+      },
+    ],
+    screenshotsNote:
+      "This archived capture reports “No Data” in the API status while displaying sensor summaries and trends. It documents the interface at that moment, not a live-service check.",
     liveUrl: "https://campus-iot.me/",
     liveLabel: "Live Dashboard",
     githubUrl: "https://github.com/Fagacie/IoT-Environmental-Monitor",
@@ -716,8 +982,41 @@ export const PROJECTS: ProjectItem[] = [
       "Launched publicly at nmcim.vercel.app to streamline community communication and event visibility.",
     pills: ["React", "TypeScript", "Tailwind"],
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Framer Motion"],
-    image:
-      "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1400&q=80",
+    image: "/assets/projects/nmcim-community-website/homepage.jpg",
+    screenshots: [
+      {
+        src: "/assets/projects/nmcim-community-website/homepage.jpg",
+        title: "Community homepage",
+        alt: "NMCIM community website homepage with mission statement, featured activities, and navigation",
+        caption:
+          "Public landing page introducing the Nigerian Muslim Community in Malaysia and key programmes.",
+      },
+      {
+        src: "/assets/projects/nmcim-community-website/events-page.jpg",
+        title: "Community events",
+        alt: "NMCIM public events page with programme categories, search, and event cards",
+        caption:
+          "Public event listings with programme summaries and event details.",
+      },
+      {
+        src: "/assets/projects/nmcim-community-website/nmcim3.jpg",
+        title: "About & community leadership",
+        alt: "NMCIM leadership and community mission page",
+        caption: "Organizational overview, objectives, and executive committee directory.",
+      },
+      {
+        src: "/assets/projects/nmcim-community-website/nmcim4.jpg",
+        title: "Media & community gallery",
+        alt: "NMCIM community photo gallery",
+        caption: "Curated gallery showcasing community gatherings and programmes.",
+      },
+      {
+        src: "/assets/projects/nmcim-community-website/nmcim5.jpg",
+        title: "Contact & community portal",
+        alt: "NMCIM contact and engagement section",
+        caption: "Direct channels for member enquiries, RSVPs, and community announcements.",
+      },
+    ],
     liveUrl: "https://nmcim.vercel.app",
     liveLabel: "Visit Live Website",
     stages: [
@@ -774,8 +1073,7 @@ export const PROJECTS: ProjectItem[] = [
       "Demonstrates clean MVC separation, parameterized JDBC security, and normalized relational design.",
     pills: ["Java 17", "JSP", "MySQL"],
     technologies: ["Java 17", "JSP & Servlets", "JSTL", "MySQL 8.0", "DAO Pattern", "Tomcat"],
-    image:
-      "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1400&q=80",
+    image: null,
     githubUrl: "https://github.com/Fagacie/masakjerr-project1",
     stages: [
       {
@@ -831,8 +1129,24 @@ export const PROJECTS: ProjectItem[] = [
       "Delivers instant, resilient weather forecasts globally via Firebase Hosting.",
     pills: ["JavaScript", "REST API", "Firebase"],
     technologies: ["JavaScript (ES6+)", "REST APIs", "HTML5", "CSS Grid", "Firebase Hosting"],
-    image:
-      "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1400&q=80",
+    image: "/assets/projects/weatherhub/map.jpg",
+    imageFit: "contain",
+    screenshots: [
+      {
+        src: "/assets/projects/weatherhub/forecast.jpg",
+        title: "Live meteorological forecast",
+        alt: "WeatherHub live temperature, humidity, wind, and multi-day forecast dashboard",
+        caption:
+          "Real-time weather metrics, hourly conditions, and multi-day forecasts with debounced city search.",
+      },
+      {
+        src: "/assets/projects/weatherhub/map.jpg",
+        title: "Interactive weather map",
+        alt: "WeatherHub live meteorological map interface",
+        caption:
+          "Interactive forecast and weather map interface powered by REST API queries and local caching.",
+      },
+    ],
     liveUrl: "https://weather-hub-9c3f8.web.app/",
     liveLabel: "Launch Live App",
     githubUrl: "https://github.com/Fagacie/Weather-Hub",
@@ -890,8 +1204,7 @@ export const PROJECTS: ProjectItem[] = [
       "Delivers near-instant page loads with clear editorial hierarchy across mobile and desktop.",
     pills: ["HTML5", "CSS Grid", "Vercel"],
     technologies: ["Semantic HTML5", "CSS Grid & Flexbox", "JavaScript (ES6)", "Vercel"],
-    image:
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1400&q=80",
+    image: null,
     liveUrl: "https://elitesoccerfeed.vercel.app/",
     liveLabel: "Visit Live Website",
     githubUrl: "https://github.com/Fagacie/ESFhomepage",
@@ -936,7 +1249,7 @@ export const AWARDS: AwardItem[] = [
     category: "research",
     categoryLabel: "Research & Conference Presentations",
     date: "11–12 November 2026",
-    title: "Certificate of Appreciation — IUP 2026 Research Paper",
+    title: "Certificate of Appreciation: IUP 2026 Research Paper",
     issuer:
       "3rd International Undergraduate & Postgraduate Conference on Engineering, Technology & Science (IUP 2026), UMT",
     paperTitle:
@@ -952,7 +1265,7 @@ export const AWARDS: AwardItem[] = [
     category: "research",
     categoryLabel: "Research & Conference Presentations",
     date: "11–12 November 2026",
-    title: "Certificate of Participation — IUP 2026 Presenter",
+    title: "Certificate of Participation: IUP 2026 Presenter",
     issuer:
       "3rd International Undergraduate & Postgraduate Conference on Engineering, Technology & Science (IUP 2026), UMT",
     description:
@@ -966,7 +1279,7 @@ export const AWARDS: AwardItem[] = [
     category: "competition",
     categoryLabel: "Competitions & Awards",
     date: "2 July 2026",
-    title: "Consolation Prize — PAMERKOM 2026 Final Year Project Competition",
+    title: "Consolation Prize, PAMERKOM 2026 Final Year Project Competition",
     issuer:
       "Universiti Malaysia Terengganu (in conjunction with Cisco Country Digital Acceleration Program CDA-UMT)",
     description:
@@ -980,7 +1293,7 @@ export const AWARDS: AwardItem[] = [
     category: "competition",
     categoryLabel: "Competitions & Awards",
     date: "2 July 2026",
-    title: "Certificate of Participation — PAMERKOM 2026 Final Year Project Exhibition",
+    title: "Certificate of Participation: PAMERKOM 2026 Final Year Project Exhibition",
     issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
     description:
       "Recognising active participation and exhibition of the PSM E-Learning System at PAMERKOM 2026 (Pameran Projek Ilmiah Tahun Akhir, PITA).",
@@ -993,7 +1306,7 @@ export const AWARDS: AwardItem[] = [
     category: "academic",
     categoryLabel: "Academic Recognition",
     date: "Semester II · 2024/2025",
-    title: "Dean's Award Certificate — Semester II (2024/2025)",
+    title: "Dean's Award Certificate, Semester II (2024/2025)",
     issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
     description:
       "Conferred by the University Senate for outstanding academic performance in Bachelor of Computer Science (Software Engineering) with Honours.",
@@ -1006,7 +1319,7 @@ export const AWARDS: AwardItem[] = [
     category: "academic",
     categoryLabel: "Academic Recognition",
     date: "Semester I · 2024/2025",
-    title: "Dean's Award Certificate — Semester I (2024/2025)",
+    title: "Dean's Award Certificate, Semester I (2024/2025)",
     issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
     description:
       "Conferred by the University Senate for outstanding academic performance in Bachelor of Computer Science (Software Engineering) with Honours.",
@@ -1045,7 +1358,7 @@ export const AWARDS: AwardItem[] = [
     category: "development",
     categoryLabel: "Professional Development",
     date: "11 October 2025",
-    title: "Certificate of Appreciation — ASPIRE 2025 Resume Contest",
+    title: "Certificate of Appreciation: ASPIRE 2025 Resume Contest",
     issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
     description:
       "Recognising active participation in the ASPIRE 2025 Resume Contest organised by FSKM, UMT.",
@@ -1071,7 +1384,7 @@ export const AWARDS: AwardItem[] = [
     category: "leadership",
     categoryLabel: "Leadership & Community Service",
     date: "May 2026 – Present",
-    title: "Media & Publicity Officer — NMCIM",
+    title: "Media & Publicity Officer, NMCIM",
     issuer: "Nigerian Muslim Community in Malaysia",
     description:
       "Directing official digital communications, publicity materials, and the community web platform (nmcim.vercel.app); previously served as Treasurer (2025 – April 2026).",
