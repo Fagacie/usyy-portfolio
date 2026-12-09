@@ -417,6 +417,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     screenshotsNote:
       "Prototype preview: fares and property details are sample content; payments, reservations, and supplier confirmations are simulated.",
+    liveUrl: "https://green-grass-travelling-agency.pages.dev/",
+    liveLabel: "Visit Live Platform",
     stages: [
       {
         stageNumber: "01",
