@@ -303,7 +303,6 @@ export const PROJECTS: ProjectItem[] = [
         caption: "Participant tracking, payment verification, and completion certificate management.",
       },
     ],
-    githubUrl: "https://github.com/Fagacie/EHTS_MTS",
     stages: [
       {
         stageNumber: "01",
@@ -535,7 +534,6 @@ export const PROJECTS: ProjectItem[] = [
         caption: "Printable engineering calculation summary and structured export options.",
       },
     ],
-    githubUrl: "https://github.com/Fagacie/survey_estimation_system",
     stages: [
       {
         stageNumber: "01",
@@ -669,7 +667,6 @@ export const PROJECTS: ProjectItem[] = [
       "The profile and certificate screenshots are redacted to omit contact details, date of birth, personal identifiers, and verification details.",
     liveUrl: "https://psmels.software/landing",
     liveLabel: "Launch Live Platform",
-    githubUrl: "https://github.com/Fagacie/psm-elms",
     researchUrl: "/research",
     stages: [
       {
@@ -750,7 +747,6 @@ export const PROJECTS: ProjectItem[] = [
     pills: ["Flutter", "NestJS", "PostGIS"],
     technologies: ["Flutter", "Next.js", "NestJS", "PostgreSQL + PostGIS", "Redis", "Python FastAPI", "Docker"],
     image: null,
-    githubUrl: "https://github.com/Fagacie/kano_delivery_platform",
     stages: [
       {
         stageNumber: "01",
@@ -822,7 +818,6 @@ export const PROJECTS: ProjectItem[] = [
     pills: ["Java 17", "JSP & Servlets", "MySQL"],
     technologies: ["Java 17", "JSP & Servlets", "MySQL 8.0 (3NF)", "JSTL", "Apache Tomcat"],
     image: null,
-    githubUrl: "https://github.com/Fagacie/pkumanagementsystem",
     stages: [
       {
         stageNumber: "01",
@@ -913,7 +908,6 @@ export const PROJECTS: ProjectItem[] = [
       "This archived capture reports “No Data” in the API status while displaying sensor summaries and trends. It documents the interface at that moment, not a live-service check.",
     liveUrl: "https://campus-iot.me/",
     liveLabel: "Live Dashboard",
-    githubUrl: "https://github.com/Fagacie/IoT-Environmental-Monitor",
     stages: [
       {
         stageNumber: "01",
@@ -1076,7 +1070,6 @@ export const PROJECTS: ProjectItem[] = [
     pills: ["Java 17", "JSP", "MySQL"],
     technologies: ["Java 17", "JSP & Servlets", "JSTL", "MySQL 8.0", "DAO Pattern", "Tomcat"],
     image: null,
-    githubUrl: "https://github.com/Fagacie/masakjerr-project1",
     stages: [
       {
         stageNumber: "01",
@@ -1151,7 +1144,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     liveUrl: "https://weather-hub-9c3f8.web.app/",
     liveLabel: "Launch Live App",
-    githubUrl: "https://github.com/Fagacie/Weather-Hub",
     stages: [
       {
         stageNumber: "01",
@@ -1209,7 +1201,6 @@ export const PROJECTS: ProjectItem[] = [
     image: null,
     liveUrl: "https://elitesoccerfeed.vercel.app/",
     liveLabel: "Visit Live Website",
-    githubUrl: "https://github.com/Fagacie/ESFhomepage",
     stages: [
       {
         stageNumber: "01",

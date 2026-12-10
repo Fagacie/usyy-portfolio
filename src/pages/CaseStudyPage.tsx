@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Lock } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
 import { ButtonAnchor, ButtonLink } from "@/components/ui";
 import { ProjectScreenshotGallery } from "@/components/ProjectScreenshotGallery";
@@ -90,18 +90,20 @@ export function CaseStudyPage() {
                   <ArrowRight size={14} aria-hidden="true" />
                 </ButtonLink>
               )}
-              {project.githubUrl && (
-                <ButtonAnchor
-                  href={project.githubUrl}
-                  external
-                  variant="secondary"
-                  size="md"
-                >
-                  <Github size={15} aria-hidden="true" />
-                  <span>GitHub</span>
-                </ButtonAnchor>
-              )}
+              <ButtonLink
+                to="/contact"
+                variant={project.liveUrl ? "secondary" : "primary"}
+                size="md"
+              >
+                <Lock size={14} aria-hidden="true" />
+                <span>Request code access</span>
+              </ButtonLink>
             </div>
+
+            <p className="mt-4 text-xs text-fg-muted">
+              Private repository &middot; Source walkthrough and access available
+              upon request.
+            </p>
           </div>
         </div>
       </section>
