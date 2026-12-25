@@ -136,7 +136,7 @@ export function ContactPage() {
   }
 
   const inputBaseClass =
-    "w-full rounded-xl border bg-canvas px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-muted transition-colors focus:outline-none focus-visible:outline-none focus:ring-2";
+    "min-h-11 w-full rounded-xl border bg-canvas px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
 
   return (
     <div className="text-fg">
@@ -144,17 +144,12 @@ export function ContactPage() {
         <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           {/* Left Column: Direct Channels */}
           <div className="min-w-0 space-y-6 lg:col-span-5">
-            <div className="space-y-4">
-              <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-                <span aria-hidden="true" className="h-px w-4 bg-accent" />
-                Contact
-              </p>
+            <div className="space-y-3">
               <h1 className="font-heading text-4xl font-bold leading-[1.06] tracking-tight text-fg sm:text-5xl">
                 Let&apos;s talk.
               </h1>
               <p className="text-sm leading-relaxed text-fg-secondary sm:text-base">
-                Open for engineering roles, freelance builds, and
-                collaborations.
+                Open for engineering roles, custom builds, and collaborations.
               </p>
             </div>
 

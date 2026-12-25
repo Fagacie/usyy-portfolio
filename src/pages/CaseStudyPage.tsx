@@ -110,7 +110,10 @@ export function CaseStudyPage() {
 
       <CaseStudyOverview project={project} />
 
-      <ProjectScreenshotGallery screenshots={effectiveScreenshots} />
+      <ProjectScreenshotGallery
+        screenshots={effectiveScreenshots}
+        note={project.screenshotsNote}
+      />
 
       <CaseStudyArchitecture project={project} />
 

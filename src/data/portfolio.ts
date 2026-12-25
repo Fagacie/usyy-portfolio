@@ -975,7 +975,7 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Designed and engineered a fast React, TypeScript, Vite, and Tailwind CSS platform with public community pages and content management tools.",
     outcome:
-      "Launched publicly at nmcim.vercel.app to streamline community communication and event visibility.",
+      "Launched publicly at www.nmcim.org to streamline community communication and event visibility.",
     pills: ["React", "TypeScript", "Tailwind"],
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Framer Motion"],
     image: "/assets/projects/nmcim-community-website/homepage.jpg",
@@ -1013,7 +1013,7 @@ export const PROJECTS: ProjectItem[] = [
         caption: "Direct channels for member enquiries, RSVPs, and community announcements.",
       },
     ],
-    liveUrl: "https://nmcim.vercel.app",
+    liveUrl: "https://www.nmcim.org/",
     liveLabel: "Visit Live Website",
     stages: [
       {
@@ -1380,7 +1380,7 @@ export const AWARDS: AwardItem[] = [
     title: "Media & Publicity Officer, NMCIM",
     issuer: "Nigerian Muslim Community in Malaysia",
     description:
-      "Directing official digital communications, publicity materials, and the community web platform (nmcim.vercel.app); previously served as Treasurer (2025 – April 2026).",
+      "Directing official digital communications, publicity materials, and the community web platform (www.nmcim.org); previously served as Treasurer (2025 – April 2026).",
     preview: null,
     file: "/assets/certificates/media-publicity-officer.pdf",
     certRoute: "/cert/nmcim",
@@ -1414,6 +1414,6 @@ export const EXPERIENCE_TIMELINE = [
     role: "Media & Publicity Officer (Former Treasurer)",
     org: "Nigerian Muslim Community in Malaysia (NMCIM)",
     detail:
-      "Designed and launched nmcim.vercel.app; previously managed organizational budgets and audited financial records as Treasurer (2025 – April 2026).",
+      "Designed and launched www.nmcim.org; previously managed organizational budgets and audited financial records as Treasurer (2025 – April 2026).",
   },
 ] as const;

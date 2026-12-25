@@ -1,7 +1,7 @@
 import type { ProjectItem } from "@/data/portfolio";
 
 export function CaseStudyOverview({ project }: { project: ProjectItem }) {
-  const narrative = [
+  const sections = [
     { label: "Problem", body: project.challenge },
     { label: "Approach", body: project.solution },
     { label: "Outcome", body: project.outcome },
@@ -17,7 +17,7 @@ export function CaseStudyOverview({ project }: { project: ProjectItem }) {
         <div className="max-w-3xl">
           <h2
             id="case-study-overview-heading"
-            className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl"
+            className="font-heading text-2xl font-bold tracking-tight text-fg sm:text-3xl"
           >
             Overview
           </h2>
@@ -26,28 +26,38 @@ export function CaseStudyOverview({ project }: { project: ProjectItem }) {
           </p>
 
           {project.technologies.length > 0 && (
-            <p className="mt-6 text-xs text-fg-muted">
-              {project.technologies.join(" · ")}
-            </p>
+            <ul
+              aria-label="Technologies used"
+              className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-fg-muted"
+            >
+              {project.technologies.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
           )}
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-3">
-          {narrative.map((item) => (
-            <div key={item.label} className="min-w-0">
-              <h3 className="font-heading text-base font-semibold text-fg">
+        {/* Simple, Card-Free Problem / Approach / Outcome */}
+        <dl className="mt-14 divide-y divide-line border-y border-line">
+          {sections.map((item) => (
+            <div
+              key={item.label}
+              className="grid grid-cols-1 gap-2 py-7 md:grid-cols-12 md:gap-8"
+            >
+              <dt className="font-heading text-base font-semibold text-fg md:col-span-3">
                 {item.label}
-              </h3>
-              <p className="mt-2.5 text-sm leading-[1.75] text-fg-secondary sm:text-[15px]">
+              </dt>
+              <dd className="max-w-[65ch] text-sm leading-[1.78] text-fg-secondary sm:text-[15px] md:col-span-9">
                 {item.body}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
+        {/* Simple, Card-Free Key Capabilities */}
         {project.deliverables.length > 0 && (
-          <div className="mt-16">
-            <h3 className="font-heading text-xl font-semibold tracking-tight text-fg">
+          <div className="mt-14">
+            <h3 className="font-heading text-xl font-bold tracking-tight text-fg">
               Key capabilities
             </h3>
             <ul className="mt-6 grid grid-cols-1 gap-x-12 gap-y-7 sm:grid-cols-2">

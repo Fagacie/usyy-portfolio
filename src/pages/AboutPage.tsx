@@ -20,6 +20,7 @@ import {
   SectionHeader,
   SpotlightCard,
 } from "@/components/ui";
+import { TypewriterText } from "@/components/TypewriterText";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -48,9 +49,8 @@ const STORY_MILESTONES: TimelineMilestone[] = [
       "Core training in software architecture, 3NF relational database engineering, web development, algorithms, and developing interests in Artificial Intelligence, Machine Learning, and applied research.",
     highlight:
       "Three-time Dean's List recipient, PAMERKOM 2026 Consolation Prize recipient, and IUP 2026 conference presenter.",
-    image:
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Software engineering workstation",
+    image: "/assets/research/iup-2026-conference-group.jpeg",
+    imageAlt: "Conference delegates and faculty at IUP 2026, Universiti Malaysia Terengganu",
     icon: GraduationCap,
     link: {
       label: "IUP 2026 Research Presentation",
@@ -64,14 +64,13 @@ const STORY_MILESTONES: TimelineMilestone[] = [
     role: "Media & Publicity Officer (Former Treasurer)",
     org: "Nigerian Muslim Community in Malaysia (NMCIM)",
     description:
-      "Directing official digital communications, publicity materials, and the community web platform (nmcim.vercel.app) since May 2026.",
+      "Directing official digital communications, publicity materials, and the community web platform (www.nmcim.org) since May 2026.",
     highlight:
       "Previously served as Treasurer (2025 – April 2026), managing organizational budgets and audited financial records.",
-    image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Community leadership and digital communications collaboration",
+    image: "/assets/projects/nmcim-community-website/homepage.jpg",
+    imageAlt: "Nigerian Muslim Community in Malaysia official website homepage",
     icon: Users,
-    link: { label: "nmcim.vercel.app", href: "https://nmcim.vercel.app" },
+    link: { label: "www.nmcim.org", href: "https://www.nmcim.org/" },
   },
   {
     id: "usyytech",
@@ -82,9 +81,8 @@ const STORY_MILESTONES: TimelineMilestone[] = [
       "Building full-stack web platforms, PHP/Laravel and Java backends, normalized 3NF databases, and connected IoT software for real-world clients.",
     highlight:
       "Delivering maintainable software systems from requirements scoping through production deployment.",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Modern software engineering code workspace",
+    image: "/assets/projects/travel-visa-platform/home.jpg",
+    imageAlt: "Full-stack travel and visa platform built by USYYTECH SOLUTIONS",
     icon: Building2,
     link: { label: "usyytechsolutions.vercel.app", href: PROFILE.agencyUrl },
   },
@@ -98,9 +96,8 @@ const STORY_MILESTONES: TimelineMilestone[] = [
     highlight:
       "Completed UMT industrial training progress assessment; placement remains active.",
     meta: "Company Supervisor: Assoc. Prof. Dr. Effi Helmy Ariffin · Faculty Supervisor: Dr. Siti NurFarahim Binti Shaharudin · Technical Guidance: Dr. Nurul Hidayah Binti Mat Zaki",
-    image:
-      "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Geospatial mapping and hydrographic survey planning visualization",
+    image: "/assets/projects/survey-estimation-system/map-planner.jpg",
+    imageAlt: "Survey Estimation System Leaflet GIS map planner built at Eco Hydrotech Solutions",
     icon: MapIcon,
     isCurrent: true,
     link: { label: "Explore SES & ETMS Builds", href: "/work", internal: true },
@@ -134,7 +131,7 @@ function TimelinePhoto({ milestone }: { milestone: TimelineMilestone }) {
             alt={milestone.imageAlt}
             loading="lazy"
             onError={() => setFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/70 via-transparent to-transparent" />
         </>
@@ -158,49 +155,83 @@ export function AboutPage() {
 
   return (
     <div className="text-fg">
-      {/* Education & Academic Profile */}
-      <section className="pt-28 pb-10 md:pt-36 md:pb-12">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-bold tracking-tight text-fg sm:text-5xl">
-            About
-          </h1>
+      {/* Personal Intro & Academic Profile */}
+      <section className="pt-28 pb-12 sm:pt-32 md:pt-36 md:pb-16">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="min-w-0 lg:col-span-8">
+              <h1 className="min-h-[1.2em] font-heading text-3xl leading-[1.1] font-bold tracking-tight text-fg sm:text-5xl">
+                <TypewriterText
+                  phrases={[`About ${PROFILE.shortName}.`]}
+                  loop={false}
+                  typingSpeed={70}
+                />
+              </h1>
 
-          {/* Academic Profile Strip */}
-          <SpotlightCard
-            interactive={false}
-            className="mt-8 p-6 sm:p-7"
-          >
-            <div className="grid grid-cols-1 gap-6 divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-line">
-              <div className="min-w-0 pt-0 lg:pr-6">
-                <p className="text-xs font-medium text-accent">Programme</p>
-                <p className="mt-1.5 text-sm font-medium leading-snug text-fg">
-                  {PROFILE.academic.degree}
-                </p>
-              </div>
-              <div className="min-w-0 pt-5 sm:pt-0 lg:px-6">
-                <p className="text-xs font-medium text-accent">Institution</p>
-                <p className="mt-1.5 text-sm font-medium leading-snug text-fg">
-                  {PROFILE.academic.institution}
-                </p>
-              </div>
-              <div className="min-w-0 pt-5 sm:pt-0 lg:px-6">
-                <p className="text-xs font-medium text-accent">Study Period</p>
-                <p className="mt-1.5 text-sm font-medium leading-snug text-fg">
-                  {PROFILE.academic.entryYear} &ndash;{" "}
-                  {PROFILE.academic.expectedGraduation} (Expected)
-                </p>
-              </div>
-              <div className="min-w-0 pt-5 sm:pt-0 lg:pl-6">
-                <p className="text-xs font-medium text-accent">Recognition</p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                  <span className="font-heading text-lg font-bold text-fg">
-                    {PROFILE.academic.honour}
-                  </span>
-                  <Badge tone="accent">Honours</Badge>
-                </div>
+              <p className="mt-4 max-w-2xl text-[15px] leading-[1.78] text-fg-secondary sm:text-lg">
+                I&apos;m {PROFILE.name}, a Software Engineering Honours student
+                at {PROFILE.academic.institution} and founder of USYYTECH
+                SOLUTIONS. I build full-stack web platforms, geospatial survey
+                tools, and connected IoT systems focused on reliable daily
+                operations.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ButtonLink to="/contact" variant="primary" size="md">
+                  <span>Get in touch</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </ButtonLink>
+                <ButtonAnchor
+                  href={PROFILE.resumeUrl}
+                  external
+                  variant="secondary"
+                  size="md"
+                >
+                  <FileText size={15} aria-hidden="true" />
+                  <span>Open Résumé PDF</span>
+                </ButtonAnchor>
               </div>
             </div>
-          </SpotlightCard>
+
+            <div className="lg:col-span-4 lg:flex lg:justify-end">
+              <div className="aspect-[4/4.6] w-full max-w-[260px] overflow-hidden rounded-3xl bg-surface ring-1 ring-line">
+                <img
+                  src={PROFILE.portrait}
+                  alt={PROFILE.name}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Clean Card-Free Hairline Academic Profile Strip */}
+          <dl className="mt-14 grid grid-cols-1 gap-6 border-y border-line py-7 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="min-w-0">
+              <dt className="text-xs font-medium text-accent">Programme</dt>
+              <dd className="mt-1.5 text-sm font-medium leading-snug text-fg">
+                {PROFILE.academic.degree}
+              </dd>
+            </div>
+            <div className="min-w-0">
+              <dt className="text-xs font-medium text-accent">Institution</dt>
+              <dd className="mt-1.5 text-sm font-medium leading-snug text-fg">
+                {PROFILE.academic.institution}
+              </dd>
+            </div>
+            <div className="min-w-0">
+              <dt className="text-xs font-medium text-accent">Study Period</dt>
+              <dd className="mt-1.5 text-sm font-medium leading-snug text-fg">
+                {PROFILE.academic.entryYear} &ndash;{" "}
+                {PROFILE.academic.expectedGraduation} (Expected)
+              </dd>
+            </div>
+            <div className="min-w-0">
+              <dt className="text-xs font-medium text-accent">Recognition</dt>
+              <dd className="mt-1.5 font-heading text-base font-bold text-fg">
+                {PROFILE.academic.honour} · IUP &amp; PAMERKOM 2026
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 

@@ -94,10 +94,7 @@ export function AwardsPage() {
       {/* Header */}
       <section className="pt-28 pb-10 md:pt-36 md:pb-12">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <p className="text-sm font-semibold text-accent">
-            Verified credentials
-          </p>
-          <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-fg sm:text-5xl">
+          <h1 className="font-heading text-4xl font-bold tracking-tight text-fg sm:text-5xl">
             Awards &amp; recognition
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-fg-secondary sm:text-lg">
@@ -190,7 +187,7 @@ export function AwardsPage() {
                       <button
                         type="button"
                         onClick={() => setActiveIndex(index)}
-                        className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-surface px-4 text-xs font-medium text-fg transition-colors hover:bg-accent hover:text-accent-fg"
+                        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-surface px-4 text-xs font-medium text-fg transition-colors hover:bg-accent hover:text-accent-fg"
                       >
                         <FileCheck2 size={14} aria-hidden="true" />
                         <span>Verify document</span>

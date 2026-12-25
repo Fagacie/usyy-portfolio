@@ -34,7 +34,7 @@ export function BorderlessProjectCard({
     >
       <Link to={`/projects/${project.slug}`} className="block">
         {/* Elevated studio cover stage */}
-        <div className="overflow-hidden rounded-2xl bg-surface p-3 ring-1 ring-line transition-all duration-300 group-hover:ring-accent/50 sm:p-4">
+        <div className="overflow-hidden rounded-2xl bg-surface p-3 ring-1 ring-line transition-colors duration-300 group-hover:ring-accent/50 sm:p-4">
           <div
             className={`relative w-full overflow-hidden rounded-xl bg-canvas shadow-sm ${frameClassName}`}
           >

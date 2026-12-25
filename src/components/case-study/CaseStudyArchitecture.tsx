@@ -54,7 +54,7 @@ export function CaseStudyArchitecture({ project }: { project: ProjectItem }) {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <h2
           id="case-study-architecture-heading"
-          className="font-heading text-2xl font-semibold tracking-tight text-fg sm:text-3xl"
+          className="font-heading text-2xl font-bold tracking-tight text-fg sm:text-3xl"
         >
           System architecture
         </h2>
@@ -114,31 +114,37 @@ export function CaseStudyArchitecture({ project }: { project: ProjectItem }) {
           })}
         </ol>
 
+        {/* Improved Challenge & Architectural Decision Section (Clean Paired Rows) */}
         {project.decisions.length > 0 && (
-          <div className="mt-14 grid grid-cols-1 gap-8 border-t border-line pt-10 lg:grid-cols-2">
-            {project.decisions.map((item, idx) => (
-              <div
-                key={`${item.challenge}-${idx}`}
-                className="contents"
-              >
-                <div>
-                  <h3 className="text-xs font-medium text-fg-muted">
-                    Challenge
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-fg-secondary">
-                    {item.challenge}
-                  </p>
+          <div className="mt-16 border-t border-line pt-12">
+            <h3 className="font-heading text-xl font-bold tracking-tight text-fg">
+              Challenges &amp; architectural decisions
+            </h3>
+            <div className="mt-8 space-y-8">
+              {project.decisions.map((item, idx) => (
+                <div
+                  key={`${item.challenge}-${idx}`}
+                  className="grid grid-cols-1 gap-6 border-b border-line pb-8 last:border-b-0 last:pb-0 lg:grid-cols-2 lg:gap-12"
+                >
+                  <div className="min-w-0 border-l-2 border-line-strong pl-5">
+                    <h4 className="text-xs font-semibold text-fg-muted">
+                      Challenge
+                    </h4>
+                    <p className="mt-2 text-sm leading-[1.75] text-fg-secondary sm:text-[15px]">
+                      {item.challenge}
+                    </p>
+                  </div>
+                  <div className="min-w-0 border-l-2 border-accent pl-5">
+                    <h4 className="text-xs font-semibold text-accent">
+                      Architectural decision
+                    </h4>
+                    <p className="mt-2 text-sm leading-[1.75] text-fg sm:text-[15px]">
+                      {item.decision}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-xs font-medium text-fg-muted">
-                    Architectural decision
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-fg">
-                    {item.decision}
-                  </p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
       </div>

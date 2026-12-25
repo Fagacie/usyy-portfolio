@@ -7,7 +7,7 @@ type Props = {
   note?: string;
 };
 
-export function ProjectScreenshotGallery({ screenshots }: Props) {
+export function ProjectScreenshotGallery({ screenshots, note }: Props) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const activeScreenshot =
@@ -71,7 +71,7 @@ export function ProjectScreenshotGallery({ screenshots }: Props) {
                     aria-haspopup="dialog"
                     aria-label={`View ${screenshot.title} full size`}
                     onClick={() => setActiveIndex(index)}
-                    className="group block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-surface text-left ring-1 ring-line transition-all duration-200 hover:ring-line-strong"
+                    className="group block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-surface text-left ring-1 ring-line transition-colors duration-200 hover:ring-line-strong"
                   >
                     <span className="relative block aspect-[16/10] w-full overflow-hidden">
                       <img
@@ -101,6 +101,12 @@ export function ProjectScreenshotGallery({ screenshots }: Props) {
             );
           })}
         </ul>
+
+        {note && (
+          <p className="mt-6 max-w-[65ch] text-xs leading-relaxed text-fg-muted">
+            Note: {note}
+          </p>
+        )}
 
         <dialog
           ref={dialogRef}

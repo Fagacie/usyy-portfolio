@@ -7,6 +7,7 @@ import {
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { LiveBackground } from "@/components/LiveBackground";
 import { HomePage } from "@/pages/HomePage";
 import { WorkPage } from "@/pages/WorkPage";
 import { CaseStudyPage } from "@/pages/CaseStudyPage";
@@ -17,18 +18,21 @@ import { ContactPage } from "@/pages/ContactPage";
 
 function RootLayout() {
   return (
-    <div className="flex min-h-screen flex-col text-fg">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-fg"
-      >
-        Skip to content
-      </a>
-      <Navbar />
-      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        <Outlet />
-      </main>
-      <Footer />
+    <div className="relative flex min-h-screen flex-col text-fg">
+      <LiveBackground />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-fg"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
       <ScrollRestoration />
     </div>
   );

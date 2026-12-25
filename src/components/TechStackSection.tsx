@@ -63,8 +63,8 @@ export function TechStackSection() {
   const reduceMotion = useReducedMotion() ?? false;
 
   return (
-    <section className="py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+    <section className="py-16 sm:py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="max-w-xl">
           <h2 className="font-heading text-2xl font-bold tracking-tight text-fg sm:text-3xl">
             Technology stack
@@ -75,7 +75,7 @@ export function TechStackSection() {
           </p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {STACK_ITEMS.map((item) => {
             const brandColor = item.monochrome
               ? "var(--text-primary)"
@@ -85,7 +85,7 @@ export function TechStackSection() {
                 key={item.name}
                 whileHover={reduceMotion ? undefined : { y: -2 }}
                 transition={{ duration: 0.18 }}
-                className="flex items-center gap-3 rounded-xl bg-surface/90 px-3.5 py-3 ring-1 ring-line transition-all duration-200 hover:bg-surface-hover hover:ring-accent/45"
+                className="flex min-w-0 items-center gap-3 rounded-xl bg-surface/90 px-3.5 py-3 ring-1 ring-line transition-colors duration-200 hover:bg-surface-hover hover:ring-accent/45"
               >
                 <span
                   aria-hidden="true"
