@@ -393,13 +393,6 @@ export const PROJECTS: ProjectItem[] = [
           "A learner module view with embedded course material and progress indicators.",
       },
       {
-        src: "/assets/projects/psm-e-learning/profile-settings.jpg",
-        title: "Profile settings",
-        alt: "PSM E-Learning profile settings page with email, date of birth, gender, student ID, and registration number redacted",
-        caption:
-          "The profile form with contact details, date of birth, and student identifiers withheld from this public preview.",
-      },
-      {
         src: "/assets/projects/psm-e-learning/certificate-template.jpg",
         title: "Completion certificate",
         alt: "PSM E-Learning completion certificate with student ID, certificate number, and QR verification content withheld",
@@ -416,7 +409,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     screenshotsNote:
-      "The profile and certificate screenshots are redacted to omit contact details, date of birth, personal identifiers, and verification details.",
+      "The certificate screenshot is redacted to omit student ID, certificate number, and QR verification details.",
     liveUrl: "https://psmels.software/landing",
     liveLabel: "Launch Live Platform",
     researchUrl: "/research",
@@ -1086,45 +1079,6 @@ export const AWARDS: AwardItem[] = [
     certRoute: "/cert/autumn-school",
   },
   {
-    id: "aspire-2025",
-    category: "development",
-    categoryLabel: "Professional Development",
-    date: "October 2025",
-    title: "ASPIRE 2025 Professionalism Programme",
-    issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
-    description:
-      "Alumni Synergy for Professionalism, Impact & Readiness Enhancement focusing on career readiness and engineering communication.",
-    preview: "/assets/certificates/aspire-programme.jpeg",
-    file: "/assets/certificates/aspire-programme.jpeg",
-    certRoute: "/cert/aspire",
-  },
-  {
-    id: "aspire-2025-resume",
-    category: "development",
-    categoryLabel: "Professional Development",
-    date: "11 October 2025",
-    title: "Certificate of Appreciation: ASPIRE 2025 Resume Contest",
-    issuer: "Faculty of Computer Science & Mathematics, Universiti Malaysia Terengganu",
-    description:
-      "Recognising active participation in the ASPIRE 2025 Resume Contest organised by FSKM, UMT.",
-    preview: "/assets/certificates/aspire-programme-2.jpeg",
-    file: "/assets/certificates/aspire-programme-2.jpeg",
-    certRoute: "/cert/aspire-resume",
-  },
-  {
-    id: "ifuture-2025",
-    category: "development",
-    categoryLabel: "Professional Development",
-    date: "26 June 2025",
-    title: "iFuture @ Universiti Malaysia Terengganu",
-    issuer: "International Centre, Universiti Malaysia Terengganu",
-    description:
-      "Certificate of Appreciation for participating in the iFuture @ UMT student leadership and innovation programme.",
-    preview: "/assets/certificates/ifuture-preview.jpg",
-    file: "/assets/certificates/ifuture.pdf",
-    certRoute: "/cert/ifuture",
-  },
-  {
     id: "nmcim-mpo",
     category: "leadership",
     categoryLabel: "Leadership & Community Service",
@@ -1145,7 +1099,7 @@ export const EXPERIENCE_TIMELINE = [
     role: "Software Engineering Intern",
     org: "Eco Hydrotech Solutions Sdn. Bhd.",
     detail:
-      "Ongoing industrial training building internal full-stack web and geospatial engineering software (details confidential) under Assoc. Prof. Dr. Effi Helmy Ariffin (company supervisor), Dr. Siti NurFarahim Binti Shaharudin (faculty supervisor), and Dr. Nurul Hidayah Binti Mat Zaki (technical guidance).",
+      "Ongoing industrial training building internal full-stack web applications and engineering software systems (project details confidential).",
   },
   {
     period: "Feb 2026 – Present",

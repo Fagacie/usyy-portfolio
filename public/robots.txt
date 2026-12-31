@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /cert/
+Disallow: /assets/certificates/
+Disallow: /resume
+Disallow: /assets/resume.pdf
 
 Sitemap: https://www.usyy-portfolio.tech/sitemap.xml

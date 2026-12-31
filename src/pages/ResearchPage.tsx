@@ -1,31 +1,13 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Download, ExternalLink, FileCheck2, X } from "lucide-react";
+import { useState } from "react";
+import { BookOpen } from "lucide-react";
 import { IUP_RESEARCH } from "@/data/portfolio";
-import { Button, ButtonLink } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 
 export function ResearchPage() {
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
-  const [activeCertIndex, setActiveCertIndex] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const photos = IUP_RESEARCH.photos;
-  const certs = IUP_RESEARCH.certificates;
   const currentPhoto = photos[activePhotoIndex] ?? photos[0];
-  const activeCert = activeCertIndex === null ? null : (certs[activeCertIndex] ?? null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (activeCertIndex !== null && !dialog.open) dialog.showModal();
-    else if (activeCertIndex === null && dialog.open) dialog.close();
-  }, [activeCertIndex]);
-
-  function moveCert(dir: -1 | 1) {
-    setActiveCertIndex((cur) => {
-      if (cur === null || certs.length < 2) return cur;
-      return (cur + dir + certs.length) % certs.length;
-    });
-  }
 
   return (
     <div className="text-fg">
@@ -54,7 +36,7 @@ export function ResearchPage() {
                 {IUP_RESEARCH.abstract}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <ButtonLink
                   to={`/projects/${IUP_RESEARCH.relatedProjectSlug}`}
                   variant="primary"
@@ -64,14 +46,9 @@ export function ResearchPage() {
                   <span>Inspect PSM platform</span>
                 </ButtonLink>
 
-                <Button
-                  variant="secondary"
-                  size="md"
-                  onClick={() => setActiveCertIndex(0)}
-                >
-                  <FileCheck2 size={15} aria-hidden="true" />
-                  <span>Verify certificates ({certs.length})</span>
-                </Button>
+                <span className="text-xs text-fg-muted">
+                  Conference certificates available upon request.
+                </span>
               </div>
             </div>
 
@@ -191,91 +168,6 @@ export function ResearchPage() {
           </div>
         </div>
       </section>
-
-      {/* On-Demand Certificate Verification Dialog */}
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="research-cert-title"
-        onCancel={(e) => {
-          e.preventDefault();
-          setActiveCertIndex(null);
-        }}
-        onClose={() => setActiveCertIndex(null)}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setActiveCertIndex(null);
-        }}
-        className="m-auto max-h-[94dvh] w-[min(96vw,1080px)] max-w-none overflow-hidden rounded-2xl border border-line bg-canvas p-0 text-fg shadow-2xl backdrop:bg-black/80"
-      >
-        {activeCert && (
-          <div className="flex max-h-[94dvh] flex-col">
-            <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
-              <div className="min-w-0">
-                <p className="text-xs text-fg-muted">{activeCert.date}</p>
-                <h2
-                  id="research-cert-title"
-                  className="mt-0.5 truncate font-heading text-base font-semibold text-fg"
-                >
-                  {activeCert.title}
-                </h2>
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                <a
-                  href={activeCert.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-surface px-3.5 text-xs font-medium text-fg transition-colors hover:bg-surface-hover"
-                >
-                  <span>Open</span>
-                  <ExternalLink size={13} aria-hidden="true" />
-                </a>
-                <a
-                  href={activeCert.file}
-                  download
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-3.5 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-strong"
-                >
-                  <Download size={13} aria-hidden="true" />
-                  <span className="hidden sm:inline">Download</span>
-                </a>
-                {certs.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      aria-label="Previous certificate"
-                      onClick={() => moveCert(-1)}
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-fg-secondary hover:bg-surface hover:text-fg"
-                    >
-                      <ArrowLeft size={16} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next certificate"
-                      onClick={() => moveCert(1)}
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-fg-secondary hover:bg-surface hover:text-fg"
-                    >
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </button>
-                  </>
-                )}
-                <button
-                  type="button"
-                  aria-label="Close certificate viewer"
-                  onClick={() => setActiveCertIndex(null)}
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-fg-secondary hover:bg-surface hover:text-fg"
-                >
-                  <X size={16} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-            <div className="flex-1 bg-canvas-alt p-4">
-              <iframe
-                src={`${activeCert.file}#view=FitH`}
-                title={activeCert.title}
-                className="h-[72dvh] w-full rounded-xl border border-line bg-white"
-              />
-            </div>
-          </div>
-        )}
-      </dialog>
     </div>
   );
 }

@@ -95,7 +95,6 @@ const STORY_MILESTONES: TimelineMilestone[] = [
       "Ongoing industrial training developing internal full-stack web applications and engineering software systems. Project details and interfaces remain confidential under company policy.",
     highlight:
       "Completed UMT industrial training progress assessment; placement remains active.",
-    meta: "Company Supervisor: Assoc. Prof. Dr. Effi Helmy Ariffin · Faculty Supervisor: Dr. Siti NurFarahim Binti Shaharudin · Technical Guidance: Dr. Nurul Hidayah Binti Mat Zaki",
     image: "",
     imageAlt: "Eco Hydrotech Solutions Sdn. Bhd. industrial training",
     icon: MapIcon,
