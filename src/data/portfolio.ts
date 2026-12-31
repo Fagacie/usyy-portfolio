@@ -230,122 +230,8 @@ export const TECH_MARQUEE = [
 /** Ordered strictly Biggest -> Smaller */
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: "etms-training-management",
-    code: "01",
-    title: "Eco HydroTech Training Management System (ETMS)",
-    shortTitle: "Eco HydroTech Training System (ETMS)",
-    category: "Web & Software",
-    subcategory: "Professional Training Management Platform",
-    statusLabel: "In Development",
-    timeline: "Aug 2026 – Present",
-    shortOutcome:
-      "Training management platform covering sessions, instructors, bookings, modules, payments, and digital certification.",
-    summary:
-      "Professional training management platform developed during industrial training at Eco Hydrotech Solutions Sdn. Bhd., supporting training sessions, instructor management, customer registration, bookings, module access, payment integration, and digital certification.",
-    challenge:
-      "Organizations running scheduled training cohorts and self-paced modules needed a single system to manage registrations, entitlements, payments, and credentials.",
-    solution:
-      "Engineered a Laravel + MySQL + Redis platform separating scheduled session bookings from modular learning products with automated certificate workflows.",
-    outcome:
-      "Streamlines trainee onboarding, instructor delivery, and administrative oversight in one relational platform.",
-    pills: ["Laravel", "MySQL", "Redis"],
-    technologies: ["PHP 8.4", "Laravel", "MySQL", "Redis", "Blade / Tailwind", "Docker"],
-    image: "/assets/projects/etms-training-management/home.jpg",
-    imageFit: "contain",
-    screenshots: [
-      {
-        src: "/assets/projects/etms-training-management/home.jpg",
-        title: "Training portal overview",
-        alt: "Eco HydroTech Training Management System home screen showing training sessions, catalogue, and onboarding entry points",
-        caption:
-          "Main entry interface for browsing scheduled training cohorts, independent modules, and registration workflows.",
-      },
-      {
-        src: "/assets/projects/etms-training-management/etms2.jpg",
-        title: "Course & session catalogue",
-        alt: "ETMS course and session catalogue view",
-        caption: "Browse scheduled cohorts, discipline filters, and available seats.",
-      },
-      {
-        src: "/assets/projects/etms-training-management/etms3.jpg",
-        title: "Training details & syllabus",
-        alt: "ETMS training detail and module breakdown view",
-        caption: "Detailed session overview covering schedule, objectives, and module access.",
-      },
-      {
-        src: "/assets/projects/etms-training-management/etms4.jpg",
-        title: "Booking & registration flow",
-        alt: "ETMS trainee registration and booking workflow",
-        caption: "Streamlined cohort booking and participant registration interface.",
-      },
-      {
-        src: "/assets/projects/etms-training-management/etms6.jpg",
-        title: "Dashboard workspace",
-        alt: "ETMS authenticated workspace dashboard",
-        caption: "Central workspace tracking active sessions, enrolments, and progress.",
-      },
-      {
-        src: "/assets/projects/etms-training-management/etms7.jpg",
-        title: "Session & instructor management",
-        alt: "ETMS instructor and session management screen",
-        caption: "Administrative controls for managing cohorts, schedules, and instructors.",
-      },
-      {
-        src: "/assets/projects/etms-training-management/etms8.jpg",
-        title: "Module & entitlement controls",
-        alt: "ETMS module access and entitlement management",
-        caption: "Role-gated controls separating scheduled cohorts from self-paced modules.",
-      },
-      {
-        src: "/assets/projects/etms-training-management/etms9.jpg",
-        title: "Reporting & certification records",
-        alt: "ETMS records and certification management view",
-        caption: "Participant tracking, payment verification, and completion certificate management.",
-      },
-    ],
-    stages: [
-      {
-        stageNumber: "01",
-        stageLabel: "Portals",
-        nodes: [
-          { title: "Trainee Portal", tag: "Sessions & Modules" },
-          { title: "Instructor Workspace", tag: "Attendance & Delivery" },
-          { title: "Admin Console", tag: "Catalogue & Ops" },
-        ],
-      },
-      {
-        stageNumber: "02",
-        stageLabel: "Backend & Data",
-        nodes: [
-          { title: "Laravel Application", tag: "Bookings & Entitlements" },
-          { title: "MySQL & Redis", tag: "3NF + Queues" },
-        ],
-      },
-    ],
-    deliverables: [
-      {
-        title: "Training Sessions & Bookings",
-        description: "End-to-end cohort scheduling, capacity tracking, and registration management.",
-      },
-      {
-        title: "Independent Learning Modules",
-        description: "Modular self-paced learning products with separate entitlement controls.",
-      },
-      {
-        title: "Payments & Certificates",
-        description: "Automated checkout verification and tamper-evident completion certificates.",
-      },
-    ],
-    decisions: [
-      {
-        challenge: "Supporting both scheduled cohorts and standalone modules without schema duplication.",
-        decision: "Modeled unified entitlement records linking trainees to either cohort sessions or individual modules cleanly.",
-      },
-    ],
-  },
-  {
     slug: "travel-visa-platform",
-    code: "02",
+    code: "01",
     title: "Travel & Visa Management Platform",
     shortTitle: "Travel & Visa Platform",
     category: "Web & Software",
@@ -460,142 +346,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    slug: "survey-estimation-system",
-    code: "03",
-    title: "Survey Estimation System (SES)",
-    shortTitle: "Survey Estimation System (SES)",
-    category: "GIS & IoT",
-    subcategory: "Hydrographic & Geospatial Estimation Software",
-    statusLabel: "In Development",
-    timeline: "Aug 2026 – Present",
-    shortOutcome:
-      "Hydrographic survey planning platform for SBES workflows, distance/time estimation, geospatial mapping, and drone mapping estimation.",
-    summary:
-      "Digital engineering platform developed at Eco Hydrotech Solutions Sdn. Bhd. supporting SBES survey planning, survey distance and time estimation, geospatial mapping, drone mapping estimation, and repeatable engineering calculation workflows.",
-    challenge:
-      "Marine survey teams spent days calculating MBES, SBES, and ADCP expedition durations and quotations across manual spreadsheets.",
-    solution:
-      "Engineered a Laravel 12 + MySQL 8 application with interactive Leaflet and Turf.js GIS line planning, deterministic calculation engines, and DomPDF quotation exports.",
-    outcome:
-      "Compresses multi-day hydrographic quotation workflows into a repeatable minutes-long web process.",
-    pills: ["Laravel", "Leaflet GIS", "MySQL"],
-    technologies: ["PHP 8.4", "Laravel 12", "MySQL 8.0", "Leaflet GIS", "Turf.js", "DomPDF", "Docker"],
-    image: "/assets/projects/survey-estimation-system/map-planner.jpg",
-    imageFit: "contain",
-    screenshots: [
-      {
-        src: "/assets/projects/survey-estimation-system/map-planner.jpg",
-        title: "Interactive GIS survey planner",
-        alt: "Survey Estimation System Leaflet GIS map planner with hydrographic survey boundaries and tracklines",
-        caption:
-          "Interactive Leaflet and Turf.js workspace for plotting survey boundaries, tracklines, and distance estimates.",
-      },
-      {
-        src: "/assets/projects/survey-estimation-system/report-map-preview.jpg",
-        title: "Survey report map",
-        alt: "Cropped hydrographic survey report preview showing the mapped boundary and tracklines",
-        caption:
-          "A report preview focused on the mapped survey output; project and quotation details are omitted.",
-      },
-      {
-        src: "/assets/projects/survey-estimation-system/ses2.jpg",
-        title: "Survey parameters & vessel setup",
-        alt: "SES survey parameters and calculation inputs",
-        caption: "Configurable hydrographic survey parameters, line spacing, and speed inputs.",
-      },
-      {
-        src: "/assets/projects/survey-estimation-system/ses4.jpg",
-        title: "Distance & duration estimation",
-        alt: "SES geodesic distance and expedition duration estimator",
-        caption: "Deterministic distance, line count, and operational duration calculations.",
-      },
-      {
-        src: "/assets/projects/survey-estimation-system/ses5.jpg",
-        title: "Cost & mobilization breakdown",
-        alt: "SES cost and mobilization rate calculation view",
-        caption: "Structured vessel, crew, equipment, and mobilization cost estimation.",
-      },
-      {
-        src: "/assets/projects/survey-estimation-system/ses6.jpg",
-        title: "Drone mapping estimation",
-        alt: "SES drone mapping estimation workspace",
-        caption: "Geospatial flight planning and coverage estimation for aerial drone surveys.",
-      },
-      {
-        src: "/assets/projects/survey-estimation-system/ses7.jpg",
-        title: "Project archive & revisions",
-        alt: "SES saved projects and estimate revision history",
-        caption: "Normalized archive of past survey estimates and rate-card comparisons.",
-      },
-      {
-        src: "/assets/projects/survey-estimation-system/ses8.jpg",
-        title: "Export & reporting summary",
-        alt: "SES quotation and report export screen",
-        caption: "Printable engineering calculation summary and structured export options.",
-      },
-    ],
-    stages: [
-      {
-        stageNumber: "01",
-        stageLabel: "GIS Input",
-        nodes: [
-          { title: "Interactive GIS Planner", tag: "Leaflet + Turf.js" },
-          { title: "Sensor Profiles", tag: "MBES / SBES / ADCP" },
-        ],
-      },
-      {
-        stageNumber: "02",
-        stageLabel: "Engine",
-        nodes: [
-          { title: "Duration Estimator", tag: "Geodesic Distance" },
-          { title: "Cost Calculator", tag: "Vessel & Crew Rates" },
-        ],
-      },
-      {
-        stageNumber: "03",
-        stageLabel: "Storage",
-        nodes: [
-          { title: "MySQL 8 Store", tag: "3NF Schema" },
-          { title: "Revision Archive", tag: "Eloquent ORM" },
-        ],
-      },
-      {
-        stageNumber: "04",
-        stageLabel: "Export",
-        nodes: [
-          { title: "Quotation PDF", tag: "DomPDF" },
-          { title: "Spreadsheet Export", tag: "Laravel Excel" },
-        ],
-      },
-    ],
-    deliverables: [
-      {
-        title: "Interactive GIS Line Planning",
-        description: "KML imports, polyline plotting, and automatic geodesic distance calculation via Turf.js.",
-      },
-      {
-        title: "Multi-Sensor Estimation Engine",
-        description: "Modular domain formulas tailored to MBES, SBES, and ADCP marine expeditions.",
-      },
-      {
-        title: "Automated Cost Quotations",
-        description: "Deterministic vessel, fuel, crew, and mobilization totals with printable PDF reports.",
-      },
-      {
-        title: "Normalized Expedition Archive",
-        description: "Historical rate cards and project estimate comparisons stored in 3NF MySQL.",
-      },
-    ],
-    decisions: [
-      {
-        challenge: "Supporting distinct MBES, SBES, and ADCP formulas without brittle conditionals.",
-        decision: "Encapsulated each survey methodology into its own modular Laravel domain calculation service.",
-      },
-    ],
-  },
-  {
     slug: "psm-e-learning",
-    code: "04",
+    code: "02",
     title: "PSM E-Learning Management System",
     shortTitle: "PSM E-Learning Platform",
     category: "Web & Software",
@@ -727,7 +479,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "kano-delivery-platform",
-    code: "05",
+    code: "03",
     title: "Kano Delivery & Logistics Platform",
     shortTitle: "Kano Delivery Platform",
     category: "Web & Software",
@@ -798,7 +550,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "pku-management",
-    code: "06",
+    code: "04",
     title: "PKU Healthcare Management System",
     shortTitle: "PKU Healthcare System",
     category: "Web & Software",
@@ -867,7 +619,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "smart-campus-iot",
-    code: "07",
+    code: "05",
     title: "Smart Campus IoT Monitoring Station",
     shortTitle: "Smart Campus IoT Station",
     category: "GIS & IoT",
@@ -959,7 +711,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "nmcim-community-website",
-    code: "08",
+    code: "06",
     title: "Nigerian Muslim Community in Malaysia Website",
     shortTitle: "NMCIM Website",
     category: "Web & Software",
@@ -1050,7 +802,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "masakjerr",
-    code: "09",
+    code: "07",
     title: "MasakJerr! Recipe Management Platform",
     shortTitle: "MasakJerr!",
     category: "Web & Software",
@@ -1105,7 +857,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "weatherhub",
-    code: "10",
+    code: "08",
     title: "WeatherHub Live Weather Intelligence",
     shortTitle: "WeatherHub",
     category: "Web & Software",
@@ -1179,7 +931,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "elite-soccer-feed",
-    code: "11",
+    code: "09",
     title: "Elite Soccer Feed: Editorial Sports Platform",
     shortTitle: "Elite Soccer Feed",
     category: "Web & Software",
@@ -1393,7 +1145,7 @@ export const EXPERIENCE_TIMELINE = [
     role: "Software Engineering Intern",
     org: "Eco Hydrotech Solutions Sdn. Bhd.",
     detail:
-      "Ongoing industrial training developing the Survey Estimation System (SES) and Eco HydroTech Training Management System (ETMS) under Assoc. Prof. Dr. Effi Helmy Ariffin (company supervisor), Dr. Siti NurFarahim Binti Shaharudin (faculty supervisor), and Dr. Nurul Hidayah Binti Mat Zaki (technical guidance).",
+      "Ongoing industrial training building internal full-stack web and geospatial engineering software (details confidential) under Assoc. Prof. Dr. Effi Helmy Ariffin (company supervisor), Dr. Siti NurFarahim Binti Shaharudin (faculty supervisor), and Dr. Nurul Hidayah Binti Mat Zaki (technical guidance).",
   },
   {
     period: "Feb 2026 – Present",

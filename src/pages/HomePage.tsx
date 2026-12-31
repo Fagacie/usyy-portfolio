@@ -27,10 +27,10 @@ const HERO_PHRASES = [
 ] as const;
 
 const SELECTED_SLUGS = [
-  "etms-training-management",
   "psm-e-learning",
-  "survey-estimation-system",
+  "travel-visa-platform",
   "smart-campus-iot",
+  "nmcim-community-website",
 ] as const;
 
 const HIGHLIGHTS = [

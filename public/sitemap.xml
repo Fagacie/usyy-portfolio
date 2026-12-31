@@ -42,17 +42,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.usyy-portfolio.tech/projects/etms-training-management</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.usyy-portfolio.tech/projects/travel-visa-platform</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.usyy-portfolio.tech/projects/survey-estimation-system</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

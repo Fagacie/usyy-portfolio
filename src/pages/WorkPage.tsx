@@ -14,11 +14,9 @@ const FILTER_TABS = [
 type FilterId = (typeof FILTER_TABS)[number]["id"];
 
 const PRIORITY_ORDER = [
-  "etms-training-management",
   "psm-e-learning",
-  "survey-estimation-system",
-  "smart-campus-iot",
   "travel-visa-platform",
+  "smart-campus-iot",
   "nmcim-community-website",
   "weatherhub",
 ] as const;

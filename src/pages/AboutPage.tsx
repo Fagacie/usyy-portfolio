@@ -92,15 +92,14 @@ const STORY_MILESTONES: TimelineMilestone[] = [
     role: "Software Engineering Intern",
     org: "Eco Hydrotech Solutions Sdn. Bhd.",
     description:
-      "Ongoing industrial training developing two production systems: the Survey Estimation System (SES) for SBES survey planning, distance/time estimation, geospatial mapping, and drone mapping estimation; and the Eco HydroTech Training Management System (ETMS) for sessions, instructors, bookings, modules, payments, and digital certification.",
+      "Ongoing industrial training developing internal full-stack web applications and engineering software systems. Project details and interfaces remain confidential under company policy.",
     highlight:
       "Completed UMT industrial training progress assessment; placement remains active.",
     meta: "Company Supervisor: Assoc. Prof. Dr. Effi Helmy Ariffin · Faculty Supervisor: Dr. Siti NurFarahim Binti Shaharudin · Technical Guidance: Dr. Nurul Hidayah Binti Mat Zaki",
-    image: "/assets/projects/survey-estimation-system/map-planner.jpg",
-    imageAlt: "Survey Estimation System Leaflet GIS map planner built at Eco Hydrotech Solutions",
+    image: "",
+    imageAlt: "Eco Hydrotech Solutions Sdn. Bhd. industrial training",
     icon: MapIcon,
     isCurrent: true,
-    link: { label: "Explore SES & ETMS Builds", href: "/work", internal: true },
   },
 ];
 
@@ -110,7 +109,7 @@ function TimelinePhoto({ milestone }: { milestone: TimelineMilestone }) {
 
   return (
     <div className="photo-card group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-lg">
-      {failed ? (
+      {!milestone.image || failed ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-canvas text-accent">
             <Icon size={22} />
