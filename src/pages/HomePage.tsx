@@ -6,7 +6,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Check,
   CheckCircle2,
+  Copy,
   Github,
   Linkedin,
 } from "lucide-react";
@@ -56,6 +58,7 @@ export function HomePage() {
   const reduceMotion = useReducedMotion() ?? false;
 
   // Minimal direct contact form state
+  const [copied, setCopied] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -83,6 +86,17 @@ export function HomePage() {
   );
 
   const researchPhoto = IUP_RESEARCH.photos[0];
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      toast.success("Email copied");
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Unable to copy email.");
+    }
+  }
 
   function clearFieldError(field: keyof FormErrors) {
     setErrors((prev) => {
@@ -352,6 +366,26 @@ export function HomePage() {
                 <p className="mt-3 text-sm leading-relaxed text-fg-secondary sm:text-base">
                   Open to software engineering roles and collaborations.
                 </p>
+
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium text-fg transition-colors hover:border-line-strong hover:bg-surface-hover"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={14} className="text-sage" aria-hidden="true" />
+                        <span>Email copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={14} className="text-fg-secondary" aria-hidden="true" />
+                        <span>Copy email</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 <p className="mt-4 text-xs text-fg-muted">
                   Full résumé available upon request.
