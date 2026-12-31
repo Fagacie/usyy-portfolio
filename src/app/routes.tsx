@@ -1,6 +1,7 @@
 import {
   createBrowserRouter,
   Link,
+  Navigate,
   Outlet,
   ScrollRestoration,
 } from "react-router";
@@ -9,12 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LiveBackground } from "@/components/LiveBackground";
 import { HomePage } from "@/pages/HomePage";
-import { WorkPage } from "@/pages/WorkPage";
 import { CaseStudyPage } from "@/pages/CaseStudyPage";
-import { ResearchPage } from "@/pages/ResearchPage";
-import { AboutPage } from "@/pages/AboutPage";
-import { AwardsPage } from "@/pages/AwardsPage";
-import { ContactPage } from "@/pages/ContactPage";
 
 function RootLayout() {
   return (
@@ -41,9 +37,7 @@ function RootLayout() {
 function NotFoundPage() {
   return (
     <div className="flex min-h-[75vh] flex-col items-center justify-center bg-canvas px-6 text-center">
-      <span className="mb-4 rounded-full border border-line bg-surface px-3.5 py-1 font-mono text-[11px] text-accent">
-        404 · Not Found
-      </span>
+      <p className="mb-3 text-sm font-medium text-accent">404</p>
       <h1 className="font-heading text-4xl font-bold text-fg">
         Page not found.
       </h1>
@@ -52,7 +46,7 @@ function NotFoundPage() {
         className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-strong"
       >
         <ArrowLeft size={15} aria-hidden="true" />
-        <span>Return Home</span>
+        <span>Return home</span>
       </Link>
     </div>
   );
@@ -64,11 +58,11 @@ export const router = createBrowserRouter([
     Component: RootLayout,
     children: [
       { index: true, Component: HomePage },
-      { path: "work", Component: WorkPage },
-      { path: "research", Component: ResearchPage },
-      { path: "about", Component: AboutPage },
-      { path: "awards", Component: AwardsPage },
-      { path: "contact", Component: ContactPage },
+      { path: "work", element: <Navigate to="/#work" replace /> },
+      { path: "research", element: <Navigate to="/#research" replace /> },
+      { path: "about", element: <Navigate to="/" replace /> },
+      { path: "awards", element: <Navigate to="/#research" replace /> },
+      { path: "contact", element: <Navigate to="/#contact" replace /> },
       { path: "projects/:slug", Component: CaseStudyPage },
       { path: "*", Component: NotFoundPage },
     ],

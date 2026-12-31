@@ -30,19 +30,8 @@ export function LiveBackground() {
     let width = 0;
     let height = 0;
 
-    function getThemeColors() {
-      const isLight =
-        document.documentElement.getAttribute("data-theme") === "light";
-      return isLight
-        ? {
-            baseDot: "rgba(15, 23, 42, 0.14)",
-            activeDot: "rgba(234, 88, 12, 0.72)",
-          }
-        : {
-            baseDot: "rgba(244, 244, 246, 0.13)",
-            activeDot: "rgba(249, 115, 22, 0.8)",
-          };
-    }
+    const baseDot = "rgba(244, 244, 246, 0.13)";
+    const activeDot = "rgba(249, 115, 22, 0.8)";
 
     function resize() {
       if (!canvas || !ctx) return;
@@ -60,7 +49,6 @@ export function LiveBackground() {
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
-      const { baseDot, activeDot } = getThemeColors();
       const cols = Math.ceil(width / spacing) + 1;
       const rows = Math.ceil(height / spacing) + 1;
 
@@ -106,15 +94,6 @@ export function LiveBackground() {
       rafId = requestAnimationFrame(draw);
     }
 
-    const observer = new MutationObserver(() => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(draw);
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -122,7 +101,6 @@ export function LiveBackground() {
 
     return () => {
       cancelAnimationFrame(rafId);
-      observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);

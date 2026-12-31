@@ -13,7 +13,7 @@ export function CaseStudyOverview({ project }: { project: ProjectItem }) {
       aria-labelledby="case-study-overview-heading"
       className="py-12 md:py-16"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <h2
             id="case-study-overview-heading"

@@ -195,18 +195,6 @@ export const IUP_RESEARCH = {
         "Presenting the methodology and three-tier architecture of the integrated e-learning platform at IUP 2026.",
       orientation: "portrait" as const,
     },
-    {
-      src: "/assets/research/iup-2026-session-presentation.jpeg",
-      caption:
-        "Oral presentation session outlining the professional training workflows and system stakeholders.",
-      orientation: "portrait" as const,
-    },
-    {
-      src: "/assets/research/iup-2026-conference-group.jpeg",
-      caption:
-        "Conference delegates, faculty, and presenters at IUP 2026, Universiti Malaysia Terengganu.",
-      orientation: "landscape" as const,
-    },
   ],
 } as const;
 
@@ -217,9 +205,9 @@ export const TECH_MARQUEE = [
   "Next.js",
   "Vue 3",
   "TypeScript",
-  "Java EE",
+  "Java 17",
   "Python",
-  "MySQL 3NF",
+  "MySQL",
   "PostgreSQL",
   "Docker",
   "Leaflet GIS",
@@ -412,7 +400,7 @@ export const PROJECTS: ProjectItem[] = [
       "The certificate screenshot is redacted to omit student ID, certificate number, and QR verification details.",
     liveUrl: "https://psmels.software/landing",
     liveLabel: "Launch Live Platform",
-    researchUrl: "/research",
+    researchUrl: "/#research",
     stages: [
       {
         stageNumber: "01",

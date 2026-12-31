@@ -36,9 +36,9 @@ export function ScrollChapter({
     restDelta: 0.001,
   });
 
-  const opacity = useTransform(smooth, [0, 0.22, 0.78, 1], [0.04, 1, 1, 0.04]);
-  const scale = useTransform(smooth, [0, 0.24, 0.76, 1], [0.92, 1, 1, 0.92]);
-  const y = useTransform(smooth, [0, 0.24, 0.76, 1], [64, 0, 0, -54]);
+  const opacity = useTransform(smooth, [0, 0.18, 0.82, 1], [0.18, 1, 1, 0.18]);
+  const scale = useTransform(smooth, [0, 0.2, 0.8, 1], [0.95, 1, 1, 0.95]);
+  const y = useTransform(smooth, [0, 0.2, 0.8, 1], [44, 0, 0, -38]);
 
   return (
     <div ref={ref} className={className}>

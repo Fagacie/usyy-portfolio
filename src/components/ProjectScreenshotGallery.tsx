@@ -140,7 +140,7 @@ export function ProjectScreenshotGallery({ screenshots, note }: Props) {
             <div className="flex max-h-[94dvh] flex-col">
               <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
                 <div className="flex min-w-0 items-baseline gap-3">
-                  <span className="shrink-0 font-mono text-xs text-fg-muted">
+                  <span className="shrink-0 text-xs tabular-nums text-fg-muted">
                     {activeIndex + 1} / {total}
                   </span>
                   <h2

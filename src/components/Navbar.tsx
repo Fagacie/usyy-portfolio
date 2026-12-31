@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import {
   AnimatePresence,
   motion,
@@ -11,17 +11,16 @@ import { Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Work", href: "/work" },
-  { label: "Research", href: "/research" },
-  { label: "About", href: "/about" },
-  { label: "Awards", href: "/awards" },
-  { label: "Contact", href: "/contact" },
+  { label: "Work", id: "work", href: "/#work" },
+  { label: "Research", id: "research", href: "/#research" },
+  { label: "Stack", id: "stack", href: "/#stack" },
 ] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const reduceMotion = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -32,6 +31,45 @@ export function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+  }, [pathname]);
+
+  // Track active section while on the single-page home route
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveId(pathname.startsWith("/projects/") ? "work" : "");
+      return;
+    }
+
+    const ids = [...NAV_LINKS.map((l) => l.id), "contact"];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    const onScrollTop = () => {
+      if (window.scrollY < 180) setActiveId("");
+    };
+    window.addEventListener("scroll", onScrollTop, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollTop);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -48,15 +86,31 @@ export function Navbar() {
     };
   }, [open]);
 
-  const isActive = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href ||
-        (href === "/work" && pathname.startsWith("/projects/"));
+  const handleNavClick = (id: string) => {
+    setOpen(false);
+    if (pathname === "/") {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        setActiveId(id);
+        window.history.replaceState(null, "", `/#${id}`);
+      }
+      return;
+    }
+    navigate(`/#${id}`);
+  };
+
+  const handleBrandClick = () => {
+    setOpen(false);
+    if (pathname === "/") {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      setActiveId("");
+      window.history.replaceState(null, "", "/");
+    }
+  };
 
   return (
     <>
-      {/* Subtle top scroll progress bar */}
       {!reduceMotion && (
         <motion.div
           aria-hidden="true"
@@ -65,35 +119,43 @@ export function Navbar() {
         />
       )}
 
-      {/* Centered iPhone Dynamic Island Navigation (Clean, Dark-Only, Zero UA badge) */}
+      {/* Centered Dynamic Island Navigation */}
       <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4 sm:px-4">
         <div
           style={{
             backgroundColor: "var(--island-bg)",
             borderColor: "var(--island-border)",
           }}
-          className="pointer-events-auto flex h-14 w-full max-w-[420px] items-center justify-between gap-2 rounded-full border px-3 shadow-xl backdrop-blur-xl md:w-auto md:max-w-none md:gap-2 md:px-2.5"
+          className="pointer-events-auto flex h-13 w-full max-w-[420px] items-center justify-between gap-2 rounded-full border px-3 shadow-xl backdrop-blur-xl md:w-auto md:max-w-none md:gap-1.5 md:px-2.5"
         >
-          {/* Mobile Home Label (no UA monogram) */}
           <Link
             to="/"
-            className="inline-flex h-10 min-w-0 items-center px-2 font-heading text-sm font-semibold tracking-tight text-fg transition-colors hover:text-accent md:hidden"
+            onClick={handleBrandClick}
+            className="inline-flex h-10 min-w-0 items-center px-2 font-heading text-sm font-semibold tracking-tight text-fg transition-colors hover:text-accent md:px-3"
           >
-            {PROFILE.name}
+            {PROFILE.shortName}
           </Link>
 
-          {/* Centered Desktop Routes inside the Island */}
+          <span
+            aria-hidden="true"
+            className="hidden h-4 w-px bg-line md:inline-block"
+          />
+
           <nav
             aria-label="Primary"
             className="hidden items-center gap-0.5 md:flex"
           >
             {NAV_LINKS.map((link) => {
-              const active = isActive(link.href);
+              const active = activeId === link.id;
               return (
-                <Link
-                  key={link.href}
-                  to={link.href}
-                  aria-current={active ? "page" : undefined}
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(link.id);
+                  }}
+                  aria-current={active ? "location" : undefined}
                   className={`relative isolate inline-flex h-9 items-center rounded-full px-3.5 text-sm whitespace-nowrap transition-colors ${
                     active
                       ? "font-semibold text-fg"
@@ -112,27 +174,28 @@ export function Navbar() {
                     />
                   )}
                   {link.label}
-                </Link>
+                </a>
               );
             })}
           </nav>
 
-          {/* Subtle Divider + Résumé CTA on desktop */}
           <span
             aria-hidden="true"
-            className="hidden h-5 w-px bg-line md:inline-block"
+            className="hidden h-4 w-px bg-line md:inline-block"
           />
 
           <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden h-9 items-center rounded-full bg-accent px-3.5 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-strong md:inline-flex"
+            href="/#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("contact");
+            }}
+            aria-current={activeId === "contact" ? "location" : undefined}
+            className="hidden h-9 items-center rounded-full bg-accent px-4 text-xs font-semibold text-accent-fg transition-colors hover:bg-accent-strong md:inline-flex"
           >
-            Résumé
+            Contact
           </a>
 
-          {/* Mobile Drawer Trigger */}
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -174,7 +237,7 @@ export function Navbar() {
                 <div className="flex items-center justify-between">
                   <Link
                     to="/"
-                    onClick={() => setOpen(false)}
+                    onClick={handleBrandClick}
                     className="font-heading text-[15px] font-semibold text-fg"
                   >
                     {PROFILE.name}
@@ -191,13 +254,16 @@ export function Navbar() {
 
                 <nav aria-label="Mobile" className="mt-8 flex flex-col gap-1">
                   {NAV_LINKS.map((link) => {
-                    const active = isActive(link.href);
+                    const active = activeId === link.id;
                     return (
-                      <Link
-                        key={link.href}
-                        to={link.href}
-                        onClick={() => setOpen(false)}
-                        aria-current={active ? "page" : undefined}
+                      <a
+                        key={link.id}
+                        href={link.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavClick(link.id);
+                        }}
+                        aria-current={active ? "location" : undefined}
                         className={`rounded-xl px-3 py-3 text-lg transition-colors ${
                           active
                             ? "bg-surface font-semibold text-accent"
@@ -205,20 +271,22 @@ export function Navbar() {
                         }`}
                       >
                         {link.label}
-                      </Link>
+                      </a>
                     );
                   })}
                 </nav>
               </div>
 
               <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
+                href="/#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("contact");
+                }}
+                aria-current={activeId === "contact" ? "location" : undefined}
                 className="inline-flex h-11 w-full items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-strong"
               >
-                View Résumé
+                Contact
               </a>
             </motion.div>
           </div>

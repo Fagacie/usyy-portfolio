@@ -1,7 +1,16 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, useLocation } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Github, Linkedin } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  Github,
+  Linkedin,
+} from "lucide-react";
+import { toast } from "sonner";
 import {
   IUP_RESEARCH,
   PROFILE,
@@ -9,7 +18,7 @@ import {
   TECH_MARQUEE,
   type ProjectItem,
 } from "@/data/portfolio";
-import { ButtonAnchor, ButtonLink } from "@/components/ui";
+import { Button, ButtonAnchor } from "@/components/ui";
 import { BorderlessProjectCard } from "@/components/BorderlessProjectCard";
 import { TechStackSection } from "@/components/TechStackSection";
 import { TypewriterText } from "@/components/TypewriterText";
@@ -21,9 +30,9 @@ import {
 } from "@/components/ScrollEffects";
 
 const HERO_PHRASES = [
-  "Building dependable software for real-world operations.",
-  "Engineering full-stack web platforms and APIs.",
-  "Designing geospatial survey and IoT systems.",
+  "Software engineer building dependable web systems.",
+  "Full-stack platforms, APIs, and geospatial tools.",
+  "Practical engineering from database to production.",
 ] as const;
 
 const SELECTED_SLUGS = [
@@ -33,207 +42,283 @@ const SELECTED_SLUGS = [
   "nmcim-community-website",
 ] as const;
 
-const HIGHLIGHTS = [
-  {
-    title: "PAMERKOM 2026: Consolation Prize",
-    detail: "Final Year Project Competition, UMT and Cisco CDA-UMT",
-    year: "2026",
-    accent: "var(--accent)",
-    to: "/awards",
-  },
-  {
-    title: "IUP 2026: Conference Presenter",
-    detail:
-      "Integrated E-Learning Platform paper with Prof. Ts. Dr. Muhammad Suzuri Hitam",
-    year: "2026",
-    accent: "var(--sage)",
-    to: "/research",
-  },
-  {
-    title: "3× Dean's List",
-    detail: "Bachelor of Computer Science (Software Engineering) with Honours",
-    year: "2024–2026",
-    accent: "var(--cobalt)",
-    to: "/awards",
-  },
-] as const;
-
 const EASE = [0.22, 1, 0.36, 1] as const;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
 
 export function HomePage() {
-  const [portraitFailed, setPortraitFailed] = useState(false);
+  const { hash } = useLocation();
   const reduceMotion = useReducedMotion() ?? false;
+
+  // Minimal direct contact form state
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  // Scroll to section when navigating from a case study via /#section
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace(/^#/, "");
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [hash, reduceMotion]);
 
   const selectedProjects: ProjectItem[] = SELECTED_SLUGS.map((slug) =>
     PROJECTS.find((p) => p.slug === slug),
   ).filter((p): p is ProjectItem => Boolean(p));
 
+  const otherProjects = PROJECTS.filter(
+    (p) => !SELECTED_SLUGS.includes(p.slug as (typeof SELECTED_SLUGS)[number]),
+  );
+
   const researchPhoto = IUP_RESEARCH.photos[0];
+
+  function clearFieldError(field: keyof FormErrors) {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const nextErrors: FormErrors = {};
+    if (!name.trim()) nextErrors.name = "Enter your name.";
+    if (!email.trim() || !EMAIL_PATTERN.test(email.trim())) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+    if (!message.trim()) nextErrors.message = "Add a short message.";
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+    const subject = encodeURIComponent(`Enquiry from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+    );
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    toast.success("Email client opened");
+  }
+
+  const inputBase =
+    "min-h-11 w-full rounded-xl border bg-canvas px-4 py-2.5 text-sm text-fg placeholder:text-fg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
 
   return (
     <div className="text-fg">
-      {/* Hero with Typewriter & Continuous Scroll Parallax Portrait */}
-      <ScrollChapter>
-        <section className="pt-24 pb-14 sm:pt-28 sm:pb-18 md:pt-36 md:pb-24">
-          <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.6, ease: EASE }}
-                className="min-w-0 lg:col-span-7"
-              >
-                <h1 className="min-h-[3.6em] min-w-0 break-words font-heading text-3xl leading-[1.1] font-bold tracking-tight text-fg sm:min-h-[2.9em] sm:text-5xl lg:text-[3.5rem]">
-                  <TypewriterText phrases={HERO_PHRASES} />
-                </h1>
+      {/* 1. Minimal Text-Only Hero (No portrait image, no résumé duplication) */}
+      <section className="flex min-h-[78vh] items-center pt-28 pb-16 sm:pt-32 sm:pb-20">
+        <div className="mx-auto w-full max-w-4xl px-5 text-center sm:px-6 lg:px-8">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.55, ease: EASE }}
+            >
+              <h1 className="mx-auto min-h-[2.6em] max-w-3xl min-w-0 break-words font-heading text-4xl leading-[1.08] font-bold tracking-tight text-fg sm:min-h-[2.2em] sm:text-5xl lg:text-6xl">
+                <TypewriterText phrases={HERO_PHRASES} />
+              </h1>
 
-                <p className="mt-4 max-w-xl text-[15px] leading-[1.7] text-fg-secondary sm:mt-5 sm:text-lg sm:leading-[1.75]">
-                  I&apos;m {PROFILE.name}. I design and deliver web platforms,
-                  geospatial estimation tools, and connected IoT systems from
-                  relational database architecture to live deployment.
-                </p>
+              <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-fg-secondary sm:text-lg">
+                {PROFILE.name}. Selected software, GIS, and IoT work.
+              </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <ButtonLink to="/work" variant="primary" size="md">
-                    <span>Explore work</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </ButtonLink>
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="#work"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById("work")?.scrollIntoView({
+                      behavior: reduceMotion ? "auto" : "smooth",
+                    });
+                  }}
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-fg shadow-sm transition-colors hover:bg-accent-strong"
+                >
+                  <span>View work</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
 
-                  <ButtonAnchor
-                    href={PROFILE.resumeUrl}
-                    external
-                    variant="secondary"
-                    size="md"
-                  >
-                    <span>Résumé</span>
-                  </ButtonAnchor>
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById("contact")?.scrollIntoView({
+                      behavior: reduceMotion ? "auto" : "smooth",
+                    });
+                  }}
+                  className="inline-flex h-11 items-center rounded-full border border-line bg-surface px-5 text-sm font-medium text-fg transition-colors hover:border-line-strong hover:bg-surface-hover"
+                >
+                  <span>Get in touch</span>
+                </a>
 
-                  <div className="flex items-center gap-1">
-                    <ButtonAnchor
-                      href={PROFILE.socials.github}
-                      external
-                      variant="ghost"
-                      size="icon-md"
-                      aria-label="GitHub"
-                    >
-                      <Github size={18} aria-hidden="true" />
-                    </ButtonAnchor>
-                    <ButtonAnchor
-                      href={PROFILE.socials.linkedin}
-                      external
-                      variant="ghost"
-                      size="icon-md"
-                      aria-label="LinkedIn"
-                    >
-                      <Linkedin size={18} aria-hidden="true" />
-                    </ButtonAnchor>
-                  </div>
-                </div>
-              </motion.div>
-
-              <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-                <ScrollParallaxCard yRange={[24, -36]} scaleRange={[0.96, 1]}>
-                  <div className="aspect-[4/4.6] w-full overflow-hidden rounded-3xl bg-surface ring-1 ring-line">
-                    {!portraitFailed ? (
-                      <img
-                        src={PROFILE.portrait}
-                        alt={PROFILE.name}
-                        width={800}
-                        height={920}
-                        fetchPriority="high"
-                        onError={() => setPortraitFailed(true)}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center font-heading text-3xl font-semibold text-fg-muted">
-                        {PROFILE.monogram}
-                      </div>
-                    )}
-                  </div>
-                </ScrollParallaxCard>
+                <ButtonAnchor
+                  href={PROFILE.socials.github}
+                  external
+                  variant="ghost"
+                  size="icon-md"
+                  aria-label="GitHub"
+                >
+                  <Github size={18} aria-hidden="true" />
+                </ButtonAnchor>
+                <ButtonAnchor
+                  href={PROFILE.socials.linkedin}
+                  external
+                  variant="ghost"
+                  size="icon-md"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin size={18} aria-hidden="true" />
+                </ButtonAnchor>
               </div>
-            </div>
+            </motion.div>
           </div>
-        </section>
-      </ScrollChapter>
+      </section>
 
-      {/* Scroll-Velocity Interactive Tech Ribbon (react-bits pattern) */}
+      {/* Scroll-Velocity Tech Ribbon */}
       <ScrollVelocityRibbon items={TECH_MARQUEE} baseVelocity={-1.4} />
 
-      {/* Selected Work (4 Flagship Projects with Continuous Scroll Depth) */}
+      {/* 2. Selected Work (4 Featured + Compact Archive Index) */}
       <ScrollChapter>
-        <section className="py-16 sm:py-20 md:py-24">
+        <section id="work" className="scroll-mt-24 py-20 sm:py-24 lg:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-            <ScrollSectionReveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <ScrollSectionReveal className="mb-12 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <h2 className="font-heading text-3xl font-bold tracking-tight text-fg sm:text-4xl">
                   <TypewriterText
                     phrases={["Selected work"]}
                     loop={false}
                     triggerOnView
-                    typingSpeed={65}
+                    typingSpeed={60}
                   />
                 </h2>
-                <p className="mt-2 max-w-lg text-sm text-fg-secondary sm:text-base">
-                  Four flagship platforms spanning full-stack web, geospatial
-                  survey tools, and connected IoT.
+                <p className="mt-2 text-sm text-fg-secondary sm:text-base">
+                  Four featured builds. Select any project for architecture and
+                  screens.
                 </p>
               </div>
-              <Link
-                to="/work"
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-accent transition-opacity hover:opacity-80"
-              >
-                <span>View all {PROJECTS.length} projects</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
             </ScrollSectionReveal>
 
             <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
               {selectedProjects.map((project, index) => (
                 <ScrollParallaxCard
                   key={project.slug}
-                  yRange={index % 2 === 0 ? [34, -18] : [52, -26]}
-                  scaleRange={[0.96, 1]}
+                  yRange={index % 2 === 0 ? [28, -16] : [44, -22]}
+                  scaleRange={[0.97, 1]}
                 >
                   <BorderlessProjectCard project={project} index={index} />
                 </ScrollParallaxCard>
               ))}
             </div>
+
+            {/* Compact Hairline Archive Index (Remaining Public Projects) */}
+            {otherProjects.length > 0 && (
+              <ScrollSectionReveal className="mt-16 border-t border-line pt-10">
+                <h3 className="text-sm font-medium text-fg-muted">
+                  More projects
+                </h3>
+                <ul className="mt-4 divide-y divide-line">
+                  {otherProjects.map((project) => (
+                    <li key={project.slug}>
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="group flex flex-col justify-between gap-1.5 rounded-xl px-2 py-4 transition-colors hover:bg-surface/60 sm:flex-row sm:items-center sm:gap-6 sm:px-3"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-heading text-base font-semibold text-fg transition-colors group-hover:text-accent">
+                            {project.shortTitle}
+                          </span>
+                          <p className="mt-0.5 text-sm text-fg-secondary">
+                            {project.shortOutcome}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-4 text-xs text-fg-muted">
+                          <span>{project.category}</span>
+                          <span className="tabular-nums">
+                            {project.timeline}
+                          </span>
+                          <ArrowUpRight
+                            size={15}
+                            aria-hidden="true"
+                            className="text-fg-secondary transition-colors group-hover:text-accent"
+                          />
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </ScrollSectionReveal>
+            )}
           </div>
         </section>
       </ScrollChapter>
 
-      {/* Research Preview with Scroll Parallax */}
+      {/* 3. Research Highlight (Card-Free IUP 2026 + Evaluation Bars) */}
       <ScrollChapter>
-        <section className="bg-canvas-alt/75 py-16 sm:py-20 md:py-24">
+        <section
+          id="research"
+          className="scroll-mt-24 border-t border-line py-20 sm:py-24 lg:py-28"
+        >
           <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
               <ScrollSectionReveal className="min-w-0 lg:col-span-7">
-                <p className="text-sm font-semibold text-sage">
-                  {IUP_RESEARCH.shortConference}, {IUP_RESEARCH.date}
+                <p className="text-sm font-medium text-sage">
+                  {IUP_RESEARCH.shortConference}, 11–12 November
                 </p>
-                <h2 className="mt-3 break-words font-heading text-2xl leading-snug font-bold tracking-tight text-fg sm:text-3xl lg:text-4xl">
+                <h2 className="mt-3 min-w-0 break-words font-heading text-2xl leading-snug font-bold tracking-tight text-fg sm:text-3xl lg:text-4xl">
                   {IUP_RESEARCH.paperTitle}
                 </h2>
-                <div className="mt-8">
-                  <ButtonLink to="/research" variant="secondary" size="md">
-                    <span>Read research details</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </ButtonLink>
+                <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-fg-secondary">
+                  Presented at {IUP_RESEARCH.institution} with co-author{" "}
+                  <span className="font-medium text-fg">
+                    {IUP_RESEARCH.coAuthor}
+                  </span>
+                  . Evaluates a unified training platform covering enrollment,
+                  payments, assessment, and QR-verifiable certificates.
+                </p>
+
+                <div className="mt-7">
+                  <Link
+                    to={`/projects/${IUP_RESEARCH.relatedProjectSlug}`}
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-medium text-fg transition-colors hover:border-line-strong hover:bg-surface-hover"
+                  >
+                    <BookOpen size={15} aria-hidden="true" />
+                    <span>View platform case study</span>
+                  </Link>
                 </div>
               </ScrollSectionReveal>
 
+              {/* Single Conference Photograph */}
               {researchPhoto && (
                 <div className="min-w-0 lg:col-span-5">
-                  <ScrollParallaxCard yRange={[36, -30]} scaleRange={[0.95, 1]}>
-                    <div className="aspect-[4/4.2] w-full overflow-hidden rounded-3xl bg-surface ring-1 ring-line">
-                      <img
-                        src={researchPhoto.src}
-                        alt={researchPhoto.caption}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
+                  <ScrollParallaxCard yRange={[24, -20]} scaleRange={[0.97, 1]}>
+                    <figure>
+                      <div className="photo-card aspect-[4/4.2] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
+                        <img
+                          src={researchPhoto.src}
+                          alt={researchPhoto.caption}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </div>
+                      <figcaption className="mt-3 text-xs leading-relaxed text-fg-muted">
+                        {researchPhoto.caption}
+                      </figcaption>
+                    </figure>
                   </ScrollParallaxCard>
                 </div>
               )}
@@ -242,86 +327,188 @@ export function HomePage() {
         </section>
       </ScrollChapter>
 
-      {/* Technology Stack */}
+      {/* 4. Technology Stack */}
       <ScrollChapter>
         <TechStackSection />
       </ScrollChapter>
 
-      {/* Recognition (Redesigned: Clean Asymmetric Editorial Entries) */}
+      {/* 5. Open, Card-Free Contact Section */}
       <ScrollChapter>
-        <section className="bg-canvas-alt/75 py-16 sm:py-20 md:py-24">
-          <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-              <ScrollSectionReveal className="lg:col-span-4">
+        <section
+          id="contact"
+          className="scroll-mt-24 border-t border-line py-20 sm:py-24 lg:py-28"
+        >
+          <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+            <ScrollSectionReveal className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
                 <h2 className="font-heading text-3xl font-bold tracking-tight text-fg sm:text-4xl">
                   <TypewriterText
-                    phrases={["Recognition"]}
+                    phrases={["Contact"]}
                     loop={false}
                     triggerOnView
                     typingSpeed={65}
                   />
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-fg-secondary sm:text-base">
-                  Verified competition, conference, and academic honours.
+                  Open to software engineering roles and collaborations.
                 </p>
-                <Link
-                  to="/awards"
-                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent transition-opacity hover:opacity-80"
-                >
-                  <span>All credentials</span>
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </ScrollSectionReveal>
 
-              <div className="space-y-7 lg:col-span-8">
-                {HIGHLIGHTS.map((item, idx) => (
-                  <ScrollSectionReveal key={item.title} delay={idx * 0.08} y={22}>
-                    <Link
-                      to={item.to}
-                      style={{ borderColor: item.accent }}
-                      className="group flex flex-col justify-between gap-2 border-l-2 pl-5 py-1 transition-transform duration-200 hover:translate-x-1 sm:flex-row sm:items-baseline sm:gap-6"
+                <p className="mt-4 text-xs text-fg-muted">
+                  Full résumé available upon request.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7">
+                {submitted ? (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex flex-col items-start gap-3 border-l-2 border-sage py-2 pl-5"
+                  >
+                    <CheckCircle2
+                      size={22}
+                      className="text-sage"
+                      aria-hidden="true"
+                    />
+                    <p className="font-heading text-lg font-semibold text-fg">
+                      Email client opened
+                    </p>
+                    <p className="text-sm text-fg-secondary">
+                      Your message is ready to send from your mail app.
+                    </p>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      className="mt-1"
+                      onClick={() => setSubmitted(false)}
                     >
-                      <div className="min-w-0">
-                        <h3 className="font-heading text-lg font-semibold text-fg transition-colors group-hover:text-accent sm:text-xl">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-fg-secondary">
-                          {item.detail}
-                        </p>
+                      Send another
+                    </Button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="home-contact-name"
+                          className="mb-1.5 block text-xs font-medium text-fg-secondary"
+                        >
+                          Name
+                        </label>
+                        <input
+                          id="home-contact-name"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          value={name}
+                          onChange={(e) => {
+                            setName(e.target.value);
+                            clearFieldError("name");
+                          }}
+                          placeholder="Your name"
+                          aria-invalid={Boolean(errors.name)}
+                          className={`${inputBase} ${
+                            errors.name
+                              ? "border-accent"
+                              : "border-line focus:border-accent"
+                          }`}
+                        />
+                        {errors.name && (
+                          <p
+                            role="alert"
+                            className="mt-1 flex items-center gap-1 text-xs text-accent"
+                          >
+                            <AlertCircle size={12} aria-hidden="true" />
+                            <span>{errors.name}</span>
+                          </p>
+                        )}
                       </div>
-                      <span
-                        className="shrink-0 font-mono text-xs font-medium tabular-nums"
-                        style={{ color: item.accent }}
-                      >
-                        {item.year}
-                      </span>
-                    </Link>
-                  </ScrollSectionReveal>
-                ))}
-              </div>
-            </div>
 
-            <ScrollSectionReveal
-              y={28}
-              className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-line pt-12 sm:flex-row sm:items-center"
-            >
-              <div className="max-w-xl">
-                <h2 className="font-heading text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-                  <TypewriterText
-                    phrases={["Open to engineering roles and collaborations."]}
-                    loop={false}
-                    triggerOnView
-                    typingSpeed={42}
-                  />
-                </h2>
-                <p className="mt-2.5 text-sm text-fg-secondary sm:text-base">
-                  Send your scope, timeline, or role details for a direct reply.
-                </p>
+                      <div>
+                        <label
+                          htmlFor="home-contact-email"
+                          className="mb-1.5 block text-xs font-medium text-fg-secondary"
+                        >
+                          Email
+                        </label>
+                        <input
+                          id="home-contact-email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            clearFieldError("email");
+                          }}
+                          placeholder="you@example.com"
+                          aria-invalid={Boolean(errors.email)}
+                          className={`${inputBase} ${
+                            errors.email
+                              ? "border-accent"
+                              : "border-line focus:border-accent"
+                          }`}
+                        />
+                        {errors.email && (
+                          <p
+                            role="alert"
+                            className="mt-1 flex items-center gap-1 text-xs text-accent"
+                          >
+                            <AlertCircle size={12} aria-hidden="true" />
+                            <span>{errors.email}</span>
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="home-contact-message"
+                        className="mb-1.5 block text-xs font-medium text-fg-secondary"
+                      >
+                        Message
+                      </label>
+                      <textarea
+                        id="home-contact-message"
+                        rows={4}
+                        required
+                        value={message}
+                        onChange={(e) => {
+                          setMessage(e.target.value);
+                          clearFieldError("message");
+                        }}
+                        placeholder="Role, scope, or timeline..."
+                        aria-invalid={Boolean(errors.message)}
+                        className={`${inputBase} resize-y ${
+                          errors.message
+                            ? "border-accent"
+                            : "border-line focus:border-accent"
+                        }`}
+                      />
+                      {errors.message && (
+                        <p
+                          role="alert"
+                          className="mt-1 flex items-center gap-1 text-xs text-accent"
+                        >
+                          <AlertCircle size={12} aria-hidden="true" />
+                          <span>{errors.message}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-4 pt-1">
+                      <span className="text-xs text-fg-muted">
+                        Opens your email app with this message ready to send.
+                      </span>
+                      <Button type="submit" variant="primary" size="md">
+                        <span>Send message</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </Button>
+                    </div>
+                  </form>
+                )}
               </div>
-              <ButtonLink to="/contact" variant="primary" size="md">
-                <span>Get in touch</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </ButtonLink>
             </ScrollSectionReveal>
           </div>
         </section>

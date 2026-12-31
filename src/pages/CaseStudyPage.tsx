@@ -17,7 +17,7 @@ export function CaseStudyPage() {
         <h1 className="font-heading text-3xl font-semibold text-fg">
           Project not found
         </h1>
-        <ButtonLink to="/work" variant="primary" size="sm" className="mt-6">
+        <ButtonLink to="/#work" variant="primary" size="sm" className="mt-6">
           <ArrowLeft size={14} aria-hidden="true" />
           <span>Back to Work</span>
         </ButtonLink>
@@ -50,7 +50,7 @@ export function CaseStudyPage() {
       <section className="pt-28 pb-10 md:pt-36 md:pb-14">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <Link
-            to="/work"
+            to="/#work"
             className="inline-flex items-center gap-1.5 text-sm text-fg-secondary transition-colors hover:text-fg"
           >
             <ArrowLeft size={14} aria-hidden="true" />
@@ -59,7 +59,7 @@ export function CaseStudyPage() {
 
           <div className="mt-8 max-w-3xl">
             <p className="text-sm text-fg-muted">
-              {project.subcategory} &middot; {project.timeline}
+              {project.subcategory}, {project.timeline}
             </p>
             <h1 className="mt-3 font-heading text-4xl leading-[1.08] font-bold tracking-tight text-fg sm:text-5xl">
               {project.title}
@@ -91,7 +91,7 @@ export function CaseStudyPage() {
                 </ButtonLink>
               )}
               <ButtonLink
-                to="/contact"
+                to="/#contact"
                 variant={project.liveUrl ? "secondary" : "primary"}
                 size="md"
               >
@@ -101,8 +101,7 @@ export function CaseStudyPage() {
             </div>
 
             <p className="mt-4 text-xs text-fg-muted">
-              Private repository &middot; Source walkthrough and access available
-              upon request.
+              Private repository. Source walkthrough available upon request.
             </p>
           </div>
         </div>

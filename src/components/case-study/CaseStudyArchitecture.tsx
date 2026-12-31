@@ -51,7 +51,7 @@ export function CaseStudyArchitecture({ project }: { project: ProjectItem }) {
       aria-labelledby="case-study-architecture-heading"
       className="py-16 md:py-20"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <h2
           id="case-study-architecture-heading"
           className="font-heading text-2xl font-bold tracking-tight text-fg sm:text-3xl"
